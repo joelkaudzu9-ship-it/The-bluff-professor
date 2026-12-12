@@ -8,6 +8,7 @@
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="canonical" href="https://joelkaudzu9-ship-it.github.io/The-bluff-professor/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bluff Professor">
@@ -150,6 +151,16 @@ button.ghost.small{margin:2px 0 12px;padding:11px 14px;font-size:.95rem}
 #enter h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.5rem;color:#f2e2bd;text-shadow:0 2px 10px #000}
 #enter button{font:inherit;font-size:1.1rem;letter-spacing:.05em;padding:14px 30px;border:0;border-radius:999px;color:#251c13;background:linear-gradient(180deg,#f0d9a0,#c69c58);box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:pointer;animation:chipPulse 1.6s ease-in-out infinite}
 #enter small{color:#d9c79e;opacity:.85;font-size:.8rem;min-height:1.1em}
+.career{margin:-.2em auto 1em;max-width:340px}
+.careerTop{color:#e6c987;font-size:.92rem;margin-bottom:6px}
+.rbar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.rbar.big{height:12px;margin:6px auto;max-width:340px}
+.rbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c69c58,#f0d9a0)}
+.rankup{margin-top:10px;padding:8px 12px;border:1px solid #d8b36b;border-radius:12px;color:#f6e3b0;font-weight:bold;background:rgba(216,179,107,.12)}
+.badge{margin:8px auto 0;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid rgba(216,179,107,.35);max-width:340px;text-align:left;color:#ead8ad}
+.badge small{display:block;color:#bba47b;font-size:.76rem}.badge.locked{opacity:.45}
+.stats{display:flex;justify-content:center;gap:18px;margin:6px 0 12px}.stats b{display:block;font-size:1.25rem;color:#f6e3b0}.stats small{color:#bba47b;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.sub3{margin:16px 0 6px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#bba47b;font-weight:normal}
+.crow{display:grid;grid-template-columns:1fr 90px 40px;gap:10px;align-items:center;max-width:340px;margin:6px auto;text-align:left;font-size:.88rem;color:#ead8ad}.crow b{text-align:right;font-weight:normal}
 .courses{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
 .coursesL{width:100%;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#bba47b}
 .chip{font:inherit;font-size:.82rem;padding:7px 13px;border-radius:999px;border:1px solid rgba(216,179,107,.45);background:rgba(0,0,0,.28);color:#ead8ad;cursor:pointer}
@@ -655,9 +666,9 @@ const Voice = (() => {
     const c = navigator.connection, cellular = !!(c && (c.type === 'cellular' || /(^|-)3g$/.test(c.effectiveType || '')));
     const groups = Lines.groups(), order = [];
     for (let r = 0; r < 40; r++) groups.forEach(g => { if (g[r]) order.push(g[r]); });   // one line from every group first, then a second, and so on
-    [...Object.values(FIXED_LINES), ...order].slice(0, cellular ? 70 : 9999).forEach(t => Clips.warm(t));
+    const cl = claimVoiceLists();   // today's ten claims first, then his comments, then every other claim
+    [...Object.values(FIXED_LINES), ...cl.today, ...order, ...cl.rest].slice(0, cellular ? 70 : 9999).forEach(t => Clips.warm(t));
   }
-  Clips.load().then(m => { if (m) warmAll(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
   return {
     speak, cancel, status, estimate, warmAll,
@@ -733,7 +744,31 @@ const Lines = (() => {
     wrongNy: ["Ayi. No. I am told that is one of the more useful words.", "Ayi, ayi. That was wrong. I have said it twice in case it was missed.", "Pepani. Sorry. I say it on behalf of the answer.", "Ayi. That is Chichewa for no. I expect you will hear it again.", "Ayi. Short word. Long lesson.", "Pepani. I am sorry. Not for the correction. For the result."],
     wrongBody: ["Wrong. A future doctor, I see. Have you considered diagnosing your own mistake first?", "Incorrect. You will be fascinating in the anatomy lab. For all the wrong reasons.", "Wrong. That is not how the body works. Please do not practise on relatives.", "No. If this were a clinic, the patient would be seeking a second opinion.", "Wrong. The heart sinks. Yours, mostly.", "Wrong. The premed confidence is strong. The premed accuracy, delayed.", "No. Put the stethoscope down. Slowly. Step away from the human body.", "Incorrect. Memorising the textbook is not the same as understanding it.", "Wrong. I suspect you watched one medical documentary and stopped listening.", "Incorrect. Your pulse is racing. Possibly from the shame.", "No. Even the skeleton in the corner knows better. And he has no brain.", "Wrong. Do not worry. Medicine is mostly confidence. Mostly.", "Wrong. A good doctor admits mistakes. Please practise that on me, now.", "Wrong. That claim has just been admitted for observation."],
     endNy: ["Zikomo kwambiri. Thank you very much for attending. That was my Chichewa. Please clap.", "Mwatopa. You must be tired. I certainly am. Mostly from your answers.", "Zikomo. Go well. And revise.", "Pepani if I was harsh. I was not. But pepani anyway."],
-    rare: ["I once taught a pigeon to swipe. It scored higher than the last class.", "Fun fact. I am entirely made up. Please do not tell the examiners.", "There is a rumour that I never sleep. It is true. I mark essays.", "If anyone asks, I was always on time. The clock disagrees.", "I would like to thank my mother, my cat, and the person who invented tea.", "I have a theory about lecture theatres. Every pillar blocks exactly one student.", "Somewhere, a student is saying they will start revising tomorrow. They have said this for years.", "Note to self: the projector is not broken. I simply never learned how it works.", "Please remember that no group assignment has ever been completed fairly in human history.", "My other hobbies include sighing and looking out of windows.", "The lecturer is always five minutes away. Today I am pleased to be the exception.", "The timetable is a work of speculative fiction. I am merely a character.", "Rumour travels faster than university email. I suspect it is also the better writer.", "An academic walks into a library. And stays there for six hours. That is the joke.", "I would walk out in protest, but I have nowhere else to be.", "A reminder that the front row is not contagious."]
+    rare: ["I once taught a pigeon to swipe. It scored higher than the last class.", "Fun fact. I am entirely made up. Please do not tell the examiners.", "There is a rumour that I never sleep. It is true. I mark essays.", "If anyone asks, I was always on time. The clock disagrees.", "I would like to thank my mother, my cat, and the person who invented tea.", "I have a theory about lecture theatres. Every pillar blocks exactly one student.", "Somewhere, a student is saying they will start revising tomorrow. They have said this for years.", "Note to self: the projector is not broken. I simply never learned how it works.", "Please remember that no group assignment has ever been completed fairly in human history.", "My other hobbies include sighing and looking out of windows.", "The lecturer is always five minutes away. Today I am pleased to be the exception.", "The timetable is a work of speculative fiction. I am merely a character.", "Rumour travels faster than university email. I suspect it is also the better writer.", "An academic walks into a library. And stays there for six hours. That is the joke.", "I would walk out in protest, but I have nowhere else to be.", "A reminder that the front row is not contagious."],
+    weakZoo: ["Zoology again. Your record with animals is, how shall I put it, wild.", "Animals. A subject in which you have repeatedly been outsmarted by creatures with smaller brains.", "Zoology. Your results suggest you have never met an animal. Or only the confusing ones."],
+    weakSpace: ["Space. Your knowledge of the universe appears to be out of this world. In the unhelpful sense.", "Science again. Your accuracy has been drifting in the void.", "Science. A subject where, historically, you have been in a different galaxy to the answer."],
+    weakAnat: ["Anatomy. Your results suggest the body is still a mystery to you. Keep that to yourself, future doctor.", "The human body. I remember your last attempt. The skeleton in the corner remembers too.", "Anatomy again. Please keep your hands off any actual patients."],
+    weakTech: ["Technology. I see you have not yet made peace with machines. They know.", "Technology again. The computers are quietly laughing at your record.", "Gadgets. A subject in which your confidence outpaces your accuracy."],
+    weakHist: ["History. You have a gift for forgetting it, which means you are doomed to repeat it.", "History and culture. Your record suggests the past is not your strong suit. Nor is the present.", "The past again. It has been waiting for you to catch up."],
+    strongZoo: ["Zoology. Your record is annoyingly good. Do not get comfortable.", "Animals. You have been suspiciously good at this. Are you secretly a zookeeper?"],
+    strongSpace: ["Space. Your record is stellar. I did not say that. The pun was involuntary.", "Science. You are good at this. I am keeping an eye on you."],
+    strongAnat: ["Anatomy. Your record is strong. Do not now start diagnosing people at the bus stop.", "The human body. You know it well. Please try to also know your own limits."],
+    strongTech: ["Technology. You are rather good at this. The machines are nervous.", "Gadgets. Good results so far. Do not let it go to your head. Or your phone."],
+    strongHist: ["History. Your record is excellent. Someone has been paying attention in the past.", "Culture and history. You are well read. I am suspicious and impressed."],
+    rank1: ["You have earned a Diploma. Do not frame it yet. Frame it later.", "A Diploma. Congratulations. This is how it starts, and also how it often ends."],
+    rank2: ["You are now at Degree level. I shall tell no one. They will notice.", "A Degree. Your parents will be pleased. Your professor will be suspicious."],
+    rank3: ["Honours. I did not expect this. Neither, I suspect, did you.", "You have reached Honours. I shall now treat you with fractionally more respect."],
+    rank4: ["Masters. A rank at which people start saying actually in every sentence.", "You are at Masters level. Please remember the people who helped you. Me. I helped."],
+    rank5: ["Doctorate. Do try not to introduce yourself as Doctor at the bus station.", "A Doctorate. You may now be wrong with enormous authority."],
+    rank6: ["Professor Emeritus. The highest rank I can award. After this, you must simply remain insufferable.", "Emeritus. A professor so old, so wise, so exhausted. Welcome to my world."],
+    award_firstclass: ["First Class. A perfect lecture. I have written it on your record, in pen.", "A First Class performance. Frame it. Show nobody. Show everybody."],
+    award_frontrow: ["Three lectures in a day. Front Row Menace. I am proud, and slightly afraid.", "You have attended three lectures today. You are now officially a Front Row Menace."],
+    award_devoted: ["Seven days in a row. You are officially the Teacher's Pet. Do not tell the others.", "A full week of attendance. Teacher's Pet. I did not choose the title. The board did."],
+    award_master: ["A subject mastered. Eighty five percent or better. Do not let it go to your head.", "Subject Master. You know one topic rather well. Please learn another."],
+    award_supp: ["Two or fewer. Supplementary Candidate. There is no shame. There is a little shame.", "A truly poor lecture. You are now a Supplementary Candidate. It is a rite of passage."],
+    award_marathon: ["One hundred claims. Marathon Scholar. Your feet must be tired. Your brain, perhaps more.", "One hundred claims answered. Marathon Scholar, it says here. I shall have to learn your name."],
+    backStreak: ["Back again, day after day. Your attendance is now better than the lecturers'.", "Another day, another lecture. You are becoming a regular. I am becoming concerned.", "Your streak continues. The register has your name in bold.", "Day after day. Dedication, or a long way of avoiding something else.", "Attendance, consistent. Marks, we shall see."],
+    backLong: ["Ah, a long absence. I assumed you had graduated.", "You are back. The cobwebs on your desk have formed a small committee.", "Welcome back. We saved your seat. Then we sold it. Then we found another.", "A long absence. I presume you were revising. Please say you were revising.", "Look who has returned. The register was beginning to worry. I was merely irritated."]
   };
   const used = {};
   // A little Chichewa now and then (about one line in eight). Delete the *Ny keys to remove it entirely.
@@ -1317,7 +1352,69 @@ function wireLectureButtons() {
   const go = course => { Snd.init(); Snd.tap(); start('extra', { course }); };
   const pr = $('#pr'); if (pr) pr.onclick = () => go();
   document.querySelectorAll('.chip[data-course]').forEach(b => { b.onclick = () => go(b.dataset.course); });
-  const n = Lectures.count(), note = $('.note'); if (n > 0 && note) note.insertAdjacentHTML('beforeend', `<br>Lectures attended today: ${n}`);
+  const n = Lectures.count(), note = $('.note'), st = Career.standing();
+  if (note) note.insertAdjacentHTML('beforeend', `<br>Standing: ${st.name}${st.next ? ` · ${st.toNext} marks to ${st.next}` : ''}${n > 0 ? ` · Lectures today: ${n}` : ''}`);
+  const tr = $('#tr'); if (tr) tr.onclick = () => { Snd.tap(); transcript(); };
+}
+
+/* ---------- career: marks, ranks, awards, and what the professor remembers (all stored on this device) ---------- */
+const RANKS = [[0, 'Fresher'], [40, 'Diploma'], [120, 'Degree'], [260, 'Honours'], [450, 'Masters'], [700, 'Doctorate'], [1000, 'Professor Emeritus']];
+const SLUG = { 'Zoology': 'Zoo', 'Space and Science': 'Space', 'Anatomy': 'Anat', 'Technology': 'Tech', 'History and Culture': 'Hist' };
+const courseOf = cat => Object.keys(COURSES).find(n => COURSES[n].includes(cat)) || null;
+const AWARDS = {
+  firstclass: ['First Class', 'Your first perfect lecture'], frontrow: ['Front Row Menace', 'Three lectures in one day'], devoted: ["Teacher's Pet", 'Seven days in a row'],
+  master: ['Subject Master', '85% or better over 20 claims in one course'], supp: ['Supplementary Candidate', 'A lecture with two or fewer right'], marathon: ['Marathon Scholar', '100 claims answered']
+};
+const Career = (() => {
+  const KEY = 'bp_career_v1', blank = () => ({ marks: 0, answered: 0, correct: 0, lectures: 0, subj: {}, awards: {}, lastVisit: null });
+  const read = () => { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch { return blank(); } };
+  const write = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} };
+  const rankIdx = m => RANKS.reduce((r, [t], k) => (m >= t ? k : r), 0);
+  const standing = (d = read()) => { const k = rankIdx(d.marks), nx = RANKS[k + 1]; return { idx: k, name: RANKS[k][1], marks: d.marks, next: nx ? nx[1] : null, toNext: nx ? nx[0] - d.marks : 0, from: RANKS[k][0], span: nx ? nx[0] - RANKS[k][0] : 1 }; };
+  function record(claims, results) {
+    const d = read(), before = rankIdx(d.marks); let gain = 0;
+    claims.forEach((c, k) => {
+      if (k >= results.length) return; const ok = !!results[k]; d.answered++; if (ok) { d.correct++; d.marks++; gain++; }
+      const co = courseOf(c.category); if (co) { const s = d.subj[co] || (d.subj[co] = { a: 0, c: 0 }); s.a++; if (ok) s.c++; }
+    });
+    d.lectures++; const awards = [], give = id => { if (!d.awards[id]) { d.awards[id] = dayNum(); awards.push(id); } };
+    const sc = results.filter(Boolean).length;
+    if (sc === 10 && results.length === 10) give('firstclass');
+    if (Lectures.count() >= 3) give('frontrow');
+    if (Object.values(d.subj).some(s => s.a >= 20 && s.c / s.a >= .85)) give('master');
+    if (results.length >= 5 && sc <= 2) give('supp');
+    if (d.answered >= 100) give('marathon');
+    write(d); return { gain, before, after: rankIdx(d.marks), awards };
+  }
+  function award(id) { const d = read(); if (d.awards[id]) return false; d.awards[id] = dayNum(); write(d); return true; }
+  // What he "remembers" about a course: needs a fair sample before he is rude or kind about it.
+  function memory(course) { const s = read().subj[course]; if (!s || s.a < 8) return null; const acc = s.c / s.a; return acc < .6 ? 'weak' : acc >= .8 ? 'strong' : null; }
+  // Days since the last visit (null on the very first visit); also records today as a visit.
+  function visit() { const d = read(), t = dayNum(), gap = d.lastVisit === null ? null : t - d.lastVisit; if (d.lastVisit !== t) { d.lastVisit = t; write(d); } return gap; }
+  return { read, standing, record, award, memory, visit };
+})();
+let lastGain = null, greeted = false;
+
+function transcript() {
+  goto('transcript'); Prof.setBase('idle'); hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden'; timerEl.style.visibility = 'hidden';
+  const d = Career.read(), st = Career.standing(d), acc = d.answered ? Math.round(d.correct / d.answered * 100) : 0, sk = Streak.read();
+  const rows = Object.keys(COURSES).map(n => { const s = d.subj[n], p = s && s.a ? Math.round(s.c / s.a * 100) : null; return `<div class="crow"><span>${n}</span><div class="rbar"><i style="width:${p || 0}%"></i></div><b>${p === null ? '–' : p + '%'}</b></div>`; }).join('');
+  const aw = Object.keys(AWARDS).map(id => `<div class="badge${d.awards[id] !== undefined ? '' : ' locked'}">${d.awards[id] !== undefined ? '🏅' : '🔒'} ${AWARDS[id][0]}<small>${AWARDS[id][1]}</small></div>`).join('');
+  swap(`<div class="home transcript" style="text-align:center"><div class="edition-label">ACADEMIC TRANSCRIPT</div>
+    <div class="title">${st.name}</div>
+    <div class="rbar big"><i style="width:${st.next ? Math.round((st.marks - st.from) / st.span * 100) : 100}%"></i></div>
+    <p class="note" style="margin:.2em 0 1em">${st.marks} marks${st.next ? ` · ${st.toNext} to ${st.next}` : ' · the highest rank'}</p>
+    <div class="stats"><div><b>${d.lectures}</b><small>lectures</small></div><div><b>${d.answered}</b><small>claims</small></div><div><b>${d.answered ? acc + '%' : '–'}</b><small>accuracy</small></div><div><b>${sk.best}</b><small>best streak</small></div></div>
+    <h3 class="sub3">Courses</h3>${rows}
+    <h3 class="sub3">Awards</h3>${aw}
+    <button class="main" id="trShare">Share my transcript</button>
+    <button class="ghost" id="trBack">Back to lectures</button></div>`);
+  $('#trBack').onclick = () => { Snd.tap(); home(); };
+  $('#trShare').onclick = async () => {
+    Snd.tap(); const best = Object.keys(COURSES).filter(n => d.subj[n] && d.subj[n].a >= 5).sort((x, y) => d.subj[y].c / d.subj[y].a - d.subj[x].c / d.subj[x].a)[0];
+    const text = `My Bluff Professor transcript 🎓\n${st.name} · ${st.marks} marks · ${acc}% accuracy · ${d.lectures} lectures${best ? `\nBest course: ${best}` : ''}\n${location.href.split('#')[0].split('?')[0]}`;
+    try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); $('#trShare').textContent = 'Copied ✓'; } } catch {}
+  };
 }
 
 /* ---------- streak and challenge links ---------- */
@@ -1360,14 +1457,21 @@ function home() {
     <button class="main" id="go">${challengeMode ? `Accept lecture challenge #${activeDay + 1}` : played ? 'Attend a lecture' : prelaunch ? 'Preview the lecture (practice)' : `Attend today's lecture #${dayNum() + 1}`}</button>
     ${played ? `<button class="ghost" id="res">Today's lecture result · ${saved.score}/10</button>` : '<button class="ghost" id="pr">Attend a different lecture</button>'}${courseChips()}
     <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
-    <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'Attend as many lectures as you like. Each day has one shared lecture that counts for your streak.'}</p></div>`);
+    <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds of thinking · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'Attend as many lectures as you like. Each day has one shared lecture that counts for your streak.'}</p>
+    <button class="ghost" id="tr">My transcript</button>
+    <button class="ghost" id="install" hidden>Install on your phone</button></div>`);
   if (challengeMode && rival.s !== null) $('#homeSub').textContent = `${rival.n || 'A friend'} scored ${rival.s}/10 on this lecture. Can you beat it?`;
   const keep = !challengeMode && !prelaunch ? Streak.alive(dayNum()) : 0;
   if (keep) $('.note').insertAdjacentHTML('beforeend', `<br>🔥 ${keep}-day streak. Do not let him break it.`);
-  const hr = new Date().getHours(); say(challengeMode ? Lines.pick('duel') : Lines.pick(hr < 5 ? 'helloNight' : hr < 11 ? 'helloMorning' : 'hello'), { pitch: 112 });
+  const hr = new Date().getHours(); let gk = hr < 5 ? 'helloNight' : hr < 11 ? 'helloMorning' : 'hello';
+  if (!greeted && !challengeMode) {   // on the first visit of this session he may remember you
+    greeted = true; const gap = Career.visit();
+    if (gap !== null && gap >= 3 && Math.random() < .8) gk = 'backLong'; else if (gap === 1 && Streak.alive(dayNum()) >= 2 && Math.random() < .6) gk = 'backStreak';
+  }
+  say(challengeMode ? Lines.pick('duel') : Lines.pick(gk), { pitch: 112 });
   $('#go').onclick = () => { Snd.init(); Snd.tap(); start(challengeMode ? 'duel' : played ? 'extra' : prelaunch ? 'practice' : 'daily'); };
   if (played) $('#res').onclick = () => { Snd.tap(); end(saved.score, saved.res, true, true, !!saved.timedOut, dayNum()); };
-  wireLectureButtons();
+  wireLectureButtons(); wireInstall();
 }
 
 /* ---------- play ---------- */
@@ -1412,9 +1516,13 @@ function showClaim() {
   card.animate([{ transform: 'translateY(70px) rotateX(40deg) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.15)' });
   Snd.page(); wireDrag(card);
   Prof.setMood('present');
-  const claimVoice = c.t.replace(/[.!?]+$/, '') + '.', withIntro = i === 0 || i === set.length - 1 || Math.random() < .35;
+  const claimVoice = c.t.replace(/[.!?]+$/, '') + '.', co = courseOf(c.category), mem = i > 0 && co ? Career.memory(co) : null;
+  let recall = '';
+  if (mem === 'weak' && Math.random() < .4) recall = Lines.pick('weak' + SLUG[co]); else if (mem === 'strong' && Math.random() < .3) recall = Lines.pick('strong' + SLUG[co]);
+  const withIntro = !!recall || i === 0 || i === set.length - 1 || Math.random() < .35;
   if (Speech.enabled && Gesture.seen) beginReading(); else endReading();
-  say(intro, { voiceText: withIntro ? [claimVoice, intro] : [claimVoice], onSpoken: endReading });
+  const said = recall || intro;
+  say(said, { voiceText: withIntro ? [claimVoice, said] : [claimVoice], onSpoken: endReading });
   const nx = set[i + 1]; if (nx) setTimeout(() => VoiceProviders.prefetch(nx.t.replace(/[.!?]+$/, '') + '.'), 600);
   claimMoodTimer = setTimeout(() => { if (!locked && screenName === 'play') Prof.setMood('wait', 1.8); }, 4200);
 }
@@ -1478,6 +1586,7 @@ function advance(dir) {
 function finish(timedOut = false) {
   if (finished) return; endReading(); timedOut = timedOut && res.length < set.length; finished = true; clearTimeout(claimMoodTimer); clearInterval(typeTimer); stopTimer(); remaining = Math.max(0, remaining); timerEl.style.visibility = 'hidden';
   if (mode === 'daily') { try { localStorage.setItem('bp_daily_v3', JSON.stringify({ day: dayNum(), score, res, timedOut })); } catch {} }
+  lastGain = Career.record(set, res);
   end(score, res, mode === 'daily' || mode === 'duel', false, timedOut, mode === 'duel' ? activeDay : dayNum());
 }
 
@@ -1508,6 +1617,9 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
   const label = daily ? `Bluff Professor #${resultDay + 1}` : mode === 'extra' ? `Lecture ${Math.max(1, Lectures.count())} today` : 'Bluff Professor (practice)';
   const own = daily && !challengeMode && mode !== 'duel' && dayNum() >= 0 && resultDay === dayNum();
   const stk = own ? Streak.record(resultDay) : null;
+  const g = lastGain; lastGain = null;
+  if (g && stk && stk.count >= 7 && Career.award('devoted')) g.awards.push('devoted');
+  const st = Career.standing(), gotRank = g && g.after > g.before;
   const mkUrl = () => {
     const q = new URLSearchParams({ challenge: String(Math.max(0, resultDay)) });
     if (daily) { q.set('s', String(s)); q.set('g', Array.from({ length: total }, (_, k) => k < r.length ? (r[k] ? '1' : '0') : 'x').join('')); if (myName) q.set('n', myName); }
@@ -1519,6 +1631,7 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
     <div class="title"></div><div class="result-score">${s} <span>/ ${total}</span></div><div class="grid">${grid}</div>
     <div class="versus" id="versus" style="display:none;margin:-.3em 0 1em;color:#e6c987"></div>
     ${stk ? `<div class="streakline" style="margin:-.4em 0 1em;color:#e6c987">🔥 ${stk.count}-day streak · best ${stk.best}</div>` : ''}
+    ${g ? `<div class="career"><div class="careerTop">+${g.gain} mark${g.gain === 1 ? '' : 's'} · <b>${st.name}</b>${st.next ? ` · ${st.toNext} to ${st.next}` : ''}</div><div class="rbar"><i style="width:${st.next ? Math.round((st.marks - st.from) / st.span * 100) : 100}%"></i></div>${gotRank ? `<div class="rankup">🎓 New rank: ${st.name}</div>` : ''}${g.awards.map(a => `<div class="badge">🏅 ${AWARDS[a][0]}<small>${AWARDS[a][1]}</small></div>`).join('')}</div>` : ''}
     ${timedOut ? '<p class="timeout-note">The lecture clock ran out. The professor is pretending not to be disappointed.</p>' : ''}
     <button class="main" id="sh">Share my result</button>
     ${daily ? '<input id="myname" maxlength="16" placeholder="Your name for challenge links (optional)" autocomplete="nickname" style="width:100%;max-width:340px;margin:0 auto 10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:rgba(0,0,0,.35);color:#f3e7d0;font:inherit;font-size:.9rem;text-align:center">' : ''}
@@ -1532,7 +1645,7 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
     v.textContent = `You ${s} – ${rival.s} ${who}. ${res2}` + (rival.g ? `\n${who}: ${gridOf(rival.g)}` : ''); v.style.display = 'block'; v.style.whiteSpace = 'pre-line';
   }
   const nameEl = $('#myname'); if (nameEl) { nameEl.value = myName; nameEl.oninput = () => { myName = cleanName(nameEl.value); try { localStorage.setItem('bp_name', myName); } catch {} }; }
-  const line = timedOut ? Lines.pick('timeout') : s === 10 ? Lines.pick('perfect') : Lines.pick('end' + [10, 9, 7, 5, 3, 0].find(n => s >= n));
+  const line = gotRank ? Lines.pick('rank' + g.after) : g && g.awards.length ? Lines.pick('award_' + g.awards[0]) : timedOut ? Lines.pick('timeout') : s === 10 ? Lines.pick('perfect') : Lines.pick('end' + [10, 9, 7, 5, 3, 0].find(n => s >= n));
   const tier = s >= 9 ? 3 : s >= 7 ? 2 : s >= 5 ? 1 : 0;
   Prof.setMood(s >= 10 ? 'laugh' : s >= 8 ? 'final' : s >= 6 ? 'impressed' : timedOut ? 'disappointed' : s >= 3 ? 'shrug' : 'facepalm', s >= 9 ? 4 : 3.2);
   setTimeout(() => { say(line, { pitch: s >= 7 ? 130 : 98 }); }, 250);
@@ -1613,6 +1726,11 @@ async function init() {
   catch (e) { screenEl.innerHTML = '<p>Could not load claims.json. Serve this folder (for example with <code>npx serve</code>) rather than opening the file directly.</p>'; return; }
   home();
   showEnter();
+  Voice.warmAll();
+}
+function claimVoiceLists() {
+  const v = c => c.t.replace(/[.!?]+$/, '') + '.', day = Math.max(0, dayNum()), today = dailySet(day).map(v), seen = new Set(today);
+  return { today, rest: bank.map(v).filter(t => !seen.has(t)) };
 }
 // Browsers will not make sound before a tap, so the first tap is the front door: it unlocks audio and the professor greets you at once.
 function showEnter() {
@@ -1624,6 +1742,18 @@ function showEnter() {
   const tick = setInterval(() => { if (Clips.wanted) note.textContent = 'Warming up the professor\u2019s voice\u2026 ' + Math.round(Clips.progress() * 100) + '%'; if (Clips.wanted && Clips.progress() >= 1) { note.textContent = 'Sound on. The professor speaks.'; clearInterval(tick); } }, 300);
   const go = () => { clearInterval(tick); document.body.classList.remove('gated'); d.classList.add('gone'); setTimeout(() => d.remove(), 500); };
   d.addEventListener('click', go);
+}
+// Offline and install: the service worker saves the game and every clip played; the browser's install prompt is offered on home.
+let installEvent = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; const b = $('#install'); if (b) b.hidden = false; });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+function installable() { return !!installEvent || (/iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone); }
+function wireInstall() {
+  const b = $('#install'); if (!b) return; b.hidden = !installable();
+  b.onclick = async () => {
+    if (installEvent) { installEvent.prompt(); try { await installEvent.userChoice; } catch {} installEvent = null; b.hidden = true; }
+    else b.textContent = 'On iPhone: tap Share, then Add to Home Screen';
+  };
 }
 window.__bp = { get remaining() { return remaining; }, get reading() { return reading; }, Lines, Speech, Voice, VoiceProviders, Clips, ClipPlayer, clipHash, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
 init();

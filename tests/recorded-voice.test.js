@@ -30,7 +30,7 @@ test('every line the professor can speak has a recorded clip on disk', () => {
 
 test('clips are small and sane', () => {
   const total = Object.values(manifest.clips).reduce((n, c) => n + c.b, 0);
-  assert.ok(total < 16e6, 'voice folder should stay under 16 MB, got ' + total);
+  assert.ok(total < 20e6, 'voice folder should stay under 20 MB, got ' + total);
   for (const c of Object.values(manifest.clips)) assert.ok(c.d > .5 && c.d < 30, c.t + ' duration ' + c.d);
 });
 
@@ -89,4 +89,16 @@ test('clock waits while the professor reads, and the mouth follows the clip time
   assert.match(html, /readingCap = setTimeout\(endReading, 15000\)/, 'the pause is capped so a stalled voice cannot freeze the game');
   assert.match(html, /function analyse\(buf\)/);
   assert.match(html, /getOutputTimestamp/);
+});
+
+test('offline install and career progression are wired', () => {
+  const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8'), mf = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+  assert.match(sw, /cacheFirst\(req, VOICE\)/); assert.match(sw, /networkFirst\(req, SHELL\)/);
+  for (const f of ['index.html', 'three.min.js', 'claims.json', 'voice/manifest.json']) assert.ok(sw.includes(`'${f}'`), 'precached ' + f);
+  assert.equal(mf.display, 'standalone');
+  for (const i of mf.icons) assert.ok(fs.existsSync(path.join(root, i.src)), i.src);
+  assert.match(html, /rel="manifest"/); assert.match(html, /serviceWorker\.register\('sw\.js'\)/);
+  assert.match(html, /const Career = /); assert.match(html, /function transcript\(\)/);
+  const { lines } = JSON.parse(execFileSync('node', [path.join(root, 'tools', 'extract_lines.cjs')], { encoding: 'utf8' }));
+  for (const k of ['weakZoo', 'strongAnat', 'rank1', 'rank6', 'award_firstclass', 'award_marathon', 'backStreak', 'backLong']) assert.ok(lines[k] && lines[k].length >= 2, k);
 });

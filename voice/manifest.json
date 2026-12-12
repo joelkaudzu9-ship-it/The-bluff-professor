@@ -2586,6 +2586,419 @@
 "b": 23757,
 "speed": 0.94
 },
+"15af22eabe1db0aa": {
+"t": "Zoology again. Your record with animals is, how shall I put it, wild.",
+"say": "Zoology again. Your record with animals is, how shall I put it, wild.",
+"d": 5.95,
+"b": 41901,
+"speed": 0.94
+},
+"5e6f71e98258e113": {
+"t": "Animals. A subject in which you have repeatedly been outsmarted by creatures with smaller brains.",
+"say": "Animals. A subject in which you have repeatedly been outsmarted by creatures with smaller brains.",
+"d": 5.95,
+"b": 41901,
+"speed": 0.94
+},
+"7cf48dae3ce0e580": {
+"t": "Zoology. Your results suggest you have never met an animal. Or only the confusing ones.",
+"say": "Zoology. Your results suggest you have never met an animal. Or only the confusing ones.",
+"d": 6.48,
+"b": 45597,
+"speed": 0.94
+},
+"786a9d61c7dff647": {
+"t": "Space. Your knowledge of the universe appears to be out of this world. In the unhelpful sense.",
+"say": "Space. Your knowledge of the universe appears to be out of this world. In the unhelpful sense.",
+"d": 6.24,
+"b": 43917,
+"speed": 0.94
+},
+"da3479e296ad882c": {
+"t": "Science again. Your accuracy has been drifting in the void.",
+"say": "Science again. Your accuracy has been drifting in the void.",
+"d": 3.91,
+"b": 27621,
+"speed": 0.94
+},
+"b5ee6d9ce811be8a": {
+"t": "Science. A subject where, historically, you have been in a different galaxy to the answer.",
+"say": "Science. A subject where, historically, you have been in a different galaxy to the answer.",
+"d": 5.78,
+"b": 40725,
+"speed": 0.94
+},
+"55db01103fc8ef30": {
+"t": "Anatomy. Your results suggest the body is still a mystery to you. Keep that to yourself, future doctor.",
+"say": "Anatomy. Your results suggest the body is still a mystery to you. Keep that to yourself, future doctor.",
+"d": 7.18,
+"b": 50469,
+"speed": 0.94
+},
+"0ff9f876bdaac884": {
+"t": "The human body. I remember your last attempt. The skeleton in the corner remembers too.",
+"say": "The human body. I remember your last attempt. The skeleton in the corner remembers too.",
+"d": 6.31,
+"b": 44421,
+"speed": 0.94
+},
+"441d2ae710923b87": {
+"t": "Anatomy again. Please keep your hands off any actual patients.",
+"say": "Anatomy again. Please keep your hands off any actual patients.",
+"d": 4.03,
+"b": 28461,
+"speed": 0.94
+},
+"997d0e6da5024145": {
+"t": "Technology. I see you have not yet made peace with machines. They know.",
+"say": "Technology. I see you have not yet made peace with machines. They know.",
+"d": 4.92,
+"b": 34677,
+"speed": 0.94
+},
+"891ab59fbfb3564f": {
+"t": "Technology again. The computers are quietly laughing at your record.",
+"say": "Technology again. The computers are quietly laughing at your record.",
+"d": 4.39,
+"b": 30981,
+"speed": 0.94
+},
+"733ccca01f8eb8b6": {
+"t": "Gadgets. A subject in which your confidence outpaces your accuracy.",
+"say": "Gadgets. A subject in which your confidence outpaces your accuracy.",
+"d": 4.54,
+"b": 31989,
+"speed": 0.94
+},
+"4fba028bcb915e35": {
+"t": "History. You have a gift for forgetting it, which means you are doomed to repeat it.",
+"say": "History. You have a gift for forgetting it, which means you are doomed to repeat it.",
+"d": 5.62,
+"b": 39549,
+"speed": 0.94
+},
+"4b171a215dbbf667": {
+"t": "History and culture. Your record suggests the past is not your strong suit. Nor is the present.",
+"say": "History and culture. Your record suggests the past is not your strong suit. Nor is the present.",
+"d": 6.84,
+"b": 48117,
+"speed": 0.94
+},
+"94e05807c9d523f1": {
+"t": "The past again. It has been waiting for you to catch up.",
+"say": "The past again. It has been waiting for you to catch up.",
+"d": 3.6,
+"b": 25437,
+"speed": 0.94
+},
+"6f9ad1a99a9161c7": {
+"t": "Zoology. Your record is annoyingly good. Do not get comfortable.",
+"say": "Zoology. Your record is annoyingly good. Do not get comfortable.",
+"d": 4.87,
+"b": 34341,
+"speed": 0.94
+},
+"5cdd2dab392f3bb1": {
+"t": "Animals. You have been suspiciously good at this. Are you secretly a zookeeper?",
+"say": "Animals. You have been suspiciously good at this. Are you secretly a zookeeper?",
+"d": 5.33,
+"b": 37533,
+"speed": 0.94
+},
+"0404f9ad992ba161": {
+"t": "Space. Your record is stellar. I did not say that. The pun was involuntary.",
+"say": "Space. Your record is stellar. I did not say that. The pun was involuntary.",
+"d": 6.43,
+"b": 45261,
+"speed": 0.94
+},
+"4517d0d6ab439f70": {
+"t": "Science. You are good at this. I am keeping an eye on you.",
+"say": "Science. You are good at this. I am keeping an eye on you.",
+"d": 4.32,
+"b": 30477,
+"speed": 0.94
+},
+"5806a43f027b66fd": {
+"t": "Anatomy. Your record is strong. Do not now start diagnosing people at the bus stop.",
+"say": "Anatomy. Your record is strong. Do not now start diagnosing people at the bus stop.",
+"d": 6.26,
+"b": 44085,
+"speed": 0.94
+},
+"e6cc8fa96ea6430b": {
+"t": "The human body. You know it well. Please try to also know your own limits.",
+"say": "The human body. You know it well. Please try to also know your own limits.",
+"d": 5.26,
+"b": 37029,
+"speed": 0.94
+},
+"527a553f68bc8cef": {
+"t": "Technology. You are rather good at this. The machines are nervous.",
+"say": "Technology. You are rather good at this. The machines are nervous.",
+"d": 4.61,
+"b": 32493,
+"speed": 0.94
+},
+"c159381a95e8a7d6": {
+"t": "Gadgets. Good results so far. Do not let it go to your head. Or your phone.",
+"say": "Gadgets. Good results so far. Do not let it go to your head. Or your phone.",
+"d": 5.83,
+"b": 41061,
+"speed": 0.94
+},
+"77d0c635faed3a3b": {
+"t": "History. Your record is excellent. Someone has been paying attention in the past.",
+"say": "History. Your record is excellent. Someone has been paying attention in the past.",
+"d": 5.88,
+"b": 41397,
+"speed": 0.94
+},
+"2c79df52a90e26f8": {
+"t": "Culture and history. You are well read. I am suspicious and impressed.",
+"say": "Culture and history. You are well read. I am suspicious and impressed.",
+"d": 5.33,
+"b": 37533,
+"speed": 0.94
+},
+"468a7e72dd783ae0": {
+"t": "You have earned a Diploma. Do not frame it yet. Frame it later.",
+"say": "You have earned a Diploma. Do not frame it yet. Frame it later.",
+"d": 5.21,
+"b": 36693,
+"speed": 0.94
+},
+"f63aabc237634d3e": {
+"t": "A Diploma. Congratulations. This is how it starts, and also how it often ends.",
+"say": "A Diploma. Congratulations. This is how it starts, and also how it often ends.",
+"d": 6.58,
+"b": 46269,
+"speed": 0.94
+},
+"60de8cc69f68defc": {
+"t": "You are now at Degree level. I shall tell no one. They will notice.",
+"say": "You are now at Degree level. I shall tell no one. They will notice.",
+"d": 5.4,
+"b": 38037,
+"speed": 0.94
+},
+"d341f1c5a39a16e7": {
+"t": "A Degree. Your parents will be pleased. Your professor will be suspicious.",
+"say": "A Degree. Your parents will be pleased. Your professor will be suspicious.",
+"d": 5.23,
+"b": 36861,
+"speed": 0.94
+},
+"0defa6c001869fa8": {
+"t": "Honours. I did not expect this. Neither, I suspect, did you.",
+"say": "Honours. I did not expect this. Neither, I suspect, did you.",
+"d": 4.66,
+"b": 32829,
+"speed": 0.94
+},
+"6d1373814a774241": {
+"t": "You have reached Honours. I shall now treat you with fractionally more respect.",
+"say": "You have reached Honours. I shall now treat you with fractionally more respect.",
+"d": 5.11,
+"b": 36021,
+"speed": 0.94
+},
+"2041a8d901754a1d": {
+"t": "Masters. A rank at which people start saying actually in every sentence.",
+"say": "Masters. A rank at which people start saying actually in every sentence.",
+"d": 4.66,
+"b": 32829,
+"speed": 0.94
+},
+"29ce1adb4f0597dd": {
+"t": "You are at Masters level. Please remember the people who helped you. Me. I helped.",
+"say": "You are at Masters level. Please remember the people who helped you. Me. I helped.",
+"d": 6.31,
+"b": 44421,
+"speed": 0.94
+},
+"9efa1169e12ddabb": {
+"t": "Doctorate. Do try not to introduce yourself as Doctor at the bus station.",
+"say": "Doctorate. Do try not to introduce yourself as Doctor at the bus station.",
+"d": 4.92,
+"b": 34677,
+"speed": 0.94
+},
+"8d8b97a0d8085ed0": {
+"t": "A Doctorate. You may now be wrong with enormous authority.",
+"say": "A Doctorate. You may now be wrong with enormous authority.",
+"d": 3.91,
+"b": 27621,
+"speed": 0.94
+},
+"eb27cf979c6412fb": {
+"t": "Professor Emeritus. The highest rank I can award. After this, you must simply remain insufferable.",
+"say": "Professor Emeritus. The highest rank I can award. After this, you must simply remain insufferable.",
+"d": 7.06,
+"b": 49629,
+"speed": 0.94
+},
+"6fcdedea0998adfe": {
+"t": "Emeritus. A professor so old, so wise, so exhausted. Welcome to my world.",
+"say": "Emeritus. A professor so old, so wise, so exhausted. Welcome to my world.",
+"d": 6.62,
+"b": 46605,
+"speed": 0.94
+},
+"86ba88e5c6dcdbb5": {
+"t": "First Class. A perfect lecture. I have written it on your record, in pen.",
+"say": "First Class. A perfect lecture. I have written it on your record, in pen.",
+"d": 5.95,
+"b": 41901,
+"speed": 0.94
+},
+"ee63e264295a5514": {
+"t": "A First Class performance. Frame it. Show nobody. Show everybody.",
+"say": "A First Class performance. Frame it. Show nobody. Show everybody.",
+"d": 5.45,
+"b": 38373,
+"speed": 0.94
+},
+"e16cc0c7e462b1a5": {
+"t": "Three lectures in a day. Front Row Menace. I am proud, and slightly afraid.",
+"say": "Three lectures in a day. Front Row Menace. I am proud, and slightly afraid.",
+"d": 6.24,
+"b": 43917,
+"speed": 0.94
+},
+"a38ff31b9555e2c9": {
+"t": "You have attended three lectures today. You are now officially a Front Row Menace.",
+"say": "You have attended three lectures today. You are now officially a Front Row Menace.",
+"d": 5.33,
+"b": 37533,
+"speed": 0.94
+},
+"1a7f7997a08c77a3": {
+"t": "Seven days in a row. You are officially the Teacher's Pet. Do not tell the others.",
+"say": "Seven days in a row. You are officially the Teacher's Pet. Do not tell the others.",
+"d": 6.31,
+"b": 44421,
+"speed": 0.94
+},
+"a82242cf3abe1027": {
+"t": "A full week of attendance. Teacher's Pet. I did not choose the title. The board did.",
+"say": "A full week of attendance. Teacher's Pet. I did not choose the title. The board did.",
+"d": 6.38,
+"b": 44925,
+"speed": 0.94
+},
+"1630e673b92a26db": {
+"t": "A subject mastered. Eighty five percent or better. Do not let it go to your head.",
+"say": "A subject mastered. Eighty five percent or better. Do not let it go to your head.",
+"d": 5.71,
+"b": 40221,
+"speed": 0.94
+},
+"47ba794b51904c6b": {
+"t": "Subject Master. You know one topic rather well. Please learn another.",
+"say": "Subject Master. You know one topic rather well. Please learn another.",
+"d": 5.11,
+"b": 36021,
+"speed": 0.94
+},
+"6962f495209e10f9": {
+"t": "Two or fewer. Supplementary Candidate. There is no shame. There is a little shame.",
+"say": "Two or fewer. Supplementary Candidate. There is no shame. There is a little shame.",
+"d": 6.84,
+"b": 48117,
+"speed": 0.94
+},
+"48a3e52b3a8fc765": {
+"t": "A truly poor lecture. You are now a Supplementary Candidate. It is a rite of passage.",
+"say": "A truly poor lecture. You are now a Supplementary Candidate. It is a rite of passage.",
+"d": 7.03,
+"b": 49461,
+"speed": 0.94
+},
+"ff8a72fc8a2f5850": {
+"t": "One hundred claims. Marathon Scholar. Your feet must be tired. Your brain, perhaps more.",
+"say": "One hundred claims. Marathon Scholar. Your feet must be tired. Your brain, perhaps more.",
+"d": 6.98,
+"b": 49125,
+"speed": 0.94
+},
+"3ee02c984faf3026": {
+"t": "One hundred claims answered. Marathon Scholar, it says here. I shall have to learn your name.",
+"say": "One hundred claims answered. Marathon Scholar, it says here. I shall have to learn your name.",
+"d": 7.08,
+"b": 49797,
+"speed": 0.94
+},
+"8dbe80864efedbbc": {
+"t": "Back again, day after day. Your attendance is now better than the lecturers'.",
+"say": "Back again, day after day. Your attendance is now better than the lecturers.",
+"d": 5.54,
+"b": 39045,
+"speed": 0.94
+},
+"232b85f184b89db5": {
+"t": "Another day, another lecture. You are becoming a regular. I am becoming concerned.",
+"say": "Another day, another lecture. You are becoming a regular. I am becoming concerned.",
+"d": 6.79,
+"b": 47781,
+"speed": 0.94
+},
+"d91091d6a5c361a2": {
+"t": "Your streak continues. The register has your name in bold.",
+"say": "Your streak continues. The register has your name in bold.",
+"d": 3.89,
+"b": 27453,
+"speed": 0.94
+},
+"36b79739ebe9e28d": {
+"t": "Day after day. Dedication, or a long way of avoiding something else.",
+"say": "Day after day. Dedication, or a long way of avoiding something else.",
+"d": 5.47,
+"b": 38541,
+"speed": 0.94
+},
+"1b2e4a7feffa67df": {
+"t": "Attendance, consistent. Marks, we shall see.",
+"say": "Attendance, consistent. Marks, we shall see.",
+"d": 3.24,
+"b": 22917,
+"speed": 0.94
+},
+"74859d3ca49166b8": {
+"t": "Ah, a long absence. I assumed you had graduated.",
+"say": "Ah, a long absence. I assumed you had graduated.",
+"d": 4.34,
+"b": 30645,
+"speed": 0.94
+},
+"6fe3425c85f09110": {
+"t": "You are back. The cobwebs on your desk have formed a small committee.",
+"say": "You are back. The cobwebs on your desk have formed a small committee.",
+"d": 4.08,
+"b": 28797,
+"speed": 0.94
+},
+"c8633aebef00f105": {
+"t": "Welcome back. We saved your seat. Then we sold it. Then we found another.",
+"say": "Welcome back. We saved your seat. Then we sold it. Then we found another.",
+"d": 5.98,
+"b": 42069,
+"speed": 0.94
+},
+"29ce186893c24998": {
+"t": "A long absence. I presume you were revising. Please say you were revising.",
+"say": "A long absence. I presume you were revising. Please say you were revising.",
+"d": 5.69,
+"b": 40053,
+"speed": 0.94
+},
+"7b4a0831999b4c8d": {
+"t": "Look who has returned. The register was beginning to worry. I was merely irritated.",
+"say": "Look who has returned. The register was beginning to worry. I was merely irritated.",
+"d": 6.94,
+"b": 48789,
+"speed": 0.94
+},
 "dbbac2b8a2cf824e": {
 "t": "Voice restored. Do try to keep up.",
 "say": "Voice restored. Do try to keep up.",

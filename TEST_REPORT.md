@@ -67,3 +67,8 @@ Not verified:
 - Lip-sync: played one clip with each method and compared the mouth value, frame by frame, with the clip's true loudness curve computed independently in Python. New timeline method: correlation 0.944 at zero lag (best-fit lag +10 ms). Old live-meter method: 0.756 (best-fit lag +25 ms). The headless audio device has almost no output delay, so this shows the method is accurate, not what a phone's Bluetooth or speaker delay will do; the game uses the browser's output timestamp to compensate where available (Safari may not provide it).
 - Not verified: how it looks on a real phone, and the browser-voice fallback's sync.
 
+## Offline install and career (headless Chromium)
+- Service worker: after a 25 s first visit, 10 shell files and 447 voice clips were cached; with the network switched off the page reloaded, a lecture started and the recorded voice (engine `clip`) still played. Before I added claim readings to the background load, the offline lecture fell back to the browser voice, so that was fixed.
+- Career: played a lecture (+6 marks, Fresher), seeded 38 marks and played another: "+6 marks, Diploma", rank-up banner shown, his recorded rank-up line spoken, transcript screen showed all 6 awards (locked) and course accuracy. No page errors. 14 unit tests pass.
+- Not verified: the install prompt on a real phone, iOS service-worker behaviour, whether the progression thresholds feel right over weeks of play (they are a first guess), and the humour of the new lines.
+

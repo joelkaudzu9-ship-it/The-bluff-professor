@@ -1,5 +1,11 @@
 # Change log
 
+## Offline install and a professor who remembers you
+
+- **Installable and offline.** Added a web app manifest, icons and a service worker (`sw.js`). After the first visit the game and every voice clip it has fetched are saved on the phone, so repeat visits use no data and work offline. Home shows "Install on your phone" where the browser allows it (iPhone: Share, then Add to Home Screen). Updates arrive on the next online visit (pages and data are fetched network-first). Background loading now also fetches the claim readings (today's ten first), which offline play needed.
+- **Career progression.** Every correct answer earns a mark. Ranks: Fresher, Diploma (40), Degree (120), Honours (260), Masters (450), Doctorate (700), Professor Emeritus (1000). The result screen shows marks gained, a progress bar and rank-ups; "My transcript" on home shows rank, accuracy, lectures, best streak, accuracy by course and six awards (First Class, Front Row Menace, Teacher's Pet, Subject Master, Supplementary Candidate, Marathon Scholar). Everything is stored on the device.
+- **He remembers you.** With a fair sample (8+ claims), he teases you about a weak course and grudgingly praises a strong one; welcomes back a daily streak or a long absence; and announces rank-ups and awards in his own voice. 59 new recorded lines (library now 428 lines, 510 clips, 16.5 MB).
+
 ## Clock only runs while you think
 
 - The clock now also stops from the moment you answer until the next claim appears (reading the explanation, tapping Next). It runs only while you are thinking and responding. The timer pill dims and shows "paused" whenever it is held. Test: 3.1 s of thinking cost 3.1 s; 10 s on the answer screen cost 0.00 s.
