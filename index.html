@@ -149,6 +149,7 @@ button.ghost.small{margin:2px 0 12px;padding:11px 14px;font-size:.95rem}
 #timer.hold::after{content:' · paused';font-size:.7em;letter-spacing:.08em;opacity:.8}
 #enter.gone{opacity:0;pointer-events:none}
 #enter h2{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.5rem;color:#f2e2bd;text-shadow:0 2px 10px #000}
+#enter button:disabled{opacity:.45;animation:none;cursor:wait}
 #enter button{font:inherit;font-size:1.1rem;letter-spacing:.05em;padding:14px 30px;border:0;border-radius:999px;color:#251c13;background:linear-gradient(180deg,#f0d9a0,#c69c58);box-shadow:0 6px 22px rgba(0,0,0,.5);cursor:pointer;animation:chipPulse 1.6s ease-in-out infinite}
 #enter small{color:#d9c79e;opacity:.85;font-size:.8rem;min-height:1.1em}
 .career{margin:-.2em auto 1em;max-width:340px}
@@ -214,15 +215,20 @@ const Snd = (() => {
   let ctx = null, master, sfx, mus, vox, rev, muted = false, sfxMuted = false, musicMuted = false, musicOn = false, timer = null, nextT = 0, step = 0, noiseBuf, prevVoice = null;
   try { sfxMuted = localStorage.getItem('bp_sfx') === '1' || localStorage.getItem('bp_mute') === '1'; musicMuted = localStorage.getItem('bp_music') === '1'; } catch {}
   let syl = [];
+  const musBase = matchMedia('(pointer: coarse)').matches ? .3 : .42, musDuck = .17 * musBase / .42;   // softer music on phone speakers
 
   function init() {
     if (ctx) { if (ctx.state !== 'running') ctx.resume().catch(() => {}); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    ctx = new AC();
-    master = ctx.createGain(); master.gain.value = muted ? 0 : 1;
-    const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+    // 'playback' = a bigger audio buffer. Phones that are also drawing the 3D scene glitch and crackle with the default tiny buffer.
+    try { ctx = new AC({ latencyHint: 'playback' }); } catch { ctx = new AC(); }
+    master = ctx.createGain(); master.gain.value = muted ? 0 : .9;
+    // Tiny phone speakers distort on deep bass, and the browser's default compressor squashes and pumps; use a high-pass and a gentle limiter instead.
+    const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 80; hp.Q.value = .5;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.knee.value = 8; comp.ratio.value = 4; comp.attack.value = .006; comp.release.value = .2;
+    master.connect(hp); hp.connect(comp); comp.connect(ctx.destination);
     sfx = ctx.createGain(); sfx.gain.value = sfxMuted ? 0 : .9; sfx.connect(master);
-    mus = ctx.createGain(); mus.gain.value = musicMuted ? 0 : .42; mus.connect(master);
+    mus = ctx.createGain(); mus.gain.value = musicMuted ? 0 : musBase; mus.connect(master);
     vox = ctx.createGain(); vox.gain.value = .9; vox.connect(master);
     // cheap reverb from decaying noise
     const len = ctx.sampleRate * 1.3, ir = ctx.createBuffer(2, len, ctx.sampleRate);
@@ -360,10 +366,10 @@ const Snd = (() => {
   }
   function setMuted(m) { muted = m; try { localStorage.setItem('bp_mute', m ? '1' : '0'); } catch {} if (master && ctx) master.gain.setTargetAtTime(m ? 0 : 1, ctx.currentTime, .05); }
   let ducked = false;
-  function duck(on) { ducked = on; if (mus && ctx && !musicMuted) mus.gain.setTargetAtTime(on ? .17 : .42, ctx.currentTime, on ? .08 : .4); }
+  function duck(on) { ducked = on; if (mus && ctx && !musicMuted) mus.gain.setTargetAtTime(on ? musDuck : musBase, ctx.currentTime, on ? .08 : .4); }
   function setSfxMuted(m) { sfxMuted = m; try { localStorage.setItem('bp_sfx', m ? '1' : '0'); } catch {} if (sfx && ctx) sfx.gain.setTargetAtTime(m ? 0 : .9, ctx.currentTime, .05); }
-  function setMusicMuted(m) { musicMuted = m; try { localStorage.setItem('bp_music', m ? '1' : '0'); } catch {} if (mus && ctx) mus.gain.setTargetAtTime(m ? 0 : (ducked ? .17 : .42), ctx.currentTime, .08); }
-  return { init, get ctx() { return ctx; }, duck, tap, whoosh, page, correct, wrong, clap, streak, fanfare, evilChord, voice, mouth, setMuted, setSfxMuted, setMusicMuted, get muted() { return muted || sfxMuted; }, get sfxMuted() { return sfxMuted; }, get musicMuted() { return musicMuted; }, get on() { return !!ctx; } };
+  function setMusicMuted(m) { musicMuted = m; try { localStorage.setItem('bp_music', m ? '1' : '0'); } catch {} if (mus && ctx) mus.gain.setTargetAtTime(m ? 0 : (ducked ? musDuck : musBase), ctx.currentTime, .08); }
+  return { init, get ctx() { return ctx; }, get voiceBus() { return vox; }, duck, tap, whoosh, page, correct, wrong, clap, streak, fanfare, evilChord, voice, mouth, setMuted, setSfxMuted, setMusicMuted, get muted() { return muted || sfxMuted; }, get sfxMuted() { return sfxMuted; }, get musicMuted() { return musicMuted; }, get on() { return !!ctx; } };
 })();
 
 /* =========================================================
@@ -373,10 +379,10 @@ const Snd = (() => {
    -> browser speech -> the original synthesised mumble.
    ========================================================= */
 const Gesture = (() => {
-  let seen = false; const waiters = [];
-  const mark = () => { if (seen) return; seen = true; waiters.splice(0).forEach(f => { try { f(); } catch {} }); };
+  let seen = false, held = false; const waiters = [];
+  const mark = () => { if (seen || held) return; seen = true; waiters.splice(0).forEach(f => { try { f(); } catch {} }); };
   ['pointerup', 'click', 'touchend', 'keydown'].forEach(ev => addEventListener(ev, mark, { passive: true, capture: true }));
-  return { get seen() { return seen || !!(navigator.userActivation && navigator.userActivation.hasBeenActive); }, onFirst(f) { if (this.seen) f(); else waiters.push(f); } };
+  return { hold(v) { held = !!v; }, get seen() { return seen || !!(navigator.userActivation && navigator.userActivation.hasBeenActive); }, onFirst(f) { if (this.seen) f(); else waiters.push(f); } };
 })();
 
 /* ---------- browser speech: chunked, with comic pauses and a word-timed mouth ---------- */
@@ -521,7 +527,7 @@ const ClipPlayer = (() => {
     stop(); const c = context(), ticket = ++generation;
     source = c.createBufferSource(); source.buffer = buffer;
     analyser = c.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .35;
-    source.connect(analyser); analyser.connect(c.destination);
+    source.connect(analyser); analyser.connect(Snd.voiceBus || c.destination);
     samples = new Float32Array(analyser.fftSize); freq = new Uint8Array(analyser.frequencyBinCount);
     try { track = analyse(buffer); } catch { track = null; }
     source.onended = () => { if (ticket === generation) { active = false; track = null; envelope = 0; shapeNow = 0; source = null; Snd.duck(false); if (onEnd) onEnd(); } };
@@ -570,14 +576,14 @@ const Clips = (() => {
     .then(m => { manifest = m; return m; }).catch(e => { failed = (e && e.message) || 'unavailable'; manifest = null; return null; }));
   // Raw MP3 bytes are fetched once (a few at a time, in priority order) and kept in memory,
   // so a line the player needs is usually already here and never fights ninety other downloads.
-  const raw = new Map(), queue = []; let running = 0, doneCount = 0, wanted = 0, lastErr = '';
+  const raw = new Map(), done = new Set(), queue = []; let running = 0, doneCount = 0, wanted = 0, lastErr = '';
   const MAX = 4;
   function fetchRaw(t) {
     const h = clipHash(t); if (raw.has(h)) return raw.get(h);
     const p = (async () => {
       let err;
       for (let a = 0; a < 3; a++) {
-        try { const r = await fetch(url(t)); if (!r.ok) throw new Error('clip HTTP ' + r.status); return await r.arrayBuffer(); }
+        try { const r = await fetch(url(t)); if (!r.ok) throw new Error('clip HTTP ' + r.status); const ab = await r.arrayBuffer(); done.add(h); return ab; }
         catch (e) { err = e; await new Promise(res => setTimeout(res, 400 * (a + 1))); }
       }
       lastErr = (err && err.message) || 'network error'; throw err;
@@ -606,8 +612,8 @@ const Clips = (() => {
     if (decoded.size > 40) decoded.delete(decoded.keys().next().value);
     return p;
   }
-  const isCached = t => raw.has(clipHash(t));
-  return { load, get, warm, isCached, info, get lastError() { return lastErr; }, progress: () => (wanted ? doneCount / wanted : 0), get wanted() { return wanted; }, has: t => !!info(t), url,
+  const isCached = t => done.has(clipHash(t)), isReady = isCached;
+  return { load, get, warm, isCached, isReady, info, get lastError() { return lastErr; }, progress: () => (wanted ? doneCount / wanted : 0), get wanted() { return wanted; }, has: t => !!info(t), url,
     get ready() { return !!manifest; }, get failed() { return failed; }, get count() { return manifest ? Object.keys(manifest.clips).length : 0; }, get voice() { return manifest ? manifest.voice : ''; } };
 })();
 
@@ -660,18 +666,19 @@ const Voice = (() => {
     return { tone: 'warn', text: 'Recorded voice not found' + (Clips.failed ? ' (' + Clips.failed + ')' : '') + '. Using the browser voice: ' + (Speech.voiceName || 'system default') + '.' };
   }
   // Fetch every recorded line in the background, a few at a time, greeting lines first, at page load (no tap needed).
-  let warming = false;
+  let warming = false, essentialList = [];
   async function warmAll() {
     if (warming || saveData()) return; warming = true; await Clips.load(); if (!Clips.ready) return;
     const c = navigator.connection, cellular = !!(c && (c.type === 'cellular' || /(^|-)3g$/.test(c.effectiveType || '')));
     const groups = Lines.groups(), order = [];
     for (let r = 0; r < 40; r++) groups.forEach(g => { if (g[r]) order.push(g[r]); });   // one line from every group first, then a second, and so on
     const cl = claimVoiceLists();   // today's ten claims first, then his comments, then every other claim
-    [...Object.values(FIXED_LINES), ...cl.today, ...order, ...cl.rest].slice(0, cellular ? 70 : 9999).forEach(t => Clips.warm(t));
+    essentialList = [...Object.values(FIXED_LINES), ...cl.today, ...order.slice(0, groups.length * (cellular ? 1 : 2))];
+    [...essentialList, ...order.slice(groups.length * (cellular ? 1 : 2)), ...cl.rest].slice(0, cellular ? Math.max(70, essentialList.length) : 9999).forEach(t => Clips.warm(t));
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
   return {
-    speak, cancel, status, estimate, warmAll,
+    speak, cancel, status, estimate, warmAll, essential: () => essentialList,
     available: () => Speech.ok || Clips.ready,
     mouth: () => (ClipPlayer.active ? ClipPlayer.mouth() : Speech.mouth()),
     shape: () => (ClipPlayer.active ? ClipPlayer.shape : Speech.shape()),
@@ -987,6 +994,7 @@ const Scene3D = (() => {
   const api = {
     get ok() { return ok; }, init, burst, P: () => P,
     setHeight(h) { targetH = h; },
+    lowerQuality() { if (!renderer) return false; const pr = renderer.getPixelRatio(); if (pr <= .8) return false; renderer.setPixelRatio(Math.max(.75, pr * .8)); resize(true); return true; },
     punch(a = 4) { fovPunch = a; }, shake(a = .06) { if (!REDUCED) shake = a; },
     zoomTo(z) { zoomT = z; },
     frame(dt, t, pose) {
@@ -1700,13 +1708,16 @@ paintAudio(); paintVoice();
 document.addEventListener('pointerdown', () => Snd.init(), { passive: true });
 
 let last = performance.now(), T = 0, lastRender = 0, rafId = 0;
+let slowAvg = 33, frames = 0, lastDowngrade = 0;
 const TARGET_FRAME_MS = matchMedia('(max-width: 700px), (pointer: coarse)').matches ? 1000 / 30 : 1000 / 45;
 function loop(now) {
   if (document.hidden) { rafId = 0; return; }
   rafId = requestAnimationFrame(loop);
   if (now - lastRender < TARGET_FRAME_MS) return;
   lastRender = now;
-  const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
+  const gap = now - last, dt = Math.min(.05, gap / 1000); last = now; T += dt;
+  // If the phone cannot keep up, draw fewer pixels: a starved main thread is what makes audio crackle.
+  slowAvg = slowAvg * .95 + Math.min(gap, 200) * .05; if (++frames > 90 && slowAvg > 48 && now - lastDowngrade > 2500 && Scene3D.lowerQuality()) { lastDowngrade = now; slowAvg = 33; }
   let env = VoiceProviders.active() ? VoiceProviders.mouth() : Snd.mouth();
   if (env < 0) env = Prof.talking ? Math.abs(Math.sin(T * 17)) * .7 * (.6 + .4 * Math.sin(T * 5)) : 0;
   const pose = Prof.update(dt, T, env, env > 0 ? VoiceProviders.shape() : 0);
@@ -1736,11 +1747,19 @@ function claimVoiceLists() {
 function showEnter() {
   if (Gesture.seen) return;
   const d = document.createElement('div'); d.id = 'enter';
-  d.innerHTML = '<h2>The Bluff Professor</h2><button type="button" id="enterBtn">Enter the lecture theatre</button><small id="enterNote">Sound on. The professor speaks.</small>';
-  document.body.appendChild(d); document.body.classList.add('gated');
-  const note = $('#enterNote');
-  const tick = setInterval(() => { if (Clips.wanted) note.textContent = 'Warming up the professor\u2019s voice\u2026 ' + Math.round(Clips.progress() * 100) + '%'; if (Clips.wanted && Clips.progress() >= 1) { note.textContent = 'Sound on. The professor speaks.'; clearInterval(tick); } }, 300);
-  const go = () => { clearInterval(tick); document.body.classList.remove('gated'); d.classList.add('gone'); setTimeout(() => d.remove(), 500); };
+  d.innerHTML = '<h2>The Bluff Professor</h2><button type="button" id="enterBtn" disabled>Enter the lecture theatre</button><small id="enterNote">Loading the professor\u2019s voice\u2026</small>';
+  document.body.appendChild(d); document.body.classList.add('gated'); Gesture.hold(true);
+  const note = $('#enterNote'), btn = $('#enterBtn'), t0 = performance.now(); let ready = false;
+  const greet = pendingSay && pendingSay.text; if (greet) Clips.warm(greet, true);
+  const open = msg => { ready = true; btn.disabled = false; d.classList.add('ready'); Gesture.hold(false); note.textContent = msg; };
+  const tick = setInterval(() => {
+    const list = [...Voice.essential(), ...(greet ? [greet] : [])], total = list.length, got = list.filter(t => Clips.isReady(t)).length;
+    if (!Speech.enabled || (navigator.connection && navigator.connection.saveData) || Clips.failed) { clearInterval(tick); return open('Sound on. The professor speaks.'); }
+    if (total && got >= total) { clearInterval(tick); return open('Sound on. The professor speaks.'); }
+    if (performance.now() - t0 > 25000) { clearInterval(tick); return open('Slow connection. Starting now; his voice will catch up.'); }
+    if (total) note.textContent = 'Loading the professor\u2019s voice\u2026 ' + Math.round(got / total * 100) + '%';
+  }, 250);
+  const go = () => { if (!ready) return; clearInterval(tick); document.body.classList.remove('gated'); d.classList.add('gone'); setTimeout(() => d.remove(), 500); };
   d.addEventListener('click', go);
 }
 // Offline and install: the service worker saves the game and every clip played; the browser's install prompt is offered on home.

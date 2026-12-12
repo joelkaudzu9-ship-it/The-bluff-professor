@@ -1,5 +1,10 @@
 # Change log
 
+## Entry waits for the voice; calmer audio on phones
+
+- **The entry button stays disabled until the essential voice is downloaded:** today's ten claim readings, his greeting, and a first pass of his comments (about 100 clips, 3 MB; about 60 clips on mobile data). It shows a percentage. The rest keeps downloading in the background. If the network is very slow it opens after 25 s with a note instead of blocking forever. A tap on the unready screen does nothing (it no longer counts as the audio-unlocking tap).
+- **Phone audio noise (reported: smooth on desktop, noisy on phone).** Likely causes fixed, not confirmed on a real phone: the audio context now asks the phone for a larger buffer (`latencyHint: 'playback'`; the small default buffer crackles when the phone is also drawing the 3D scene); the browser's default aggressive compressor was replaced by a gentle limiter with an 80 Hz high-pass (tiny speakers distort on bass); voice clips now go through the same limiter instead of straight to the speaker, so voice plus music cannot clip; music is quieter on touch devices; and if the phone cannot keep up, the 3D picture drops its pixel count automatically (up to three steps) to free the processor.
+
 ## Offline install and a professor who remembers you
 
 - **Installable and offline.** Added a web app manifest, icons and a service worker (`sw.js`). After the first visit the game and every voice clip it has fetched are saved on the phone, so repeat visits use no data and work offline. Home shows "Install on your phone" where the browser allows it (iPhone: Share, then Add to Home Screen). Updates arrive on the next online visit (pages and data are fetched network-first). Background loading now also fetches the claim readings (today's ten first), which offline play needed.

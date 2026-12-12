@@ -102,3 +102,13 @@ test('offline install and career progression are wired', () => {
   const { lines } = JSON.parse(execFileSync('node', [path.join(root, 'tools', 'extract_lines.cjs')], { encoding: 'utf8' }));
   for (const k of ['weakZoo', 'strongAnat', 'rank1', 'rank6', 'award_firstclass', 'award_marathon', 'backStreak', 'backLong']) assert.ok(lines[k] && lines[k].length >= 2, k);
 });
+
+test('entry waits for the essential voice; audio chain is phone-friendly', () => {
+  assert.match(html, /id="enterBtn" disabled/);
+  assert.match(html, /Gesture\.hold\(true\)/);
+  assert.match(html, /performance\.now\(\) - t0 > 25000/, 'a slow network cannot block entry forever');
+  assert.match(html, /latencyHint: 'playback'/);
+  assert.match(html, /hp\.type = 'highpass'/);
+  assert.match(html, /analyser\.connect\(Snd\.voiceBus \|\| c\.destination\)/, 'voice clips share the limiter');
+  assert.match(html, /lowerQuality\(\)/);
+});
