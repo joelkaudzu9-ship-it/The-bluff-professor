@@ -1,5 +1,10 @@
 # Change log
 
+## Sharper professor on phones; voice-lab link removed
+
+- **The "mosaic" look on phones:** the 3D canvas was drawn at 1x on a 3x phone screen (and my automatic quality drop could push it lower), without edge smoothing, then stretched, so he looked blocky. Phones now draw at up to 2x with antialiasing, and the automatic downgrade never goes below 1.25x. Measured on an emulated 390x844 3x phone: canvas 390x421 px before, 780x843 px after, with smooth edges.
+- Removed the "Audition the professor's voice" link and the unused `voice-lab.html` page.
+
 ## Entry waits for the voice; calmer audio on phones
 
 - **The entry button stays disabled until the essential voice is downloaded:** today's ten claim readings, his greeting, and a first pass of his comments (about 100 clips, 3 MB; about 60 clips on mobile data). It shows a percentage. The rest keeps downloading in the background. If the network is very slow it opens after 25 s with a note instead of blocking forever. A tap on the unready screen does nothing (it no longer counts as the audio-unlocking tap).

@@ -115,7 +115,6 @@ button.ghost{border-color:rgba(216,179,107,.7);color:#e2c17e;background:rgba(18,
 .why{color:#e5d9c6;font-size:.96rem;line-height:1.5}
 .title{color:#e3c17d;letter-spacing:-.03em}
 .note{color:#b7a58b;line-height:1.5}
-.voiceLabLink{display:inline-block;margin-top:16px;color:#d9bd82;font-size:.86rem;text-decoration:underline;text-underline-offset:4px;opacity:.9}.voiceLabLink:hover{color:#f0d9a8}
 #screen{padding-bottom:10px}
 @media(max-height:700px){:root{--sh:270px}#spacer{height:calc(var(--sh) - 24px)}#stage{height:var(--sh)}.card{padding:25px 20px 23px}.zone{min-height:130px}.bubbleWrap{margin-bottom:7px}}
 @media(max-width:380px){#ui{padding-left:12px;padding-right:12px}#hud{left:9px;right:9px}.pill{font-size:.78rem;padding:6px 9px}#mute,#voice,#music{width:34px;height:34px}h1{font-size:2.35rem}.card p{font-size:1.12rem}.btns button{font-size:.96rem}}
@@ -963,9 +962,9 @@ const Scene3D = (() => {
   function init(canvas) {
     const mobileGPU = matchMedia('(max-width: 700px), (pointer: coarse)').matches;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobileGPU, alpha: true, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch (e) { return false; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileGPU ? 1.25 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileGPU ? 2 : 1.5));   // phones draw at up to 2x so edges stay smooth
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     THREE.ColorManagement.enabled = true; renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
     scene = new THREE.Scene(); scene.background = new THREE.Color(0x17100f); scene.fog = new THREE.Fog(0x17100f, 7, 14);
@@ -994,7 +993,7 @@ const Scene3D = (() => {
   const api = {
     get ok() { return ok; }, init, burst, P: () => P,
     setHeight(h) { targetH = h; },
-    lowerQuality() { if (!renderer) return false; const pr = renderer.getPixelRatio(); if (pr <= .8) return false; renderer.setPixelRatio(Math.max(.75, pr * .8)); resize(true); return true; },
+    lowerQuality() { if (!renderer) return false; const pr = renderer.getPixelRatio(); if (pr <= 1.3) return false; renderer.setPixelRatio(Math.max(1.25, pr * .85)); resize(true); return true; },   // never below 1.25x, so he never turns blocky
     punch(a = 4) { fovPunch = a; }, shake(a = .06) { if (!REDUCED) shake = a; },
     zoomTo(z) { zoomT = z; },
     frame(dt, t, pose) {
@@ -1464,7 +1463,6 @@ function home() {
     <p class="sub" id="homeSub">He states a fact. You decide if it is real or nonsense. He will have opinions about your answer.</p>
     <button class="main" id="go">${challengeMode ? `Accept lecture challenge #${activeDay + 1}` : played ? 'Attend a lecture' : prelaunch ? 'Preview the lecture (practice)' : `Attend today's lecture #${dayNum() + 1}`}</button>
     ${played ? `<button class="ghost" id="res">Today's lecture result · ${saved.score}/10</button>` : '<button class="ghost" id="pr">Attend a different lecture</button>'}${courseChips()}
-    <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
     <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds of thinking · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'Attend as many lectures as you like. Each day has one shared lecture that counts for your streak.'}</p>
     <button class="ghost" id="tr">My transcript</button>
     <button class="ghost" id="install" hidden>Install on your phone</button></div>`);
@@ -1645,7 +1643,6 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
     ${daily ? '<input id="myname" maxlength="16" placeholder="Your name for challenge links (optional)" autocomplete="nickname" style="width:100%;max-width:340px;margin:0 auto 10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:rgba(0,0,0,.35);color:#f3e7d0;font:inherit;font-size:.9rem;text-align:center">' : ''}
     ${daily ? '<button class="ghost" id="duel">Challenge a friend ↗</button>' : ''}
     <button class="ghost" id="pr">Attend another lecture</button>${courseChips()}
-    <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
     <p class="note">${daily ? 'The next daily lecture opens at midnight UTC. Extra lectures are always open.' : 'Extra lectures do not affect your daily result or streak.'}</p></div>`);
   $('.title').textContent = t;
   if (mode === 'duel' && rival && rival.s !== null && daily) {
@@ -1717,7 +1714,7 @@ function loop(now) {
   lastRender = now;
   const gap = now - last, dt = Math.min(.05, gap / 1000); last = now; T += dt;
   // If the phone cannot keep up, draw fewer pixels: a starved main thread is what makes audio crackle.
-  slowAvg = slowAvg * .95 + Math.min(gap, 200) * .05; if (++frames > 90 && slowAvg > 48 && now - lastDowngrade > 2500 && Scene3D.lowerQuality()) { lastDowngrade = now; slowAvg = 33; }
+  slowAvg = slowAvg * .95 + Math.min(gap, 200) * .05; if (++frames > 90 && slowAvg > 60 && now - lastDowngrade > 2500 && Scene3D.lowerQuality()) { lastDowngrade = now; slowAvg = 33; }
   let env = VoiceProviders.active() ? VoiceProviders.mouth() : Snd.mouth();
   if (env < 0) env = Prof.talking ? Math.abs(Math.sin(T * 17)) * .7 * (.6 + .4 * Math.sin(T * 5)) : 0;
   const pose = Prof.update(dt, T, env, env > 0 ? VoiceProviders.shape() : 0);

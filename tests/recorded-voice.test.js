@@ -112,3 +112,10 @@ test('entry waits for the essential voice; audio chain is phone-friendly', () =>
   assert.match(html, /analyser\.connect\(Snd\.voiceBus \|\| c\.destination\)/, 'voice clips share the limiter');
   assert.match(html, /lowerQuality\(\)/);
 });
+
+test('phone picture quality and no voice-lab link', () => {
+  assert.doesNotMatch(html, /voice-lab/); assert.doesNotMatch(html, /voiceLabLink/);
+  assert.match(html, /antialias: true/);
+  assert.match(html, /mobileGPU \? 2 : 1\.5/, 'phones render at up to 2x');
+  assert.match(html, /Math\.max\(1\.25, pr \* \.85\)/, 'adaptive quality never drops below 1.25x');
+});
