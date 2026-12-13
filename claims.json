@@ -1966,5 +1966,317 @@
     },
     "category": "FOOD",
     "difficulty": 2
+  },
+  {
+    "id": 165,
+    "t": "Your heart sits entirely on the left side of your chest.",
+    "a": false,
+    "why": "The heart sits in the front of the chest, slightly behind and to the left of the breastbone, which is in the middle of the chest.",
+    "source": {
+      "label": "Cleveland Clinic — Heart",
+      "url": "https://my.clevelandclinic.org/health/body/21704-heart"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 1
+  },
+  {
+    "id": 166,
+    "t": "Every artery in the body carries oxygen-rich blood.",
+    "a": false,
+    "why": "The pulmonary artery is the only artery that carries oxygen-poor blood; it takes blood from the heart to the lungs to pick up oxygen.",
+    "source": {
+      "label": "Cleveland Clinic — Arteries",
+      "url": "https://my.clevelandclinic.org/health/body/22896-arteries"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 3
+  },
+  {
+    "id": 167,
+    "t": "The left lung has two lobes, while the right lung has three.",
+    "a": true,
+    "why": "The right lung has superior, middle and inferior lobes. The left lung has two, and its upper lobe has an indent called the cardiac notch to make room for the heart.",
+    "source": {
+      "label": "Cleveland Clinic — Lungs",
+      "url": "https://my.clevelandclinic.org/health/body/8960-lungs"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 168,
+    "t": "A person needs two working kidneys to survive.",
+    "a": false,
+    "why": "Many people live long, healthy lives with just one kidney, because the remaining kidney can grow and take on much of the extra work.",
+    "source": {
+      "label": "Cleveland Clinic — Can You Live With One Kidney?",
+      "url": "https://health.clevelandclinic.org/can-you-live-with-one-kidney"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 169,
+    "t": "The small intestine is shorter than the large intestine.",
+    "a": false,
+    "why": "The small intestine is the longest part of the digestive tract, even though it is narrow, only about as wide as an index finger.",
+    "source": {
+      "label": "Cleveland Clinic — Small Intestine",
+      "url": "https://my.clevelandclinic.org/health/body/22135-small-intestine"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 170,
+    "t": "The liver is one of the few organs that can regenerate itself.",
+    "a": true,
+    "why": "The liver is the largest internal organ and one of the only organs that can regenerate itself.",
+    "source": {
+      "label": "Cleveland Clinic — Liver",
+      "url": "https://my.clevelandclinic.org/health/body/21481-liver"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 171,
+    "t": "The brain itself has no pain receptors.",
+    "a": true,
+    "why": "There are no pain-sensing nerve endings in brain tissue itself. Headache pain comes from tissues around the brain, such as its protective layers and nearby blood vessels.",
+    "source": {
+      "label": "BrainFacts.org (Society for Neuroscience) — If the brain can't feel pain, why do I get headaches?",
+      "url": "https://brainfacts.org/ask-an-expert/if-the-brain-cant-feel-pain-why-do-i-get-headaches"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 3
+  },
+  {
+    "id": 172,
+    "t": "The cerebellum helps maintain your balance and coordination.",
+    "a": true,
+    "why": "The cerebellum maintains balance, posture, coordination and fine motor skills.",
+    "source": {
+      "label": "Cleveland Clinic — Brain",
+      "url": "https://my.clevelandclinic.org/health/body/22638-brain"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 173,
+    "t": "Bones are dry, dead structures, like the ones in a museum skeleton.",
+    "a": false,
+    "why": "Bones are living tissue. They are constantly growing, changing and replacing their own cells throughout your life.",
+    "source": {
+      "label": "Cleveland Clinic — Bones",
+      "url": "https://my.clevelandclinic.org/health/body/25176-bones"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 1
+  },
+  {
+    "id": 174,
+    "t": "The femur, or thigh bone, is the longest and strongest bone in the body.",
+    "a": true,
+    "why": "The femur is the longest, strongest bone in the human body.",
+    "source": {
+      "label": "Cleveland Clinic — Femur (Thigh Bone)",
+      "url": "https://my.clevelandclinic.org/health/body/22503-femur"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 1
+  },
+  {
+    "id": 175,
+    "t": "Plasma, the liquid part of blood, makes up more than half of your blood.",
+    "a": true,
+    "why": "Plasma makes up about 55 percent of blood, and red blood cells make up most of the rest.",
+    "source": {
+      "label": "Cleveland Clinic — Blood",
+      "url": "https://my.clevelandclinic.org/health/body/24836-blood"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 3
+  },
+  {
+    "id": 176,
+    "t": "Red blood cells are the blood cells that fight infection.",
+    "a": false,
+    "why": "White blood cells fight infections. Red blood cells carry oxygen to the body's cells.",
+    "source": {
+      "label": "Cleveland Clinic — Blood",
+      "url": "https://my.clevelandclinic.org/health/body/24836-blood"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 1
+  },
+  {
+    "id": 177,
+    "t": "Blood cells are made in the bone marrow inside your bones.",
+    "a": true,
+    "why": "Bone marrow is soft, fatty tissue that produces red blood cells, white blood cells and platelets.",
+    "source": {
+      "label": "Cleveland Clinic — Bones",
+      "url": "https://my.clevelandclinic.org/health/body/25176-bones"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 178,
+    "t": "Colour-blind people see the world only in black and white.",
+    "a": false,
+    "why": "Most of the time colour vision deficiency makes it hard to tell certain colours apart. Seeing no colour at all is rare.",
+    "source": {
+      "label": "National Eye Institute (NIH) — Color Blindness",
+      "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 179,
+    "t": "Your sense of smell plays a big part in how food tastes.",
+    "a": true,
+    "why": "Without smell, foods tend to taste bland. The senses of smell and taste work closely together.",
+    "source": {
+      "label": "NIDCD (NIH) — Smell Disorders",
+      "url": "https://www.nidcd.nih.gov/health/smell-disorders"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 1
+  },
+  {
+    "id": 180,
+    "t": "Your skin is made up of three layers.",
+    "a": true,
+    "why": "The skin has three layers of tissue: the epidermis, the dermis and the hypodermis.",
+    "source": {
+      "label": "Cleveland Clinic — Skin",
+      "url": "https://my.clevelandclinic.org/health/body/10978-skin"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 181,
+    "t": "Tooth enamel slowly grows back if it is worn away.",
+    "a": false,
+    "why": "Enamel is the hardest substance in the body, but once it is gone it does not grow back.",
+    "source": {
+      "label": "Cleveland Clinic — Tooth Enamel",
+      "url": "https://my.clevelandclinic.org/health/body/24798-tooth-enamel"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 182,
+    "t": "Your funny bone is a bone in your elbow.",
+    "a": false,
+    "why": "The funny bone is not a bone at all. The tingle comes from bumping the ulnar nerve, which runs near the surface at the elbow.",
+    "source": {
+      "label": "Cleveland Clinic — Ulnar Nerve",
+      "url": "https://my.clevelandclinic.org/health/body/21664-ulnar-nerve"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 1
+  },
+  {
+    "id": 183,
+    "t": "Your heart stops for a moment when you sneeze.",
+    "a": false,
+    "why": "The heart does not stop when you sneeze. Its rhythm may be briefly thrown off, but it keeps beating.",
+    "source": {
+      "label": "Cleveland Clinic — Does Your Heart Stop When You Sneeze?",
+      "url": "https://health.clevelandclinic.org/does-your-heart-stop-when-you-sneeze/"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 1
+  },
+  {
+    "id": 184,
+    "t": "The pea-sized pituitary gland controls many of the body's other hormone glands.",
+    "a": true,
+    "why": "The pituitary is a small, pea-sized gland at the base of the brain. It releases hormones and controls the function of many other endocrine glands.",
+    "source": {
+      "label": "Cleveland Clinic — Pituitary Gland",
+      "url": "https://my.clevelandclinic.org/health/body/21459-pituitary-gland"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 3
+  },
+  {
+    "id": 185,
+    "t": "Only females produce the hormone estrogen.",
+    "a": false,
+    "why": "Males make estrogen too, just in much lower amounts, partly by converting small amounts of testosterone.",
+    "source": {
+      "label": "Cleveland Clinic — Estrogen",
+      "url": "https://my.clevelandclinic.org/health/body/22353-estrogen"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 3
+  },
+  {
+    "id": 186,
+    "t": "You cannot live without your spleen.",
+    "a": false,
+    "why": "The spleen filters blood and is part of the immune system, but it is possible to live without one.",
+    "source": {
+      "label": "Cleveland Clinic — Spleen",
+      "url": "https://my.clevelandclinic.org/health/body/21567-spleen"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 3
+  },
+  {
+    "id": 187,
+    "t": "Your inner ear helps with balance as well as hearing.",
+    "a": true,
+    "why": "The inner ear houses the vestibular system, which helps you keep your balance. The cochlea handles hearing.",
+    "source": {
+      "label": "Cleveland Clinic — Inner Ear",
+      "url": "https://my.clevelandclinic.org/health/body/24340-inner-ear"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 188,
+    "t": "Muscles that line some organs work involuntarily, without conscious control.",
+    "a": true,
+    "why": "Smooth muscles line the inside of some organs and are involuntary. Skeletal muscles are the voluntary ones.",
+    "source": {
+      "label": "Cleveland Clinic — Muscle",
+      "url": "https://my.clevelandclinic.org/health/body/21887-muscle"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 3
+  },
+  {
+    "id": 189,
+    "t": "The left side of your brain controls movement on the right side of your body.",
+    "a": true,
+    "why": "The left hemisphere controls movement and processes sensation for the right side of the body, and the right hemisphere does the same for the left side.",
+    "source": {
+      "label": "Cleveland Clinic — Left Brain vs. Right Brain",
+      "url": "https://health.clevelandclinic.org/left-brain-vs-right-brain"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 190,
+    "t": "Some people are mainly left-brained, while others are mainly right-brained.",
+    "a": false,
+    "why": "The brain doesn't really work that way. Research hasn't shown that one hemisphere is substantially stronger or dominant in a given person.",
+    "source": {
+      "label": "Cleveland Clinic — Left Brain vs. Right Brain",
+      "url": "https://health.clevelandclinic.org/left-brain-vs-right-brain"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
   }
 ]

@@ -55,7 +55,8 @@ const shipped = JSON.parse(html.match(/const DAILY_POOL_VERSIONS = (\[[\s\S]*?\]
 assert.strictEqual(shipped[shipped.length - 1].poolSize, claims.length, 'Shipped pool must cover the whole bank');
 const getS = loadDailySet(claims, shipped);
 for (let day = 0; day < 2; day++) assert.strictEqual(JSON.stringify(getS(day).map(c => c.id)), JSON.stringify(getV1(day).map(c => c.id)), `Shipped edition ${day} changed`);
-assert(getS(2).every(c => c.id > 80), 'The first edition after the upgrade must be all new claims');
-const days = Array.from({ length: 16 }, (_, i) => getS(3 + i)).flat().map(c => c.id);
-assert.strictEqual(new Set(days).size, 160, 'A full cycle of the shipped pool must not repeat a claim');
+assert(getS(2).every(c => c.id > 80 && c.id <= 164), 'The first edition after the first upgrade must be all new claims');
+assert(getS(3).every(c => c.id > 164), 'The first edition after the anatomy upgrade must be all new claims');
+const cycle = Math.floor(claims.length / 10), days = Array.from({ length: cycle }, (_, i) => getS(4 + i)).flat().map(c => c.id);
+assert.strictEqual(new Set(days).size, cycle * 10, 'A full cycle of the shipped pool must not repeat a claim');
 console.log('PASS: 80-claim category- and difficulty-balanced rotation, determinism, historical stability, future pool extension, and UTC launch boundary.');

@@ -4734,6 +4734,188 @@
 "d": 4.54,
 "b": 31989,
 "speed": 0.95
+},
+"47b7edb4990e2950": {
+"t": "Your heart sits entirely on the left side of your chest.",
+"say": "Your heart sits entirely on the left side of your chest.",
+"d": 3.43,
+"b": 24261,
+"speed": 0.95
+},
+"6a8632dfd18d4cf9": {
+"t": "Every artery in the body carries oxygen-rich blood.",
+"say": "Every artery in the body carries oxygen-rich blood.",
+"d": 3.7,
+"b": 26109,
+"speed": 0.95
+},
+"c793b00a9ebad796": {
+"t": "The left lung has two lobes, while the right lung has three.",
+"say": "The left lung has two lobes, while the right lung has three.",
+"d": 4.66,
+"b": 32829,
+"speed": 0.95
+},
+"552834b7f203f82f": {
+"t": "A person needs two working kidneys to survive.",
+"say": "A person needs two working kidneys to survive.",
+"d": 3.48,
+"b": 24597,
+"speed": 0.95
+},
+"81bbca7be2861845": {
+"t": "The small intestine is shorter than the large intestine.",
+"say": "The small intestine is shorter than the large intestine.",
+"d": 3.86,
+"b": 27285,
+"speed": 0.95
+},
+"d22455d2b918d552": {
+"t": "The liver is one of the few organs that can regenerate itself.",
+"say": "The liver is one of the few organs that can regenerate itself.",
+"d": 4.06,
+"b": 28629,
+"speed": 0.95
+},
+"1aae6f4369a0e953": {
+"t": "The brain itself has no pain receptors.",
+"say": "The brain itself has no pain receptors.",
+"d": 2.95,
+"b": 20901,
+"speed": 0.95
+},
+"a0bac7e889519854": {
+"t": "The cerebellum helps maintain your balance and coordination.",
+"say": "The cerebellum helps maintain your balance and coordination.",
+"d": 3.94,
+"b": 27789,
+"speed": 0.95
+},
+"39b0e2c51324c591": {
+"t": "Bones are dry, dead structures, like the ones in a museum skeleton.",
+"say": "Bones are dry, dead structures, like the ones in a museum skeleton.",
+"d": 5.23,
+"b": 36861,
+"speed": 0.95
+},
+"54ef008510573dc3": {
+"t": "The femur, or thigh bone, is the longest and strongest bone in the body.",
+"say": "The femur, or thigh bone, is the longest and strongest bone in the body.",
+"d": 5.26,
+"b": 37029,
+"speed": 0.95
+},
+"07647021426f0c0b": {
+"t": "Plasma, the liquid part of blood, makes up more than half of your blood.",
+"say": "Plasma, the liquid part of blood, makes up more than half of your blood.",
+"d": 4.82,
+"b": 34005,
+"speed": 0.95
+},
+"557fb90dc43aa391": {
+"t": "Red blood cells are the blood cells that fight infection.",
+"say": "Red blood cells are the blood cells that fight infection.",
+"d": 3.65,
+"b": 25773,
+"speed": 0.95
+},
+"d544535145241c9b": {
+"t": "Blood cells are made in the bone marrow inside your bones.",
+"say": "Blood cells are made in the bone marrow inside your bones.",
+"d": 3.77,
+"b": 26613,
+"speed": 0.95
+},
+"817d71523597dd70": {
+"t": "Colour-blind people see the world only in black and white.",
+"say": "Colour-blind people see the world only in black and white.",
+"d": 3.62,
+"b": 25605,
+"speed": 0.95
+},
+"4bc92cf45319553a": {
+"t": "Your sense of smell plays a big part in how food tastes.",
+"say": "Your sense of smell plays a big part in how food tastes.",
+"d": 3.72,
+"b": 26277,
+"speed": 0.95
+},
+"fdbc4ba4e8712fe0": {
+"t": "Your skin is made up of three layers.",
+"say": "Your skin is made up of three layers.",
+"d": 2.76,
+"b": 19557,
+"speed": 0.95
+},
+"644c501467829cc8": {
+"t": "Tooth enamel slowly grows back if it is worn away.",
+"say": "Tooth enamel slowly grows back if it is worn away.",
+"d": 3.48,
+"b": 24597,
+"speed": 0.95
+},
+"49ced250fcc18c6e": {
+"t": "Your funny bone is a bone in your elbow.",
+"say": "Your funny bone is a bone in your elbow.",
+"d": 3.1,
+"b": 21909,
+"speed": 0.95
+},
+"bede2a94ca93cf84": {
+"t": "Your heart stops for a moment when you sneeze.",
+"say": "Your heart stops for a moment when you sneeze.",
+"d": 2.78,
+"b": 19725,
+"speed": 0.95
+},
+"124f7c73914074f5": {
+"t": "The pea-sized pituitary gland controls many of the body's other hormone glands.",
+"say": "The pea-sized pituitary gland controls many of the body's other hormone glands.",
+"d": 5.16,
+"b": 36357,
+"speed": 0.95
+},
+"21a2275a1f940106": {
+"t": "Only females produce the hormone estrogen.",
+"say": "Only females produce the hormone estrogen.",
+"d": 3.17,
+"b": 22413,
+"speed": 0.95
+},
+"3339e35d27a3939b": {
+"t": "You cannot live without your spleen.",
+"say": "You cannot live without your spleen.",
+"d": 2.5,
+"b": 17709,
+"speed": 0.95
+},
+"7204c464553a9eb8": {
+"t": "Your inner ear helps with balance as well as hearing.",
+"say": "Your inner ear helps with balance as well as hearing.",
+"d": 3.43,
+"b": 24261,
+"speed": 0.95
+},
+"c160af8013e1bdaa": {
+"t": "Muscles that line some organs work involuntarily, without conscious control.",
+"say": "Muscles that line some organs work involuntarily, without conscious control.",
+"d": 5.47,
+"b": 38541,
+"speed": 0.95
+},
+"069d40fe8c0b9b40": {
+"t": "The left side of your brain controls movement on the right side of your body.",
+"say": "The left side of your brain controls movement on the right side of your body.",
+"d": 4.54,
+"b": 31989,
+"speed": 0.95
+},
+"e7b7e3d586f51f63": {
+"t": "Some people are mainly left-brained, while others are mainly right-brained.",
+"say": "Some people are mainly left-brained, while others are mainly right-brained.",
+"d": 5.11,
+"b": 36021,
+"speed": 0.95
 }
 }
 }

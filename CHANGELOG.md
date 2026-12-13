@@ -1,5 +1,12 @@
 # Change log
 
+## Anatomy course fixed (from a player's suggestion)
+
+- **Bug:** since the "two per category" rule, picking a course gave only two claims from it and the rest from other topics. Now a chosen course always fills first with its own claims (a multi-topic course like Zoology allows up to four per topic); off-topic claims are used only if the course runs out. Simulated four lectures per course: Anatomy, Zoology and History and Culture were 40 of 40 on topic.
+- **26 new anatomy and physiology claims** (bones, heart, lungs, brain, digestion, kidneys, senses, skin, hormones), each checked against a fetched source page; bank is now 190 (101 true, 89 false). Clips rendered (702 clips, 22.9 MB).
+- Tomorrow's daily is made of the new claims first (new pool version, day 3).
+- Thin courses: Technology has 23 claims and Space and Science 27, so repeats come sooner there; the Anatomy course still contains some older health-myth claims (sugar, colds) alongside real anatomy.
+
 ## Campus League (phase 1)
 
 - Optional: pick a nickname (not a real name) and a programme to join. Everyone else stays anonymous and the core game is unchanged.

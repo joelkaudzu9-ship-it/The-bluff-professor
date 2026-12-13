@@ -1,6 +1,6 @@
 # Bluff Professor — Claim Source Audit
 
-The claim bank contains 164 unique claims. Every record includes a source label and HTTPS URL, a concise category, and a difficulty value from 1 (easy) to 3 (hard). Source links are displayed after each answer.
+The claim bank contains 190 unique claims. Every record includes a source label and HTTPS URL, a concise category, and a difficulty value from 1 (easy) to 3 (hard). Source links are displayed after each answer.
 
 The first 80 claims cover 16 categories. Difficulty is distributed across the bank (28 easy, 27 medium, 25 hard). Some claims simplify research or historical evidence into a short game statement; the accompanying explanation and source should be read together. Recheck source availability and wording before a public commercial launch.
 
@@ -172,3 +172,31 @@ The first 80 claims cover 16 categories. Difficulty is distributed across the ba
 | 164 | FOOD | 2 | Cooking a dish with wine or spirits burns off all of the alcohol. | [Idaho State University — Does alcohol burn off during cooking?](https://isu.edu/news/2019-fall/no-worries-the-alcohol-burns-off-during-cookingbut-does-it-really.html) |
 
 Claims 81-164 were added after each source page was opened and checked; the `why` lines were trimmed to what the page says. Less authoritative sources used: NPR, Live Science, BBC Science Focus, Mental Floss, World History Encyclopedia. Please spot-check before wide promotion.
+| 165 | HUMAN BODY | 1 | Your heart sits entirely on the left side of your chest. | [Cleveland Clinic — Heart](https://my.clevelandclinic.org/health/body/21704-heart) |
+| 166 | HUMAN BODY | 3 | Every artery in the body carries oxygen-rich blood. | [Cleveland Clinic — Arteries](https://my.clevelandclinic.org/health/body/22896-arteries) |
+| 167 | HUMAN BODY | 2 | The left lung has two lobes, while the right lung has three. | [Cleveland Clinic — Lungs](https://my.clevelandclinic.org/health/body/8960-lungs) |
+| 168 | HUMAN BODY | 2 | A person needs two working kidneys to survive. | [Cleveland Clinic — Can You Live With One Kidney?](https://health.clevelandclinic.org/can-you-live-with-one-kidney) |
+| 169 | HUMAN BODY | 2 | The small intestine is shorter than the large intestine. | [Cleveland Clinic — Small Intestine](https://my.clevelandclinic.org/health/body/22135-small-intestine) |
+| 170 | HUMAN BODY | 2 | The liver is one of the few organs that can regenerate itself. | [Cleveland Clinic — Liver](https://my.clevelandclinic.org/health/body/21481-liver) |
+| 171 | HUMAN BODY | 3 | The brain itself has no pain receptors. | [BrainFacts.org (Society for Neuroscience) — If the brain can't feel pain, why do I get headaches?](https://brainfacts.org/ask-an-expert/if-the-brain-cant-feel-pain-why-do-i-get-headaches) |
+| 172 | HUMAN BODY | 2 | The cerebellum helps maintain your balance and coordination. | [Cleveland Clinic — Brain](https://my.clevelandclinic.org/health/body/22638-brain) |
+| 173 | HUMAN BODY | 1 | Bones are dry, dead structures, like the ones in a museum skeleton. | [Cleveland Clinic — Bones](https://my.clevelandclinic.org/health/body/25176-bones) |
+| 174 | HUMAN BODY | 1 | The femur, or thigh bone, is the longest and strongest bone in the body. | [Cleveland Clinic — Femur (Thigh Bone)](https://my.clevelandclinic.org/health/body/22503-femur) |
+| 175 | HUMAN BODY | 3 | Plasma, the liquid part of blood, makes up more than half of your blood. | [Cleveland Clinic — Blood](https://my.clevelandclinic.org/health/body/24836-blood) |
+| 176 | HUMAN BODY | 1 | Red blood cells are the blood cells that fight infection. | [Cleveland Clinic — Blood](https://my.clevelandclinic.org/health/body/24836-blood) |
+| 177 | HUMAN BODY | 2 | Blood cells are made in the bone marrow inside your bones. | [Cleveland Clinic — Bones](https://my.clevelandclinic.org/health/body/25176-bones) |
+| 178 | HUMAN BODY | 2 | Colour-blind people see the world only in black and white. | [National Eye Institute (NIH) — Color Blindness](https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/color-blindness) |
+| 179 | HUMAN BODY | 1 | Your sense of smell plays a big part in how food tastes. | [NIDCD (NIH) — Smell Disorders](https://www.nidcd.nih.gov/health/smell-disorders) |
+| 180 | HUMAN BODY | 2 | Your skin is made up of three layers. | [Cleveland Clinic — Skin](https://my.clevelandclinic.org/health/body/10978-skin) |
+| 181 | HUMAN BODY | 2 | Tooth enamel slowly grows back if it is worn away. | [Cleveland Clinic — Tooth Enamel](https://my.clevelandclinic.org/health/body/24798-tooth-enamel) |
+| 182 | HUMAN BODY | 1 | Your funny bone is a bone in your elbow. | [Cleveland Clinic — Ulnar Nerve](https://my.clevelandclinic.org/health/body/21664-ulnar-nerve) |
+| 183 | HUMAN BODY | 1 | Your heart stops for a moment when you sneeze. | [Cleveland Clinic — Does Your Heart Stop When You Sneeze?](https://health.clevelandclinic.org/does-your-heart-stop-when-you-sneeze/) |
+| 184 | HUMAN BODY | 3 | The pea-sized pituitary gland controls many of the body's other hormone glands. | [Cleveland Clinic — Pituitary Gland](https://my.clevelandclinic.org/health/body/21459-pituitary-gland) |
+| 185 | HUMAN BODY | 3 | Only females produce the hormone estrogen. | [Cleveland Clinic — Estrogen](https://my.clevelandclinic.org/health/body/22353-estrogen) |
+| 186 | HUMAN BODY | 3 | You cannot live without your spleen. | [Cleveland Clinic — Spleen](https://my.clevelandclinic.org/health/body/21567-spleen) |
+| 187 | HUMAN BODY | 2 | Your inner ear helps with balance as well as hearing. | [Cleveland Clinic — Inner Ear](https://my.clevelandclinic.org/health/body/24340-inner-ear) |
+| 188 | HUMAN BODY | 3 | Muscles that line some organs work involuntarily, without conscious control. | [Cleveland Clinic — Muscle](https://my.clevelandclinic.org/health/body/21887-muscle) |
+| 189 | HUMAN BODY | 2 | The left side of your brain controls movement on the right side of your body. | [Cleveland Clinic — Left Brain vs. Right Brain](https://health.clevelandclinic.org/left-brain-vs-right-brain) |
+| 190 | HUMAN BODY | 2 | Some people are mainly left-brained, while others are mainly right-brained. | [Cleveland Clinic — Left Brain vs. Right Brain](https://health.clevelandclinic.org/left-brain-vs-right-brain) |
+
+Claims 165-190 (anatomy and physiology) were added after each source page was fetched; several `why` lines were narrowed to what the page says. BrainFacts.org is used for the brain-pain claim.
