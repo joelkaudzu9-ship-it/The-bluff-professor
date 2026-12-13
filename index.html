@@ -1418,7 +1418,7 @@ function wireLectureButtons() {
 /* ---------- anonymous feedback: one message, no name, no account, sent straight to the author ---------- */
 // Set FEEDBACK_URL to the deployed Worker's /api/feedback address (the game on GitHub Pages needs the full https URL).
 // When the game itself is served by the Worker, the relative path works. While neither is available, the button stays hidden.
-const FEEDBACK_URL = '';
+const FEEDBACK_URL = 'https://the-bluff-professor.joelkaudzu9.workers.dev/api/feedback';
 const feedbackEndpoint = () => FEEDBACK_URL || (/github\.io$/.test(location.hostname) || location.protocol === 'file:' ? '' : '/api/feedback');
 const feedbackBtn = () => feedbackEndpoint() ? '<button class="ghost" id="fb">Tell the professor what you think (anonymous)</button>' : '';
 function feedbackScreen() {
