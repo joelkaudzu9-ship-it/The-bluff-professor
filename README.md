@@ -64,3 +64,13 @@ The automated tests cover the daily schedule and the recorded voice (every spoke
 The game is a static site. Any static host works (Cloudflare, GitHub Pages, Netlify). With Cloudflare, `wrangler.jsonc` serves the repository root; `.assetsignore` keeps developer files (tests, tools, docs) out of the public site while `voice/` is served. Deploy with `npx wrangler deploy`, or push to GitHub if Cloudflare is connected.
 
 `worker.js` still contains a `/hf/` proxy route that was only needed for the old in-browser neural voice. Nothing uses it any more and it can be removed.
+
+## Anonymous suggestion box
+
+The end-of-lecture and home screens have a "Tell the professor what you think (anonymous)" button. It posts one message to the Worker (`/api/feedback`), which stores only the text (max 1000 characters) in a KV namespace. No name, IP or device details are stored; a hashed IP lives for 60 seconds to stop floods, and a hidden honeypot field drops bots.
+
+Set-up (once, from a machine with Node):
+1. `npx wrangler deploy` (Wrangler creates the `FEEDBACK` KV namespace automatically).
+2. `npx wrangler secret put ADMIN_KEY` and choose a long passphrase.
+3. Read messages at `https://<your-worker>.workers.dev/inbox` (enter the passphrase; you can delete messages there).
+4. The game on GitHub Pages needs the full address: set `const FEEDBACK_URL = 'https://<your-worker>.workers.dev/api/feedback';` near the top of the feedback section in `index.html` and push. Until then the button stays hidden on GitHub Pages (it works as-is when the game is served by the Worker).

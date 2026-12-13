@@ -1,5 +1,11 @@
 # Change log
 
+## Anonymous suggestion box
+
+- New "Tell the professor what you think (anonymous)" screen (on the home and end-of-lecture screens): one text box, 1000 characters, no name or account. Drafts survive an accidental back-tap; failures keep the text so nothing is lost.
+- Worker: `POST /api/feedback` stores the text only (KV), with a 60-second per-sender cooldown (hashed IP, expires), a honeypot field, and CORS limited to your GitHub Pages site. `/inbox` is a passphrase-protected page to read and delete messages (`ADMIN_KEY` secret).
+- **Not live yet:** the Worker has to be deployed by you (steps in the README), then `FEEDBACK_URL` set in `index.html`. Until then the button is hidden on GitHub Pages. Tested here with a mock KV and a mocked endpoint, not against real Cloudflare.
+
 ## The daily lecture is shuffled for every player
 
 - The ten daily claims are still the same for everyone (so challenges stay fair), but each play now meets them in its own random order. Results are stored and shared in the common order, so challenge grids and friend comparisons still line up; unanswered claims show as blank squares.

@@ -1412,6 +1412,40 @@ function wireLectureButtons() {
   const n = Lectures.count(), note = $('.note'), st = Career.standing();
   if (note) note.insertAdjacentHTML('beforeend', `<br>Standing: ${st.name}${st.next ? ` · ${st.toNext} marks to ${st.next}` : ''}${n > 0 ? ` · Lectures today: ${n}` : ''}`);
   const tr = $('#tr'); if (tr) tr.onclick = () => { Snd.tap(); transcript(); };
+  const fb = $('#fb'); if (fb) fb.onclick = () => { Snd.tap(); feedbackScreen(); };
+}
+
+/* ---------- anonymous feedback: one message, no name, no account, sent straight to the author ---------- */
+// Set FEEDBACK_URL to the deployed Worker's /api/feedback address (the game on GitHub Pages needs the full https URL).
+// When the game itself is served by the Worker, the relative path works. While neither is available, the button stays hidden.
+const FEEDBACK_URL = '';
+const feedbackEndpoint = () => FEEDBACK_URL || (/github\.io$/.test(location.hostname) || location.protocol === 'file:' ? '' : '/api/feedback');
+const feedbackBtn = () => feedbackEndpoint() ? '<button class="ghost" id="fb">Tell the professor what you think (anonymous)</button>' : '';
+function feedbackScreen() {
+  goto('feedback'); Prof.setBase('idle'); hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden'; timerEl.style.visibility = 'hidden';
+  let draft = ''; try { draft = sessionStorage.getItem('bp_fb_draft') || ''; } catch {}
+  swap(`<div class="home feedback" style="text-align:center"><div class="edition-label">SUGGESTION BOX</div>
+    <div class="title">Tell me what you think</div>
+    <p class="note" style="margin:.2em 0 .9em">Anonymous. No name, no account. I get your message and nothing else about you. Bugs, ideas, claims that look wrong, or just hello.</p>
+    <textarea id="fbText" maxlength="1000" rows="6" placeholder="Write your thoughts here…" style="width:100%;max-width:340px;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:rgba(0,0,0,.35);color:#f3e6c4;font:inherit;font-size:1rem;resize:vertical"></textarea>
+    <div id="fbCount" class="note" style="margin:.3em 0 .8em">0 / 1000</div>
+    <input id="fbHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
+    <button class="main" id="fbSend" disabled>Send anonymously</button>
+    <p class="note" id="fbMsg" role="status" style="min-height:1.4em"></p>
+    <button class="ghost" id="fbBack">Back to lectures</button></div>`);
+  const t = $('#fbText'), send = $('#fbSend'), msg = $('#fbMsg'), upd = () => { const n = t.value.trim().length; $('#fbCount').textContent = `${t.value.length} / 1000`; send.disabled = n < 3; try { sessionStorage.setItem('bp_fb_draft', t.value); } catch {} };
+  t.value = draft; t.oninput = upd; upd();
+  $('#fbBack').onclick = () => { Snd.tap(); home(); };
+  send.onclick = async () => {
+    Snd.tap(); send.disabled = true; msg.textContent = 'Sending…';
+    try {
+      const r = await fetch(feedbackEndpoint(), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: t.value.trim(), website: $('#fbHp').value }) });
+      if (r.status === 429) throw new Error('slow');
+      if (!r.ok) throw new Error('bad');
+      try { sessionStorage.removeItem('bp_fb_draft'); } catch {}
+      t.value = ''; t.disabled = true; $('#fbCount').textContent = ''; msg.textContent = 'Received. Thank you. The professor pretends he is not moved.'; Prof.setMood('impressed', 2.5);
+    } catch (e) { msg.textContent = e.message === 'slow' ? 'Easy there. Please wait a minute and try again.' : 'Could not send just now. Your words are still here, so try again in a moment.'; send.disabled = false; }
+  };
 }
 
 /* ---------- career: marks, ranks, awards, and what the professor remembers (all stored on this device) ---------- */
@@ -1524,6 +1558,7 @@ function home() {
     ${played ? `<button class="ghost" id="res">Today's lecture result · ${saved.score}/10</button>` : '<button class="ghost" id="pr">Attend a different lecture</button>'}${courseChips()}
     <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds of thinking · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'Attend as many lectures as you like. Each day has one shared lecture that counts for your streak.'}</p>
     <button class="ghost" id="tr">My transcript</button>
+    ${feedbackBtn()}
     <button class="ghost" id="install" hidden>Install on your phone</button></div>`);
   if (!challengeMode) $('#homeSub').textContent = TAGLINES[Math.floor(Math.random() * TAGLINES.length)];
   if (challengeMode && rival.s !== null) $('#homeSub').textContent = `${rival.n || 'A friend'} scored ${rival.s}/10 on this lecture. Can you beat it?`;
@@ -1708,6 +1743,7 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
     ${daily ? '<input id="myname" maxlength="16" placeholder="Your name for challenge links (optional)" autocomplete="nickname" style="width:100%;max-width:340px;margin:0 auto 10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:rgba(0,0,0,.35);color:#f3e7d0;font:inherit;font-size:.9rem;text-align:center">' : ''}
     ${daily ? '<button class="ghost" id="duel">Challenge a friend ↗</button>' : ''}
     <button class="ghost" id="pr">Attend another lecture</button>${courseChips()}
+    ${feedbackBtn()}
     <p class="note">${daily ? 'The next daily lecture opens at midnight UTC. Extra lectures are always open.' : 'Extra lectures do not affect your daily result or streak.'}</p></div>`);
   $('.title').textContent = t;
   if (mode === 'duel' && rival && rival.s !== null && daily) {
