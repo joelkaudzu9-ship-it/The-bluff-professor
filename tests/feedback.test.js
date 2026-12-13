@@ -36,3 +36,25 @@ test('game wiring: button hidden until an endpoint exists; screen posts to it', 
   for (const n of ['const FEEDBACK_URL', 'feedbackBtn()', 'function feedbackScreen', "id=\"fbSend\"", 'Send anonymously']) assert.ok(html.includes(n), n);
   assert.ok(/github\\\.io/.test(html) && html.includes("'/api/feedback'"));
 });
+
+test('anonymous play counts: pings are validated and stats are computed (real SQL via node:sqlite)', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const sql = new DatabaseSync(':memory:');
+  const DB = { prepare: q => { let args = []; const o = { bind: (...a) => { args = a; return o; }, run: async () => { sql.prepare(q).run(...args); return {}; }, all: async () => ({ results: sql.prepare(q).all(...args) }) }; return o; } };
+  const env = { DB, FEEDBACK: kv(), ADMIN_KEY: 'k', ASSETS: { fetch: async () => new Response('a') } };
+  const ping = (b, country = 'MW') => { const r = new Request('https://x.test/api/ping', { method: 'POST', headers: { Origin: 'https://joelkaudzu9-ship-it.github.io' }, body: typeof b === 'string' ? b : JSON.stringify(b) }); Object.defineProperty(r, 'cf', { value: { country } }); return worker.fetch(r, env); };
+  const dev1 = 'aaaaaaaa-1111', dev2 = 'bbbbbbbb-2222';
+  for (const r of [await ping({ e: 'open', d: dev1 }), await ping({ e: 'start', d: dev1, m: 'daily' }), await ping({ e: 'finish', d: dev1, m: 'daily', s: 7 }), await ping({ e: 'open', d: dev2 }, 'ZA'), await ping({ e: 'finish', d: dev2, m: 'extra', s: 4, c: 'Zoology' }, 'ZA')]) assert.equal(r.status, 204);
+  for (const bad of ['not json', { e: 'hack', d: dev1 }, { e: 'open', d: 'x' }, { e: 'finish', d: dev1, m: 'daily', s: 99 }]) await ping(bad);
+  assert.equal(sql.prepare('SELECT COUNT(*) n FROM events').get().n, 6, 'only valid pings stored (bad score stored without score)');
+  assert.equal(sql.prepare("SELECT COUNT(*) n FROM events WHERE score > 10").get().n, 0);
+  const f = new FormData(); f.set('key', 'k');
+  const html = await (await worker.fetch(new Request('https://x.test/inbox', { method: 'POST', body: f }), env)).text();
+  assert.match(html, /Different devices today: <b>2<\/b>/); assert.match(html, /MW/); assert.match(html, /ZA/); assert.match(html, /daily/);
+  assert.match(html, /5\.5/, 'average of finished scores 7 and 4');
+});
+
+test('game sends play pings in the background only', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  for (const n of ["track('start'", "track('finish'", "setTimeout(() => track('open'", 'navigator.sendBeacon', "localStorage.getItem('bp_dev')"]) assert.ok(html.includes(n), n);
+});

@@ -1420,13 +1420,23 @@ function wireLectureButtons() {
 // When the game itself is served by the Worker, the relative path works. While neither is available, the button stays hidden.
 const FEEDBACK_URL = 'https://the-bluff-professor.joelkaudzu9.workers.dev/api/feedback';
 const feedbackEndpoint = () => FEEDBACK_URL || (/github\.io$/.test(location.hostname) || location.protocol === 'file:' ? '' : '/api/feedback');
+// Anonymous play counts: a tiny background message (random device id, mode, score), never awaited and never shown.
+const deviceId = (() => { try { let d = localStorage.getItem('bp_dev'); if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).toLowerCase(); localStorage.setItem('bp_dev', d); } return d; } catch { return null; } })();
+function track(e, o = {}) {
+  try {
+    const ep = feedbackEndpoint(); if (!ep || !deviceId) return;
+    const body = JSON.stringify({ e, d: deviceId, m: o.mode, s: o.score, c: o.course });
+    setTimeout(() => { try { if (!(navigator.sendBeacon && navigator.sendBeacon(ep.replace(/\/feedback$/, '/ping'), new Blob([body], { type: 'text/plain' })))) fetch(ep.replace(/\/feedback$/, '/ping'), { method: 'POST', body, keepalive: true, mode: 'no-cors' }).catch(() => {}); } catch {} }, 1500);
+  } catch {}
+}
+setTimeout(() => track('open'), 4000);
 const feedbackBtn = () => feedbackEndpoint() ? '<button class="ghost" id="fb">Tell the professor what you think (anonymous)</button>' : '';
 function feedbackScreen() {
   goto('feedback'); Prof.setBase('idle'); hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden'; timerEl.style.visibility = 'hidden';
   let draft = ''; try { draft = sessionStorage.getItem('bp_fb_draft') || ''; } catch {}
   swap(`<div class="home feedback" style="text-align:center"><div class="edition-label">SUGGESTION BOX</div>
     <div class="title">Tell me what you think</div>
-    <p class="note" style="margin:.2em 0 .9em">Anonymous. No name, no account. I get your message and nothing else about you. Bugs, ideas, claims that look wrong, or just hello.</p>
+    <p class="note" style="margin:.2em 0 .9em">Anonymous. No name, no account. I get your message and nothing else about you. (The game also counts plays anonymously, with no names.) Bugs, ideas, claims that look wrong, or just hello.</p>
     <textarea id="fbText" maxlength="1000" rows="6" placeholder="Write your thoughts here…" style="width:100%;max-width:340px;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:rgba(0,0,0,.35);color:#f3e6c4;font:inherit;font-size:1rem;resize:vertical"></textarea>
     <div id="fbCount" class="note" style="margin:.3em 0 .8em">0 / 1000</div>
     <input id="fbHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0">
@@ -1580,7 +1590,7 @@ function home() {
 /* ---------- play ---------- */
 function start(m, opt = {}) {
   endReading();
-  mode = m; activeDay = m === 'duel' ? activeDay : dayNum(); set = (m === 'daily' || m === 'duel') ? dailySet(activeDay) : m === 'extra' ? extraSet(opt.course) : practiceSet();
+  track('start', { mode: m, course: opt.course }); mode = m; activeDay = m === 'duel' ? activeDay : dayNum(); set = (m === 'daily' || m === 'duel') ? dailySet(activeDay) : m === 'extra' ? extraSet(opt.course) : practiceSet();
   // The daily's ten claims are the same for everyone, but each player meets them in their own random order; results are put back in the shared order for sharing and challenges.
   canon = (m === 'daily' || m === 'duel') ? set.slice() : null; if (canon) set = seededShuffle(canon, (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0);
   lectureBefore = Lectures.begin(); set.slice(0, 3).forEach(c => VoiceProviders.prefetch(c.t.replace(/[.!?]+$/, '') + '.')); i = 0; score = 0; streak = 0; res = []; wrongRun = 0; finished = false;
@@ -1692,7 +1702,7 @@ function finish(timedOut = false) {
   if (finished) return; endReading(); timedOut = timedOut && res.length < set.length; finished = true; clearTimeout(claimMoodTimer); clearInterval(typeTimer); stopTimer(); remaining = Math.max(0, remaining); timerEl.style.visibility = 'hidden';
   const resC = canon ? canon.map(c => res[set.indexOf(c)]) : res;   // shared order, holes = unanswered
   if (mode === 'daily') { try { localStorage.setItem('bp_daily_v3', JSON.stringify({ day: dayNum(), score, res: resC, timedOut })); } catch {} }
-  lastGain = Career.record(set, res);
+  lastGain = Career.record(set, res); track('finish', { mode, score });
   end(score, resC, mode === 'daily' || mode === 'duel', false, timedOut, mode === 'duel' ? activeDay : dayNum());
 }
 

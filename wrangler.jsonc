@@ -17,5 +17,8 @@
   },
   "kv_namespaces": [
     { "binding": "FEEDBACK" }
+  ],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "bluff-professor-plays" }
   ]
 }

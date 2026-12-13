@@ -1,5 +1,12 @@
 # Change log
 
+## Anonymous play counts
+
+- The game now sends a tiny background ping (opened, lecture started, lecture finished) with a random device id made on the phone, the lecture type, the score and the country. Sent 1.5 s after the event with `sendBeacon`, never waited for, errors ignored, so it cannot slow or interrupt play. Nothing is sent unless the feedback endpoint is configured.
+- `/inbox` now starts with a stats section: playing in the last 5 minutes, devices today / 7 days / ever, players who came back on another day, opens/started/finished, the last 14 days, average score by lecture type, top countries, busiest hours.
+- Stored in a Cloudflare D1 database (`DB`, created automatically on deploy). It cannot say *who* is playing: no names or accounts. One person on two phones counts twice.
+- Tested the real SQL with node:sqlite and a headless browser (pings seen, no page errors). Not tested against real D1.
+
 ## Anonymous suggestion box
 
 - New "Tell the professor what you think (anonymous)" screen (on the home and end-of-lecture screens): one text box, 1000 characters, no name or account. Drafts survive an accidental back-tap; failures keep the text so nothing is lost.
