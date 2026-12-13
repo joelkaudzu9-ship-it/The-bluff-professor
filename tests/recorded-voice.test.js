@@ -30,7 +30,7 @@ test('every line the professor can speak has a recorded clip on disk', () => {
 
 test('clips are small and sane', () => {
   const total = Object.values(manifest.clips).reduce((n, c) => n + c.b, 0);
-  assert.ok(total < 20e6, 'voice folder should stay under 20 MB, got ' + total);
+  assert.ok(total < 24e6, 'voice folder should stay under 24 MB, got ' + total);
   for (const c of Object.values(manifest.clips)) assert.ok(c.d > .5 && c.d < 30, c.t + ' duration ' + c.d);
 });
 
@@ -118,4 +118,12 @@ test('phone picture quality and no voice-lab link', () => {
   assert.match(html, /antialias: true/);
   assert.match(html, /mobileGPU \? 2 : 1\.5/, 'phones render at up to 2x');
   assert.match(html, /Math\.max\(1\.25, pr \* \.85\)/, 'adaptive quality never drops below 1.25x');
+});
+
+test('greetings are varied and remembered across visits', () => {
+  assert.match(html, /bp_recent_v1/); assert.match(html, /const TAGLINES = /);
+  const { lines } = JSON.parse(execFileSync('node', [path.join(root, 'tools', 'extract_lines.cjs')], { encoding: 'utf8' }));
+  assert.ok(lines.hello.length >= 40 && lines.helloMorning.length >= 18 && lines.helloNight.length >= 12, 'big greeting pools');
+  for (const k of ['helloMon', 'helloFri', 'helloWknd']) assert.ok(lines[k].length >= 6, k);
+  assert.match(html, /helloMon.*helloFri.*helloWknd|dow === 1 \? 'helloMon'/s);
 });

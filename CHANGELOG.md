@@ -1,5 +1,13 @@
 # Change log
 
+## Funnier, more varied welcomes
+
+- **82 new welcome and introduction lines** (library now 510 lines, 592 clips): about 28 new general greetings, 12 morning, 8 evening, 6 Chichewa-seasoned, six each for Monday, Friday and weekends, and 10 new "first claim" introductions. Self-introductions as "Professor Bluff", tea, cobwebs, the class representative, the skeleton in the corner.
+- **Day-of-the-week greetings** appear about one visit in three on Mondays, Fridays and weekends.
+- **He no longer repeats himself between visits:** recently used lines per group are remembered on the device (up to 16 per group), on top of the in-session memory.
+- **Varied tagline** under the title on the home screen (seven versions).
+- Voice folder is now 19.8 MB; the game still downloads only the essential part before entry and caches the rest as it goes.
+
 ## Sharper professor on phones; voice-lab link removed
 
 - **The "mosaic" look on phones:** the 3D canvas was drawn at 1x on a 3x phone screen (and my automatic quality drop could push it lower), without edge smoothing, then stretched, so he looked blocky. Phones now draw at up to 2x with antialiasing, and the automatic downgrade never goes below 1.25x. Measured on an emulated 390x844 3x phone: canvas 390x421 px before, 780x843 px after, with smooth edges.

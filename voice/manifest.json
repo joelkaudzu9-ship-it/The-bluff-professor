@@ -136,6 +136,202 @@
 "b": 27789,
 "speed": 1.0
 },
+"224beed252bceefc": {
+"t": "Ah, a visitor. Do come in. Mind the exam papers. They bite.",
+"say": "Ah, a visitor. Do come in. Mind the exam papers. They bite.",
+"d": 5.11,
+"b": 36021,
+"speed": 1.0
+},
+"e6f41b99a3a8238f": {
+"t": "I was just thinking about you. I was thinking: please do not be late. And yet.",
+"say": "I was just thinking about you. I was thinking: please do not be late. And yet.",
+"d": 5.88,
+"b": 41397,
+"speed": 1.0
+},
+"46a3f37ac6647dca": {
+"t": "Welcome to the lecture theatre. The seats are uncomfortable on purpose. It builds character.",
+"say": "Welcome to the lecture theatre. The seats are uncomfortable on purpose. It builds character.",
+"d": 6.91,
+"b": 48621,
+"speed": 1.0
+},
+"2f5ba8559e6267f5": {
+"t": "Good. You are here. I have been rehearsing sarcasm all morning and it needs an audience.",
+"say": "Good. You are here. I have been rehearsing sarcasm all morning and it needs an audience.",
+"d": 5.78,
+"b": 40725,
+"speed": 1.0
+},
+"e4b6feb798c98221": {
+"t": "The professor will see you now. The professor has been seeing you for some time. Sit.",
+"say": "The professor will see you now. The professor has been seeing you for some time. Sit.",
+"d": 5.78,
+"b": 40725,
+"speed": 1.0
+},
+"a21c5b052a6edeff": {
+"t": "Ah. The student who always arrives exactly when the interesting part ends. Welcome.",
+"say": "Ah. The student who always arrives exactly when the interesting part ends. Welcome.",
+"d": 5.74,
+"b": 40389,
+"speed": 1.0
+},
+"cfb558106251b0d6": {
+"t": "Please switch off your phone. Or at least pretend to. I shall pretend to believe you.",
+"say": "Please switch off your phone. Or at least pretend to. I shall pretend to believe you.",
+"d": 6.24,
+"b": 43917,
+"speed": 1.0
+},
+"d2e1985894567fe4": {
+"t": "Welcome. Today's lecture has no prerequisites, no textbook, and very little mercy.",
+"say": "Welcome. Today's lecture has no prerequisites, no textbook, and very little mercy.",
+"d": 6.02,
+"b": 42405,
+"speed": 1.0
+},
+"b2bbcffe0ea38442": {
+"t": "Take a seat. Not that one. That one belongs to someone who actually reads the notes.",
+"say": "Take a seat. Not that one. That one belongs to someone who actually reads the notes.",
+"d": 5.54,
+"b": 39045,
+"speed": 1.0
+},
+"e261932b8405f625": {
+"t": "I would offer you tea, but I have been told it encourages you to stay.",
+"say": "I would offer you tea, but I have been told it encourages you to stay.",
+"d": 4.92,
+"b": 34677,
+"speed": 1.0
+},
+"92330265fcbfa411": {
+"t": "Today I shall teach you things you will forget by supper. Splendid.",
+"say": "Today I shall teach you things you will forget by supper. Splendid.",
+"d": 4.73,
+"b": 33333,
+"speed": 1.0
+},
+"3cc0a68da409dc8d": {
+"t": "Welcome back to higher education. Mind the step. And the standards.",
+"say": "Welcome back to higher education. Mind the step. And the standards.",
+"d": 4.75,
+"b": 33501,
+"speed": 1.0
+},
+"dac9841ed10c04d4": {
+"t": "You are early. Or my clock is late. Either way, I am suspicious.",
+"say": "You are early. Or my clock is late. Either way, I am suspicious.",
+"d": 4.7,
+"b": 33165,
+"speed": 1.0
+},
+"2fbd8aee217b1242": {
+"t": "Come in, come in. Do not mind the cobwebs. They are on the syllabus.",
+"say": "Come in, come in. Do not mind the cobwebs. They are on the syllabus.",
+"d": 5.11,
+"b": 36021,
+"speed": 1.0
+},
+"68242ee4bb1d6de2": {
+"t": "I do hope you revised. Even a little. Even the title would help.",
+"say": "I do hope you revised. Even a little. Even the title would help.",
+"d": 4.66,
+"b": 32829,
+"speed": 1.0
+},
+"62d7b884abbc9948": {
+"t": "Welcome. There are no stupid questions. There are only stupid answers. Which I shall be hearing shortly.",
+"say": "Welcome. There are no stupid questions. There are only stupid answers. Which I shall be hearing shortly.",
+"d": 7.01,
+"b": 49293,
+"speed": 1.0
+},
+"3c94104fc024e283": {
+"t": "Ah, fresh minds. Please wipe your feet. And your assumptions.",
+"say": "Ah, fresh minds. Please wipe your feet. And your assumptions.",
+"d": 4.2,
+"b": 29637,
+"speed": 1.0
+},
+"0c3ad199c24f845f": {
+"t": "Another day, another attempt at educating you. I am an optimist. Reluctantly, but an optimist.",
+"say": "Another day, another attempt at educating you. I am an optimist. Reluctantly, but an optimist.",
+"d": 7.2,
+"b": 50637,
+"speed": 1.0
+},
+"2b5509c6893b422a": {
+"t": "Good day. My name is Professor Bluff. My qualifications are extensive. My patience is not.",
+"say": "Good day. My name is Professor Bluff. My qualifications are extensive. My patience is not.",
+"d": 7.22,
+"b": 50805,
+"speed": 1.0
+},
+"26423e9e54915b20": {
+"t": "I am your professor. You may address me as Professor. Or sir. Or, in emergencies, Prof.",
+"say": "I am your professor. You may address me as Professor. Or sir. Or, in emergencies, Prof.",
+"d": 7.46,
+"b": 52485,
+"speed": 1.0
+},
+"9fb21d14f7e11bc6": {
+"t": "Do sit. I have a lecture, a clipboard and a very low opinion of guesswork.",
+"say": "Do sit. I have a lecture, a clipboard and a very low opinion of guesswork.",
+"d": 5.54,
+"b": 39045,
+"speed": 1.0
+},
+"a461216a23df06d4": {
+"t": "Welcome. If you came for easy marks, the shop has moved.",
+"say": "Welcome. If you came for easy marks, the shop has moved.",
+"d": 4.18,
+"b": 29469,
+"speed": 1.0
+},
+"4902ac958cf8bb0f": {
+"t": "Hello. The class representative says I should be nicer. I told him I am working on it.",
+"say": "Hello. The class representative says I should be nicer. I told him I am working on it.",
+"d": 6.41,
+"b": 45093,
+"speed": 1.0
+},
+"f6efb46caae96a66": {
+"t": "Ah, you came. The register says you did. The register is easily impressed.",
+"say": "Ah, you came. The register says you did. The register is easily impressed.",
+"d": 5.18,
+"b": 36525,
+"speed": 1.0
+},
+"86b8ae3319b178ed": {
+"t": "Welcome to the only lecture where wrong answers are encouraged. Mostly by you.",
+"say": "Welcome to the only lecture where wrong answers are encouraged. Mostly by you.",
+"d": 5.47,
+"b": 38541,
+"speed": 1.0
+},
+"6fedbbcdb8c99c41": {
+"t": "The doors are open, the questions are ready, and my sarcasm is fully charged.",
+"say": "The doors are open, the questions are ready, and my sarcasm is fully charged.",
+"d": 5.54,
+"b": 39045,
+"speed": 1.0
+},
+"362bd98aa80c51ce": {
+"t": "Good. Sit. We shall begin as soon as I have finished admiring myself.",
+"say": "Good. Sit. We shall begin as soon as I have finished admiring myself.",
+"d": 4.39,
+"b": 30981,
+"speed": 1.0
+},
+"e30a47271e5e3843": {
+"t": "I have been standing here since dawn. Only because I forgot where I put the chair.",
+"say": "I have been standing here since dawn. Only because I forgot where I put the chair.",
+"d": 5.57,
+"b": 39213,
+"speed": 1.0
+},
 "2a08197ac2b694e0": {
 "t": "It is the middle of the night. Shouldn't you be revising?",
 "say": "It is the middle of the night. Shouldn't you be revising?",
@@ -190,6 +386,62 @@
 "say": "Night owl, is it? Then you will understand why I look like this.",
 "d": 5.11,
 "b": 36021,
+"speed": 0.9
+},
+"38787f4ebd87a154": {
+"t": "Good evening. The perfect time to learn things you will forget by morning.",
+"say": "Good evening. The perfect time to learn things you will forget by morning.",
+"d": 4.63,
+"b": 32661,
+"speed": 0.9
+},
+"5b6d5db9b14d26dd": {
+"t": "A night lecture. The only time the professor and the student look equally tired.",
+"say": "A night lecture. The only time the professor and the student look equally tired.",
+"d": 5.11,
+"b": 36021,
+"speed": 0.9
+},
+"fc326e7a7414fa0c": {
+"t": "It is late. Wisdom is sleeping. You and I are not.",
+"say": "It is late. Wisdom is sleeping. You and I are not.",
+"d": 4.82,
+"b": 34005,
+"speed": 0.9
+},
+"a8e92a5d00dcd2c3": {
+"t": "Evening. The lights are low, the standards are lower. Sit.",
+"say": "Evening. The lights are low, the standards are lower. Sit.",
+"d": 5.14,
+"b": 36189,
+"speed": 0.9
+},
+"4adf3cdec6544b96": {
+"t": "Welcome, night scholar. May your revision be strong and your coffee stronger.",
+"say": "Welcome, night scholar. May your revision be strong and your coffee stronger.",
+"d": 4.9,
+"b": 34509,
+"speed": 0.9
+},
+"ccfac72275299f6c": {
+"t": "Ah, the night shift. The brain is at its most creative. Which explains your answers.",
+"say": "Ah, the night shift. The brain is at its most creative. Which explains your answers.",
+"d": 7.06,
+"b": 49629,
+"speed": 0.9
+},
+"a09928d01e7d8dc6": {
+"t": "It is dark outside, but do not worry. Your answers will bring the same atmosphere.",
+"say": "It is dark outside, but do not worry. Your answers will bring the same atmosphere.",
+"d": 6.14,
+"b": 43245,
+"speed": 0.9
+},
+"e9e5572b0512b0bd": {
+"t": "A late visitor. How delightful. I was just beginning to talk to the skeleton.",
+"say": "A late visitor. How delightful. I was just beginning to talk to the skeleton.",
+"d": 5.71,
+"b": 40221,
 "speed": 0.9
 },
 "8b4b1d3a15794a08": {
@@ -255,6 +507,90 @@
 "b": 37701,
 "speed": 1.0
 },
+"02913bd270d17164": {
+"t": "Good morning. Please ignore the tea stains on my notes. They are the only part that is accurate.",
+"say": "Good morning. Please ignore the tea stains on my notes. They are the only part that is accurate.",
+"d": 5.9,
+"b": 41565,
+"speed": 1.0
+},
+"6de098e4d0e83dba": {
+"t": "Morning. I see you are awake. Statistically, that is half the battle. The other half is knowing things.",
+"say": "Morning. I see you are awake. Statistically, that is half the battle. The other half is knowing things.",
+"d": 6.91,
+"b": 48621,
+"speed": 1.0
+},
+"2844a15df2013c43": {
+"t": "Good morning. The sun is up, the birds are singing, and you are about to be wrong. Lovely.",
+"say": "Good morning. The sun is up, the birds are singing, and you are about to be wrong. Lovely.",
+"d": 6.02,
+"b": 42405,
+"speed": 1.0
+},
+"c7384a449e16e896": {
+"t": "A good morning to you. The early student catches the worm. The late student catches a stern look.",
+"say": "A good morning to you. The early student catches the worm. The late student catches a stern look.",
+"d": 7.13,
+"b": 50133,
+"speed": 1.0
+},
+"02293052d46adac6": {
+"t": "Morning. I have not had my tea, so your answers will be judged even more harshly.",
+"say": "Morning. I have not had my tea, so your answers will be judged even more harshly.",
+"d": 5.5,
+"b": 38709,
+"speed": 1.0
+},
+"7e2386d1be523d8f": {
+"t": "Good morning. Eat something. The brain runs on breakfast, and yours sounds hungry.",
+"say": "Good morning. Eat something. The brain runs on breakfast, and yours sounds hungry.",
+"d": 6.5,
+"b": 45765,
+"speed": 1.0
+},
+"25c267304d50f59a": {
+"t": "Ah, the morning shift. Brave of you. Reckless, but brave.",
+"say": "Ah, the morning shift. Brave of you. Reckless, but brave.",
+"d": 4.85,
+"b": 34173,
+"speed": 1.0
+},
+"41af76f1a70bd569": {
+"t": "Early lecture. Half of you are here in body only. The other half are here in spirit only. The professor is here in sarcasm.",
+"say": "Early lecture. Half of you are here in body only. The other half are here in spirit only. The professor is here in sarcasm.",
+"d": 8.81,
+"b": 61893,
+"speed": 1.0
+},
+"aaa010cb4dcabe13": {
+"t": "Morning. Do try to look awake. Pretending is a valuable academic skill.",
+"say": "Morning. Do try to look awake. Pretending is a valuable academic skill.",
+"d": 5.76,
+"b": 40557,
+"speed": 1.0
+},
+"d0d8e759d0393133": {
+"t": "Good morning. A reminder that the early bird does not always get the right answer.",
+"say": "Good morning. A reminder that the early bird does not always get the right answer.",
+"d": 4.78,
+"b": 33669,
+"speed": 1.0
+},
+"5a14699c361e6cf8": {
+"t": "Rise and shine. Mostly rise. The shining is optional.",
+"say": "Rise and shine. Mostly rise. The shining is optional.",
+"d": 4.39,
+"b": 30981,
+"speed": 1.0
+},
+"bccead6982054b35": {
+"t": "Morning. The day is young. Your confidence is young. Both will age badly.",
+"say": "Morning. The day is young. Your confidence is young. Both will age badly.",
+"d": 5.9,
+"b": 41565,
+"speed": 1.0
+},
 "ed2c9e1621167f1e": {
 "t": "Class is in session. Try not to embarrass yourself.",
 "say": "Class is in session. Try not to embarrass yourself.",
@@ -302,6 +638,76 @@
 "say": "Here we go. Remember: confidence is free, correctness is extra.",
 "d": 5.28,
 "b": 37197,
+"speed": 0.94
+},
+"318cf55f9ef19fe7": {
+"t": "Claim one. A gentle start. Gentle in the sense that I have not yet shouted.",
+"say": "Claim one. A gentle start. Gentle in the sense that I have not yet shouted.",
+"d": 5.4,
+"b": 38037,
+"speed": 0.94
+},
+"adc4cbe312b1b403": {
+"t": "Right, first claim. Let us see whether you arrived with a brain or merely a phone.",
+"say": "Right, first claim. Let us see whether you arrived with a brain or merely a phone.",
+"d": 4.94,
+"b": 34845,
+"speed": 0.94
+},
+"60e2c95ccf12e96c": {
+"t": "First claim. Take your time. Not too much. The professor has a schedule.",
+"say": "First claim. Take your time. Not too much. The professor has a schedule.",
+"d": 5.3,
+"b": 37365,
+"speed": 0.94
+},
+"a37906ef8a5e1faf": {
+"t": "We begin. Think of this as a warm up. Like stretching, but with embarrassment.",
+"say": "We begin. Think of this as a warm up. Like stretching, but with embarrassment.",
+"d": 5.52,
+"b": 38877,
+"speed": 0.94
+},
+"dea25e686f730af6": {
+"t": "Claim one. No pressure. Well, a little pressure. A reasonable amount of pressure.",
+"say": "Claim one. No pressure. Well, a little pressure. A reasonable amount of pressure.",
+"d": 6.43,
+"b": 45261,
+"speed": 0.94
+},
+"cdc62aee98f93f68": {
+"t": "Let us start with something simple. For me. For you, we shall see.",
+"say": "Let us start with something simple. For me. For you, we shall see.",
+"d": 5.62,
+"b": 39549,
+"speed": 0.94
+},
+"7acbb6166aefd4a2": {
+"t": "The first claim. A fine moment to remember what you learned yesterday. If anything.",
+"say": "The first claim. A fine moment to remember what you learned yesterday. If anything.",
+"d": 5.54,
+"b": 39045,
+"speed": 0.94
+},
+"04dfb29c93b75ac8": {
+"t": "Opening claim. Do not overthink it. Though I know you will.",
+"say": "Opening claim. Do not overthink it. Though I know you will.",
+"d": 4.51,
+"b": 31821,
+"speed": 0.94
+},
+"39c9777ddc84b63b": {
+"t": "Right. First claim. Whichever you choose, do it with enormous confidence. It makes the mistakes funnier.",
+"say": "Right. First claim. Whichever you choose, do it with enormous confidence. It makes the mistakes funnier.",
+"d": 7.42,
+"b": 52149,
+"speed": 0.94
+},
+"1f67bc26fc702b80": {
+"t": "Here is the first. Listen carefully. I only repeat things for tax purposes.",
+"say": "Here is the first. Listen carefully. I only repeat things for tax purposes.",
+"d": 5.83,
+"b": 41061,
 "speed": 0.94
 },
 "e322d884ecf16038": {
@@ -2103,6 +2509,48 @@
 "b": 45933,
 "speed": 0.94
 },
+"268d1d6b45ce9321": {
+"t": "Muli bwanji, class? I have been told that is how you say how are you. Please answer in English, I am a fragile man.",
+"say": "Muli bwanji, class? I have been told that is how you say how are you. Please answer in English, I am a fragile man.",
+"d": 8.09,
+"b": 56853,
+"speed": 0.94
+},
+"79c4a8298704fb9b": {
+"t": "Zikomo for coming. That is thank you. Two words learned, a lifetime of dignity lost.",
+"say": "Zikomo for coming. That is thank you. Two words learned, a lifetime of dignity lost.",
+"d": 5.78,
+"b": 40725,
+"speed": 0.94
+},
+"8b0d3ca9323e6893": {
+"t": "Chabwino, sit down. That means good. Or fine. I choose to believe it means excellent.",
+"say": "Chabwino, sit down. That means good. Or fine. I choose to believe it means excellent.",
+"d": 6.12,
+"b": 43077,
+"speed": 0.94
+},
+"3a8d3100b81dc04e": {
+"t": "Eya, I am ready. I said eya, not yes, to show how cultured I am.",
+"say": "Eya, I am ready. I said eya, not yes, to show how cultured I am.",
+"d": 6.58,
+"b": 46269,
+"speed": 0.94
+},
+"9ca2a81d173f1601": {
+"t": "Mwatopa. You look tired. So do I. Let us be tired together, in education.",
+"say": "Mwatopa. You look tired. So do I. Let us be tired together, in education.",
+"d": 6.6,
+"b": 46437,
+"speed": 0.94
+},
+"95b64c3fefcd67a3": {
+"t": "Muli bwanji. Muli bwanji. I have said it twice now. Somebody please answer before I lose my nerve.",
+"say": "Muli bwanji. Muli bwanji. I have said it twice now. Somebody please answer before I lose my nerve.",
+"d": 8.11,
+"b": 57021,
+"speed": 0.94
+},
 "65b2eaab85256e79": {
 "t": "Back again? Splendid. Attendance has never been higher, and neither has my suspicion.",
 "say": "Back again? Splendid. Attendance has never been higher, and neither has my suspicion.",
@@ -2997,6 +3445,132 @@
 "say": "Look who has returned. The register was beginning to worry. I was merely irritated.",
 "d": 6.94,
 "b": 48789,
+"speed": 0.94
+},
+"adba6b8a2cfa0156": {
+"t": "Monday. The professor has opinions. Mostly about Mondays.",
+"say": "Monday. The professor has opinions. Mostly about Mondays.",
+"d": 4.7,
+"b": 33165,
+"speed": 0.94
+},
+"f1fda66d2098d2af": {
+"t": "It is Monday. Your attendance is heroic. Your enthusiasm is invisible.",
+"say": "It is Monday. Your attendance is heroic. Your enthusiasm is invisible.",
+"d": 5.66,
+"b": 39885,
+"speed": 0.94
+},
+"ee3078be30ff3b90": {
+"t": "Monday lecture. The weekend has ended and so, for many of you, has your concentration.",
+"say": "Monday lecture. The weekend has ended and so, for many of you, has your concentration.",
+"d": 6.14,
+"b": 43245,
+"speed": 0.94
+},
+"76dfb43503926597": {
+"t": "A Monday. Please be gentle with me. And with the answers.",
+"say": "A Monday. Please be gentle with me. And with the answers.",
+"d": 4.27,
+"b": 30141,
+"speed": 0.94
+},
+"2a216f8b51b036e1": {
+"t": "Monday. A day invented to test whether you can do anything at all.",
+"say": "Monday. A day invented to test whether you can do anything at all.",
+"d": 4.1,
+"b": 28965,
+"speed": 0.94
+},
+"3a36cf773baa5777": {
+"t": "It is Monday, which means everybody is wrong with extra energy.",
+"say": "It is Monday, which means everybody is wrong with extra energy.",
+"d": 4.18,
+"b": 29469,
+"speed": 0.94
+},
+"50e2aad6d8c257e6": {
+"t": "Friday. The weekend is calling. The professor is on hold.",
+"say": "Friday. The weekend is calling. The professor is on hold.",
+"d": 4.85,
+"b": 34173,
+"speed": 0.94
+},
+"5e62f820eb79e378": {
+"t": "It is Friday. Your attention has already left the building. Please call it back.",
+"say": "It is Friday. Your attention has already left the building. Please call it back.",
+"d": 5.26,
+"b": 37029,
+"speed": 0.94
+},
+"465358319a056ff7": {
+"t": "Friday lecture. Half the class is here. The other half is already planning the weekend.",
+"say": "Friday lecture. Half the class is here. The other half is already planning the weekend.",
+"d": 6.12,
+"b": 43077,
+"speed": 0.94
+},
+"d4233d61eb796225": {
+"t": "Ah, Friday. When you remember you have a mind and immediately plan to ignore it.",
+"say": "Ah, Friday. When you remember you have a mind and immediately plan to ignore it.",
+"d": 4.9,
+"b": 34509,
+"speed": 0.94
+},
+"e22e684f44e2f58b": {
+"t": "Friday. I shall make this quick. That was a lie. I have notes.",
+"say": "Friday. I shall make this quick. That was a lie. I have notes.",
+"d": 5.3,
+"b": 37365,
+"speed": 0.94
+},
+"71f8e58c5fa5c908": {
+"t": "Happy Friday. May your weekend be long and your marks be longer.",
+"say": "Happy Friday. May your weekend be long and your marks be longer.",
+"d": 4.27,
+"b": 30141,
+"speed": 0.94
+},
+"61da997ea7402c68": {
+"t": "A weekend lecture. Either you love learning or the weather is bad. I am not judging.",
+"say": "A weekend lecture. Either you love learning or the weather is bad. I am not judging.",
+"d": 6.22,
+"b": 43749,
+"speed": 0.94
+},
+"e0d7ee061490eccc": {
+"t": "Studying on a weekend. I admire that. And I worry about you.",
+"say": "Studying on a weekend. I admire that. And I worry about you.",
+"d": 5.18,
+"b": 36525,
+"speed": 0.94
+},
+"4af679549048069e": {
+"t": "A weekend lecture. The professor is touched. The professor is also tired.",
+"say": "A weekend lecture. The professor is touched. The professor is also tired.",
+"d": 5.54,
+"b": 39045,
+"speed": 0.94
+},
+"0a5b3aa618fb6090": {
+"t": "Weekend. No timetable, no pressure, only me. Welcome.",
+"say": "Weekend. No timetable, no pressure, only me. Welcome.",
+"d": 4.82,
+"b": 34005,
+"speed": 0.94
+},
+"53720f254016abfb": {
+"t": "It is the weekend. The library is empty and the lecture is full of you. Impressive.",
+"say": "It is the weekend. The library is empty and the lecture is full of you. Impressive.",
+"d": 6.53,
+"b": 45933,
+"speed": 0.94
+},
+"130f91607de1914c": {
+"t": "Weekend lectures. Where the real scholars hide.",
+"say": "Weekend lectures. Where the real scholars hide.",
+"d": 3.17,
+"b": 22413,
 "speed": 0.94
 },
 "dbbac2b8a2cf824e": {
