@@ -1273,7 +1273,7 @@ const GAME_SECONDS = 60;
 const TITLES = [[0, 'Confused Undergraduate'], [3, 'Library Loiterer'], [5, 'Adequate Adjunct'], [7, 'Suspiciously Confident Lecturer'], [9, 'Distinguished Professor'], [10, 'Tenured Menace']];
 
 const screenEl = $('#screen'), hudL = $('#hudL'), streakEl = $('#streak'), muteBtn = $('#sheetSfx'), musicBtn = $('#sheetMusic'), timerEl = $('#timer');
-let shownAt = 0, wrongRun = 0, bank = [], set = [], i = 0, score = 0, streak = 0, res = [], locked = false, mode = 'daily', screenName = 'home', typeTimer = null, talkEnv = 0, lectureBefore = 0;
+let shownAt = 0, wrongRun = 0, bank = [], set = [], i = 0, score = 0, streak = 0, res = [], canon = null, locked = false, mode = 'daily', screenName = 'home', typeTimer = null, talkEnv = 0, lectureBefore = 0;
 let reading = false, readingCap = 0;
 let timerDeadline = 0, timerLoop = null, remaining = GAME_SECONDS, finished = false, activeDay = 0, challengeMode = false;
 const dayNum = () => Math.floor((Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()) - LAUNCH.getTime()) / 864e5);
@@ -1546,6 +1546,8 @@ function home() {
 function start(m, opt = {}) {
   endReading();
   mode = m; activeDay = m === 'duel' ? activeDay : dayNum(); set = (m === 'daily' || m === 'duel') ? dailySet(activeDay) : m === 'extra' ? extraSet(opt.course) : practiceSet();
+  // The daily's ten claims are the same for everyone, but each player meets them in their own random order; results are put back in the shared order for sharing and challenges.
+  canon = (m === 'daily' || m === 'duel') ? set.slice() : null; if (canon) set = seededShuffle(canon, (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0);
   lectureBefore = Lectures.begin(); set.slice(0, 3).forEach(c => VoiceProviders.prefetch(c.t.replace(/[.!?]+$/, '') + '.')); i = 0; score = 0; streak = 0; res = []; wrongRun = 0; finished = false;
   goto('play'); Prof.setBase('present'); Scene3D.zoomTo(.25);
   hudL.style.visibility = 'visible'; streakEl.style.visibility = 'visible'; timerEl.style.visibility = 'visible'; updateHud();
@@ -1653,9 +1655,10 @@ function advance(dir) {
 }
 function finish(timedOut = false) {
   if (finished) return; endReading(); timedOut = timedOut && res.length < set.length; finished = true; clearTimeout(claimMoodTimer); clearInterval(typeTimer); stopTimer(); remaining = Math.max(0, remaining); timerEl.style.visibility = 'hidden';
-  if (mode === 'daily') { try { localStorage.setItem('bp_daily_v3', JSON.stringify({ day: dayNum(), score, res, timedOut })); } catch {} }
+  const resC = canon ? canon.map(c => res[set.indexOf(c)]) : res;   // shared order, holes = unanswered
+  if (mode === 'daily') { try { localStorage.setItem('bp_daily_v3', JSON.stringify({ day: dayNum(), score, res: resC, timedOut })); } catch {} }
   lastGain = Career.record(set, res);
-  end(score, res, mode === 'daily' || mode === 'duel', false, timedOut, mode === 'duel' ? activeDay : dayNum());
+  end(score, resC, mode === 'daily' || mode === 'duel', false, timedOut, mode === 'duel' ? activeDay : dayNum());
 }
 
 /* ---------- shareable result artwork ---------- */
@@ -1681,7 +1684,7 @@ function makeResultCard(data) {
 function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNum())) {
   stopTimer(); goto('end'); Prof.setBase('idle'); Scene3D.zoomTo(.1);
   hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden'; timerEl.style.visibility = 'hidden';
-  const total = 10; const grid = Array.from({ length: total }, (_, k) => k < r.length ? (r[k] ? '🟩' : '🟥') : '⬜').join(''); const t = titleFor(s);
+  const total = 10; const grid = Array.from({ length: total }, (_, k) => r[k] !== undefined && r[k] !== null ? (r[k] ? '🟩' : '🟥') : '⬜').join(''); const t = titleFor(s);
   const label = daily ? `Bluff Professor #${resultDay + 1}` : mode === 'extra' ? `Lecture ${Math.max(1, Lectures.count())} today` : 'Bluff Professor (practice)';
   const own = daily && !challengeMode && mode !== 'duel' && dayNum() >= 0 && resultDay === dayNum();
   const stk = own ? Streak.record(resultDay) : null;
@@ -1690,7 +1693,7 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
   const st = Career.standing(), gotRank = g && g.after > g.before;
   const mkUrl = () => {
     const q = new URLSearchParams({ challenge: String(Math.max(0, resultDay)) });
-    if (daily) { q.set('s', String(s)); q.set('g', Array.from({ length: total }, (_, k) => k < r.length ? (r[k] ? '1' : '0') : 'x').join('')); if (myName) q.set('n', myName); }
+    if (daily) { q.set('s', String(s)); q.set('g', Array.from({ length: total }, (_, k) => r[k] !== undefined && r[k] !== null ? (r[k] ? '1' : '0') : 'x').join('')); if (myName) q.set('n', myName); }
     return `${location.href.split('#')[0].split('?')[0]}#${q.toString()}`;
   };
   const mkText = () => `${label} 🎓\n${s}/${total} — ${t}${timedOut ? ' (time)' : ''}${stk && stk.count > 1 ? ` · 🔥${stk.count}` : ''}\n${grid}\nBeat my result: ${mkUrl()}`;

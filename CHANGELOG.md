@@ -1,5 +1,10 @@
 # Change log
 
+## The daily lecture is shuffled for every player
+
+- The ten daily claims are still the same for everyone (so challenges stay fair), but each play now meets them in its own random order. Results are stored and shared in the common order, so challenge grids and friend comparisons still line up; unanswered claims show as blank squares.
+- Checked in headless Chromium: same ten claims, different order on each start, saved result in the shared order. I did not make the daily skip claims you have already heard, because that would make everyone's lecture different and break challenges; extra lectures already avoid heard claims.
+
 ## Twice the claims; far fewer repeats
 
 - **84 new sourced claims** (bank 80 to 164; 88 true, 76 false), each checked against a page that was actually opened. Voice clips rendered for all of them (676 clips, 22 MB).

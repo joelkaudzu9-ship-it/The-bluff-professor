@@ -135,3 +135,10 @@ test('professor rig: side-parted hair, expressive face, signature gestures, thin
   assert.ok(/endReading\(\)[^}]*setMood\('challenge'/.test(html), 'challenge pose follows the claim being read');
   assert.ok(/setMood\([^;]*, 2\.8, \.5\)/.test(html), 'wrong answers get a pause before the reaction');
 });
+
+test('daily claims are played in a per-player random order but shared in the common order', () => {
+  const h = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(/canon = \(m === 'daily' \|\| m === 'duel'\) \? set\.slice\(\) : null; if \(canon\) set = seededShuffle\(canon/.test(h));
+  assert.ok(h.includes('const resC = canon ? canon.map(c => res[set.indexOf(c)]) : res;'));
+  assert.ok(h.includes("end(score, resC, mode === 'daily'"));
+});
