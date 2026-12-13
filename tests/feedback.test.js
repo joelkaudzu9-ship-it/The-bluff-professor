@@ -58,3 +58,45 @@ test('game sends play pings in the background only', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   for (const n of ["track('start'", "track('finish'", "setTimeout(() => track('open'", 'navigator.sendBeacon', "localStorage.getItem('bp_dev')"]) assert.ok(html.includes(n), n);
 });
+
+test('campus league: join rules, score checks, weekly board, programmes, moderation', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const sql = new DatabaseSync(':memory:');
+  const DB = { prepare: q => { let args = []; const o = { bind: (...a) => { args = a; return o; }, run: async () => { sql.prepare(q).run(...args); return {}; }, all: async () => ({ results: sql.prepare(q).all(...args) }) }; return o; } };
+  const env = { DB, FEEDBACK: kv(), ADMIN_KEY: 'k', ASSETS: { fetch: async () => new Response('a') } };
+  const O = 'https://joelkaudzu9-ship-it.github.io';
+  const call = async (path, body) => { const r = await worker.fetch(new Request('https://x.test/api/league' + path, body ? { method: 'POST', headers: { Origin: O }, body: JSON.stringify(body) } : { headers: { Origin: O } }), env); return { s: r.status, j: await r.json() }; };
+  const today = Math.floor((Date.now() - Date.UTC(2026, 11, 12)) / 864e5);
+  const A = 'aaaaaaaa-0001', B = 'bbbbbbbb-0002', C = 'cccccccc-0003';
+  await call('', null); // creates tables
+  assert.equal((await call('/join', { d: A, nick: 'The Anatomist', dept: 'Medicine' })).s, 200);
+  assert.equal((await call('/join', { d: B, nick: 'the anatomist', dept: 'Dentistry' })).s, 409, 'nicknames are unique, ignoring case');
+  for (const nick of ['x', 'Fuck you', '<b>hi</b>', 'a'.repeat(30), 'Professor']) assert.equal((await call('/join', { d: B, nick, dept: 'Medicine' })).s, 400, nick);
+  assert.equal((await call('/join', { d: B, nick: 'Curious Mind', dept: 'Hogwarts' })).s, 400, 'unknown programme');
+  assert.equal((await call('/join', { d: B, nick: 'Curious Mind', dept: 'Dentistry' })).s, 200);
+  assert.equal((await call('/join', { d: C, nick: 'Skeptic', dept: 'Medicine' })).s, 200);
+  const dayStart = Date.UTC(2026, 11, 12) + today * 864e5;
+  const started = (d, ago = 60000) => sql.prepare("INSERT INTO events (ts, dev, ev, mode) VALUES (?, ?, 'start', 'daily')").run(Math.max(dayStart, Date.now() - ago), d);
+  assert.equal((await call('/score', { d: A, day: today, score: 9 })).s, 400, 'no lecture was started');
+  started(A, 60000); started(B, 60000);
+  assert.equal((await call('/score', { d: A, day: today, score: 11 })).s, 400, 'impossible score');
+  assert.equal((await call('/score', { d: A, day: today - 1, score: 9 })).s, 400, 'only today counts');
+  assert.equal((await call('/score', { d: 'zzzzzzzz-9999', day: today, score: 9 })).s, 403, 'must join first');
+  assert.equal((await call('/score', { d: A, day: today, score: 9 })).s, 200);
+  assert.equal((await call('/score', { d: A, day: today, score: 10 })).s, 200);   // accepted silently but ignored
+  assert.equal((await call('/score', { d: B, day: today, score: 6 })).s, 200);
+  const rows = sql.prepare('SELECT score FROM league_scores WHERE dev = ?').all(A); assert.deepEqual(rows.map(r => r.score), [9], 'one score per device per day; first one stands');
+  const b = (await call('?d=' + A)).j;
+  assert.equal(b.top[0].nick, 'The Anatomist'); assert.equal(b.top[0].pts, 9); assert.equal(b.top[1].nick, 'Curious Mind');
+  assert.equal(b.me.rank, 1); assert.equal(b.me.today, 9); assert.equal(b.deptRank[0].dept, 'Medicine'); assert.equal(b.total, 2);
+  assert.ok(!JSON.stringify(b).includes(A), 'device ids never leave the server');
+  const f = new FormData(); f.set('key', 'k'); f.set('removePlayer', A);
+  const html = await (await worker.fetch(new Request('https://x.test/inbox', { method: 'POST', body: f }), env)).text();
+  assert.ok(!html.includes('The Anatomist') && html.includes('Curious Mind'), 'moderator can remove a player and their scores');
+  assert.equal((await call('?d=' + A)).j.top[0].nick, 'Curious Mind');
+});
+
+test('game wiring: league screen and quiet score submit', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  for (const n of ['const LEAGUE_NAME', 'async function leagueScreen', 'League.submit(dayNum(), score)', 'leagueBtn()', "id=\"lgJoin\"", 'Hall of fame']) assert.ok(html.includes(n), n);
+});

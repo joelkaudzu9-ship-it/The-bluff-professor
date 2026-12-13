@@ -1413,6 +1413,7 @@ function wireLectureButtons() {
   if (note) note.insertAdjacentHTML('beforeend', `<br>Standing: ${st.name}${st.next ? ` · ${st.toNext} marks to ${st.next}` : ''}${n > 0 ? ` · Lectures today: ${n}` : ''}`);
   const tr = $('#tr'); if (tr) tr.onclick = () => { Snd.tap(); transcript(); };
   const fb = $('#fb'); if (fb) fb.onclick = () => { Snd.tap(); feedbackScreen(); };
+  const lg = $('#lg'); if (lg) lg.onclick = () => { Snd.tap(); leagueScreen(); };
 }
 
 /* ---------- anonymous feedback: one message, no name, no account, sent straight to the author ---------- */
@@ -1455,6 +1456,68 @@ function feedbackScreen() {
       try { sessionStorage.removeItem('bp_fb_draft'); } catch {}
       t.value = ''; t.disabled = true; $('#fbCount').textContent = ''; msg.textContent = 'Received. Thank you. The professor pretends he is not moved.'; Prof.setMood('impressed', 2.5);
     } catch (e) { msg.textContent = e.message === 'slow' ? 'Easy there. Please wait a minute and try again.' : 'Could not send just now. Your words are still here, so try again in a moment.'; send.disabled = false; }
+  };
+}
+
+/* ---------- Campus League: optional nickname + department; only the daily lecture counts ---------- */
+const LEAGUE_NAME = 'Campus League';   // rename here once you have the university's blessing to use its name
+const leagueBase = () => { const e = feedbackEndpoint(); return e ? e.replace(/\/feedback$/, '/league') : ''; };
+const leagueBtn = () => leagueBase() ? `<button class="ghost" id="lg">🏆 ${LEAGUE_NAME}</button>` : '';
+const League = {
+  get() { try { return JSON.parse(localStorage.getItem('bp_league_v1') || 'null'); } catch { return null; } },
+  set(v) { try { localStorage.setItem('bp_league_v1', JSON.stringify(v)); } catch {} },
+  async submit(day, score) {   // quiet: never blocks or interrupts play
+    const me = League.get(); if (!me || !leagueBase() || !deviceId) return false;
+    if (me.sub === day) return true;
+    try { const r = await fetch(leagueBase() + '/score', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true, body: JSON.stringify({ d: deviceId, day, score }) }); if (r.ok) { League.set({ ...me, sub: day }); return true; } } catch {}
+    return false;
+  },
+  async syncToday() {
+    let saved = null; try { saved = JSON.parse(localStorage.getItem('bp_daily_v3') || 'null'); } catch {}
+    if (saved && saved.day === dayNum() && Number.isInteger(saved.score)) return League.submit(saved.day, saved.score);
+    return false;
+  }
+};
+const eh = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function leagueScreen() {
+  goto('league'); Prof.setBase('idle'); hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden'; timerEl.style.visibility = 'hidden';
+  swap(`<div class="home league" style="text-align:center"><div class="edition-label">${eh(LEAGUE_NAME).toUpperCase()}</div><div class="title">Outsmart the Professor</div><p class="note">Loading the board…</p><button class="ghost" id="lgBack">Back to lectures</button></div>`);
+  $('#lgBack').onclick = () => { Snd.tap(); home(); };
+  const fail = () => { const n = $('.league .note'); if (n) n.textContent = 'Could not reach the board right now. Try again in a moment.'; };
+  try {
+    if (League.get()) await League.syncToday();
+    const r = await fetch(leagueBase() + '?d=' + encodeURIComponent(deviceId || ''), { cache: 'no-store' }); if (!r.ok) throw 0;
+    renderLeague(await r.json());
+  } catch { fail(); }
+}
+function renderLeague(d) {
+  const me = d.me, medal = ['🥇', '🥈', '🥉'], wk = new Date(d.week + 'T00:00:00Z').toLocaleDateString(undefined, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const verdict = d.top.length ? `${eh(d.top[0].nick)} leads this week with ${d.top[0].pts} points. The rest of you are a rumour.` : 'Nobody has scored yet this week. The Professor is bored, and it shows.';
+  const row = (r, i) => `<div class="crow" style="grid-template-columns:34px 1fr 52px"><span>${medal[i] || i + 1}</span><span>${eh(r.nick)} <small style="color:#bba47b">${eh(r.dept)}</small></span><b>${r.pts}</b></div>`;
+  const joinForm = `<div class="lgjoin"><p class="note" style="margin:0 0 .6em">Join to put your name on the board. Pick a nickname (not your real name) and your programme. Only the daily lecture counts.</p>
+    <input id="lgNick" maxlength="16" placeholder="Nickname (2 to 16 letters or numbers)" autocomplete="off" style="width:100%;max-width:340px;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:rgba(0,0,0,.35);color:#f3e6c4;font:inherit;font-size:1rem">
+    <select id="lgDept" style="width:100%;max-width:340px;box-sizing:border-box;margin:10px 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:#1d1410;color:#f3e6c4;font:inherit;font-size:1rem">${d.depts.map(x => `<option>${eh(x)}</option>`).join('')}</select>
+    <button class="main" id="lgJoin">Join the league</button><p class="note" id="lgMsg" role="status" style="min-height:1.4em"></p></div>`;
+  const mine = me ? `<div class="lgme" style="border:1px solid rgba(216,179,107,.4);border-radius:14px;padding:12px;margin:10px auto;max-width:340px"><b>${eh(me.nick)}</b> · ${eh(me.dept)}<br>${me.rank ? `Rank <b>#${me.rank}</b> · ` : ''}<b>${me.pts}</b> points this week${me.today == null ? '<br><small>Play today\'s lecture to score.</small>' : `<br><small>Today: ${me.today}/10</small>`}</div>` : '';
+  swap(`<div class="home league" style="text-align:center"><div class="edition-label">${eh(LEAGUE_NAME).toUpperCase()} · WEEK OF ${wk.toUpperCase()}</div>
+    <div class="title">Outsmart the Professor</div><p class="note" style="margin:.2em 0 .8em"><i>${verdict}</i></p>
+    ${me ? mine : joinForm}
+    <div class="sub3">This week</div>${d.top.length ? d.top.slice(0, 10).map(row).join('') : '<p class="note">No scores yet.</p>'}
+    ${d.deptRank.length ? `<div class="sub3">Programmes (average per player)</div>${d.deptRank.map((r, i) => `<div class="crow" style="grid-template-columns:34px 1fr 90px"><span>${i + 1}</span><span>${eh(r.dept)} <small style="color:#bba47b">${r.players} ${r.players === 1 ? 'player' : 'players'}</small></span><b>${r.avg}</b></div>`).join('')}` : ''}
+    ${d.hall.length ? `<div class="sub3">Hall of fame</div>${d.hall.map(r => `<div class="crow" style="grid-template-columns:70px 1fr 52px"><span><small>${eh(new Date(r.week + 'T00:00:00Z').toLocaleDateString(undefined, { day: 'numeric', month: 'short', timeZone: 'UTC' }))}</small></span><span>👑 ${eh(r.nick)} <small style="color:#bba47b">${eh(r.dept)}</small></span><b>${r.pts}</b></div>`).join('')}` : ''}
+    <p class="note" style="margin-top:1.2em">Points are the sum of your daily scores, Monday to Sunday (UTC). Scores are checked, but this is for bragging rights.</p>
+    <button class="ghost" id="lgBack">Back to lectures</button></div>`);
+  $('#lgBack').onclick = () => { Snd.tap(); home(); };
+  const j = $('#lgJoin'); if (j) j.onclick = async () => {
+    Snd.tap(); const nick = $('#lgNick').value.trim().replace(/\s+/g, ' '), msg = $('#lgMsg'); j.disabled = true; msg.textContent = 'Joining…';
+    try {
+      const r = await fetch(leagueBase() + '/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ d: deviceId, nick, dept: $('#lgDept').value }) });
+      const b = await r.json().catch(() => ({}));
+      if (r.status === 409) throw new Error('That nickname is taken. Try another.');
+      if (r.status === 400) throw new Error(b.error === 'dept' ? 'Pick your programme.' : 'Use 2 to 16 letters, numbers or spaces. Keep it clean.');
+      if (!r.ok) throw new Error('Could not join right now. Try again soon.');
+      League.set({ nick: b.nick || nick, dept: $('#lgDept').value }); leagueScreen();
+    } catch (e) { msg.textContent = e.message || 'Could not join right now.'; j.disabled = false; }
   };
 }
 
@@ -1568,6 +1631,7 @@ function home() {
     ${played ? `<button class="ghost" id="res">Today's lecture result · ${saved.score}/10</button>` : '<button class="ghost" id="pr">Attend a different lecture</button>'}${courseChips()}
     <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds of thinking · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'Attend as many lectures as you like. Each day has one shared lecture that counts for your streak.'}</p>
     <button class="ghost" id="tr">My transcript</button>
+    ${leagueBtn()}
     ${feedbackBtn()}
     <button class="ghost" id="install" hidden>Install on your phone</button></div>`);
   if (!challengeMode) $('#homeSub').textContent = TAGLINES[Math.floor(Math.random() * TAGLINES.length)];
@@ -1702,7 +1766,7 @@ function finish(timedOut = false) {
   if (finished) return; endReading(); timedOut = timedOut && res.length < set.length; finished = true; clearTimeout(claimMoodTimer); clearInterval(typeTimer); stopTimer(); remaining = Math.max(0, remaining); timerEl.style.visibility = 'hidden';
   const resC = canon ? canon.map(c => res[set.indexOf(c)]) : res;   // shared order, holes = unanswered
   if (mode === 'daily') { try { localStorage.setItem('bp_daily_v3', JSON.stringify({ day: dayNum(), score, res: resC, timedOut })); } catch {} }
-  lastGain = Career.record(set, res); track('finish', { mode, score });
+  lastGain = Career.record(set, res); track('finish', { mode, score }); if (mode === 'daily') League.submit(dayNum(), score);
   end(score, resC, mode === 'daily' || mode === 'duel', false, timedOut, mode === 'duel' ? activeDay : dayNum());
 }
 
@@ -1753,6 +1817,7 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
     ${daily ? '<input id="myname" maxlength="16" placeholder="Your name for challenge links (optional)" autocomplete="nickname" style="width:100%;max-width:340px;margin:0 auto 10px;padding:10px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:rgba(0,0,0,.35);color:#f3e7d0;font:inherit;font-size:.9rem;text-align:center">' : ''}
     ${daily ? '<button class="ghost" id="duel">Challenge a friend ↗</button>' : ''}
     <button class="ghost" id="pr">Attend another lecture</button>${courseChips()}
+    ${leagueBtn()}
     ${feedbackBtn()}
     <p class="note">${daily ? 'The next daily lecture opens at midnight UTC. Extra lectures are always open.' : 'Extra lectures do not affect your daily result or streak.'}</p></div>`);
   $('.title').textContent = t;

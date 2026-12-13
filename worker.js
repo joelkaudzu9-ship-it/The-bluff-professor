@@ -67,6 +67,7 @@ export default {
     }
 
     if (url.pathname === "/api/feedback") return handleFeedback(request, env);
+    if (url.pathname.startsWith("/api/league")) return handleLeague(request, env, url);
     if (url.pathname === "/api/ping") return handlePing(request, env);
     if (url.pathname === "/inbox") return handleInbox(request, env);
 
@@ -81,7 +82,7 @@ const FB_ORIGINS = ["https://joelkaudzu9-ship-it.github.io"];
 function fbCors(request) {
   const o = request.headers.get("Origin");
   const ok = o && (FB_ORIGINS.includes(o) || o === new URL(request.url).origin || /^http:\/\/localhost(:\d+)?$/.test(o));
-  return { "Access-Control-Allow-Origin": ok ? o : FB_ORIGINS[0], "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" };
+  return { "Access-Control-Allow-Origin": ok ? o : FB_ORIGINS[0], "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin" };
 }
 const json = (obj, status, extra) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...extra } });
 
@@ -109,12 +110,12 @@ async function handleFeedback(request, env) {
    device (not linked to a name, phone number or account), the game mode, the score and the country Cloudflare sees.
    It is stored in D1 and shown on /inbox. Failures are ignored by the game, so play is never interrupted. */
 const PING_EVENTS = new Set(["open", "start", "finish"]), PING_MODES = new Set(["daily", "duel", "extra", "practice"]);
-let pingReady = false;
+const tableReady = new WeakSet(), leagueReady = new WeakSet();   // per database handle, so a fresh database always gets its tables
 async function ensureTable(env) {
-  if (pingReady) return;
+  if (tableReady.has(env.DB)) return;
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS events (ts INTEGER NOT NULL, dev TEXT NOT NULL, ev TEXT NOT NULL, mode TEXT, score INTEGER, course TEXT, country TEXT)").run();
   await env.DB.prepare("CREATE INDEX IF NOT EXISTS events_ts ON events (ts)").run();
-  pingReady = true;
+  tableReady.add(env.DB);
 }
 async function handlePing(request, env) {
   const cors = fbCors(request);
@@ -167,6 +168,79 @@ async function statsHtml(env, now = Date.now()) {
 <p class="note">Busiest hours, last 7 days (UTC; Malawi is UTC+2): ${hours.map(r => String(r.h).padStart(2, "0") + ":00").join(", ") || "none yet"}.<br>Devices are counted by a random id stored on each phone. No names or accounts, so this shows how many people, never who. One person on two phones counts twice; clearing browser data makes a new device. Country comes from the network, so a VPN or some mobile carriers can show the wrong one.</p>`;
 }
 
+/* ---------- campus league (opt-in) ----------
+   Players who join pick a nickname and a department. Only the daily lecture counts (everyone has the same ten claims):
+   points = the sum of daily scores for the week (Monday to Sunday, UTC). Scores are sanity-checked on the server
+   (one per device per day, 0 to 10, a daily lecture must have been started at least 20 seconds earlier) but the
+   claims are still in the browser, so this is bragging-rights grade, not tamper-proof. */
+const LAUNCH_MS = Date.UTC(2026, 11, 12), DAY_MS = 864e5;
+const DEPTS = ["Medicine", "Dentistry", "Pharmacy", "Physiotherapy", "Nursing", "Public Health", "Biomedical Sciences", "Other"];
+const BAD = ["fuck", "shit", "bitch", "dick", "cock", "pussy", "whore", "slut", "rape", "nazi", "nigg", "cunt", "porn", "sex", "kill", "admin", "professor"];
+const utcDay = (now = Date.now()) => Math.floor((now - LAUNCH_MS) / DAY_MS);
+const weekOf = day => { const d = new Date(LAUNCH_MS + day * DAY_MS); return new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * DAY_MS).toISOString().slice(0, 10); };
+async function ensureLeague(env) {
+  if (leagueReady.has(env.DB)) return;
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS league_players (dev TEXT PRIMARY KEY, nick TEXT NOT NULL, nick_lc TEXT NOT NULL UNIQUE, dept TEXT NOT NULL, ts INTEGER NOT NULL)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS league_scores (dev TEXT NOT NULL, day INTEGER NOT NULL, week TEXT NOT NULL, score INTEGER NOT NULL, ts INTEGER NOT NULL, PRIMARY KEY (dev, day))").run();
+  await ensureTable(env); leagueReady.add(env.DB);
+}
+const cleanNick = s => typeof s === "string" ? s.replace(/\s+/g, " ").trim() : "";
+const nickOk = n => /^[A-Za-z0-9][A-Za-z0-9 _.-]{1,15}$/.test(n) && !BAD.some(b => n.toLowerCase().replace(/[^a-z]/g, "").includes(b));
+async function handleLeague(request, env, url) {
+  const cors = fbCors(request);
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (!env.DB) return json({ error: "League is not set up" }, 503, cors);
+  await ensureLeague(env);
+  const q = async (sql, ...a) => (await env.DB.prepare(sql).bind(...a).all()).results || [];
+  const now = Date.now(), today = utcDay(now), week = weekOf(today);
+  const sub = url.pathname.replace(/^\/api\/league\/?/, "");
+  const devOf = v => typeof v === "string" && /^[a-z0-9-]{8,40}$/.test(v) ? v : null;
+  if (request.method === "POST") {
+    let b; try { b = await request.json(); } catch { return json({ error: "Bad request" }, 400, cors); }
+    const dev = devOf(b.d); if (!dev) return json({ error: "Bad request" }, 400, cors);
+    if (sub === "join") {
+      const nick = cleanNick(b.nick), dept = DEPTS.includes(b.dept) ? b.dept : null;
+      if (!nickOk(nick)) return json({ error: "nick" }, 400, cors);
+      if (!dept) return json({ error: "dept" }, 400, cors);
+      if ((await q("SELECT COUNT(*) n FROM league_players"))[0].n >= 5000) return json({ error: "full" }, 503, cors);
+      const mine = await q("SELECT nick FROM league_players WHERE dev = ?", dev);
+      if (mine.length) { await env.DB.prepare("UPDATE league_players SET dept = ? WHERE dev = ?").bind(dept, dev).run(); return json({ ok: true, nick: mine[0].nick }, 200, cors); }
+      try { await env.DB.prepare("INSERT INTO league_players (dev, nick, nick_lc, dept, ts) VALUES (?, ?, ?, ?, ?)").bind(dev, nick, nick.toLowerCase(), dept, now).run(); }
+      catch { return json({ error: "taken" }, 409, cors); }
+      return json({ ok: true, nick }, 200, cors);
+    }
+    if (sub === "score") {
+      const score = b.score, day = b.day;
+      if (!Number.isInteger(score) || score < 0 || score > 10 || day !== today) return json({ error: "Not accepted" }, 400, cors);
+      if (!(await q("SELECT 1 x FROM league_players WHERE dev = ?", dev)).length) return json({ error: "Join first" }, 403, cors);
+      const dayStart = LAUNCH_MS + today * DAY_MS;
+      const started = await q("SELECT 1 x FROM events WHERE dev = ? AND ev = 'start' AND mode = 'daily' AND ts >= ? AND ts <= ? LIMIT 1", dev, dayStart, now - 20000);
+      if (!started.length) return json({ error: "Not accepted" }, 400, cors);
+      await env.DB.prepare("INSERT OR IGNORE INTO league_scores (dev, day, week, score, ts) VALUES (?, ?, ?, ?, ?)").bind(dev, today, week, score, now).run();
+      return json({ ok: true }, 200, cors);
+    }
+    return json({ error: "Not found" }, 404, cors);
+  }
+  if (request.method !== "GET") return json({ error: "Not allowed" }, 405, cors);
+  const dev = devOf(url.searchParams.get("d"));
+  const top = await q("SELECT p.nick, p.dept, SUM(s.score) pts, COUNT(*) days FROM league_scores s JOIN league_players p ON p.dev = s.dev WHERE s.week = ? GROUP BY s.dev ORDER BY pts DESC, days ASC, MIN(s.ts) ASC LIMIT 20", week);
+  const depts = await q("SELECT p.dept, COUNT(DISTINCT s.dev) players, ROUND(1.0 * SUM(s.score) / COUNT(DISTINCT s.dev), 1) avg FROM league_scores s JOIN league_players p ON p.dev = s.dev WHERE s.week = ? GROUP BY p.dept ORDER BY avg DESC, players DESC", week);
+  const past = await q("SELECT s.week, p.nick, p.dept, SUM(s.score) pts FROM league_scores s JOIN league_players p ON p.dev = s.dev WHERE s.week < ? GROUP BY s.week, s.dev ORDER BY s.week DESC, pts DESC, COUNT(*) ASC, MIN(s.ts) ASC", week);
+  const hall = [], seen = new Set(); for (const r of past) { if (seen.has(r.week)) continue; seen.add(r.week); hall.push(r); if (hall.length >= 8) break; }
+  let me = null;
+  if (dev) {
+    const p = (await q("SELECT nick, dept FROM league_players WHERE dev = ?", dev))[0];
+    if (p) {
+      const row = (await q("SELECT SUM(score) pts, COUNT(*) days FROM league_scores WHERE dev = ? AND week = ?", dev, week))[0] || {}, pts = Number(row.pts || 0);
+      const todayRow = (await q("SELECT score FROM league_scores WHERE dev = ? AND day = ?", dev, today))[0];
+      const rank = pts > 0 ? Number((await q("SELECT COUNT(*) + 1 r FROM (SELECT dev, SUM(score) pts FROM league_scores WHERE week = ? GROUP BY dev) WHERE pts > ?", week, pts))[0].r) : null;
+      me = { nick: p.nick, dept: p.dept, pts, days: Number(row.days || 0), rank, today: todayRow ? todayRow.score : null };
+    }
+  }
+  const total = Number((await q("SELECT COUNT(DISTINCT dev) n FROM league_scores WHERE week = ?", week))[0].n);
+  return json({ week, day: today, depts: DEPTS, total, top: top.map(r => ({ nick: r.nick, dept: r.dept, pts: Number(r.pts), days: Number(r.days) })), deptRank: depts.map(r => ({ dept: r.dept, players: Number(r.players), avg: Number(r.avg) })), hall: hall.map(r => ({ week: r.week, nick: r.nick, dept: r.dept, pts: Number(r.pts) })), me }, 200, { ...cors, "Cache-Control": "no-store" });
+}
+
 const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const CSS = `:root{--bg:#17100f;--card:#221915;--line:rgba(216,179,107,.28);--gold:#d8b36b;--cream:#f3e6c4;--mut:#bba47b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#2b1d14,#17100f 60%);color:var(--cream);font:16px/1.5 Georgia,'Times New Roman',serif;padding:20px 16px 60px}
@@ -196,6 +270,10 @@ async function handleInbox(request, env) {
     const text = await env.FEEDBACK.get(k.name); const ts = Number(k.name.split(":")[1]);
     items.push(`<div class="msg"><small>${esc(new Date(ts).toUTCString())}</small><p>${esc(text || "")}</p><form method="post">${hid}<button name="delete" value="${esc(k.name)}">Delete</button></form></div>`);
   }
+  const rm = data.get("removePlayer"); if (rm && env.DB) { try { await ensureLeague(env); await env.DB.prepare("DELETE FROM league_scores WHERE dev = ?").bind(String(rm)).run(); await env.DB.prepare("DELETE FROM league_players WHERE dev = ?").bind(String(rm)).run(); } catch {} }
+  let players = "";
+  if (env.DB) { try { await ensureLeague(env); const rows = (await env.DB.prepare("SELECT p.dev, p.nick, p.dept, COALESCE(SUM(s.score), 0) pts FROM league_players p LEFT JOIN league_scores s ON s.dev = p.dev GROUP BY p.dev ORDER BY p.ts DESC LIMIT 100").all()).results || [];
+    players = `<h2>League players · ${rows.length}</h2>` + (rows.length ? rows.map(r => `<div class="msg"><div class="row"><span><b>${esc(r.nick)}</b> · ${esc(r.dept)} · ${Number(r.pts)} pts</span><form method="post">${hid}<button name="removePlayer" value="${esc(r.dev)}">Remove</button></form></div></div>`).join("") : '<div class="card" style="color:var(--mut)">Nobody has joined yet.</div>'); } catch {} }
   const stats = await statsHtml(env).catch(() => "<h1>Professor's office</h1><p>Play counts unavailable.</p>");
-  return page(`${stats}<h2>Suggestion box · ${items.length} message${items.length === 1 ? "" : "s"}</h2>${items.join("") || '<div class="card" style="color:var(--mut)">Nothing yet.</div>'}<form method="post" style="margin-top:22px">${hid}<button class="main">Refresh</button></form>`);
+  return page(`${stats}${players}<h2>Suggestion box · ${items.length} message${items.length === 1 ? "" : "s"}</h2>${items.join("") || '<div class="card" style="color:var(--mut)">Nothing yet.</div>'}<form method="post" style="margin-top:22px">${hid}<button class="main">Refresh</button></form>`);
 }

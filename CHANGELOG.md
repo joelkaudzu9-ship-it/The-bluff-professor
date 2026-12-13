@@ -1,5 +1,15 @@
 # Change log
 
+## Campus League (phase 1)
+
+- Optional: pick a nickname (not a real name) and a programme to join. Everyone else stays anonymous and the core game is unchanged.
+- Only the daily lecture counts (same ten claims for everyone). Points are the sum of daily scores Monday to Sunday (UTC). Screens: this week's top 10, your rank and today's score, programmes ranked by average points per player (fair to small programmes), a hall of fame of past weekly winners, and a one-line "verdict" from the professor.
+- Server checks: one score per device per day, 0 to 10, today only, and a daily lecture must have been started at least 20 seconds earlier; unique nicknames, a basic clean-language filter, 5000-player cap. Device ids never leave the server.
+- Not tamper-proof: the claims are still in the browser, so a determined cheater can fake a score. It is labelled "bragging rights" on the page. Server-side answer checking is phase 2.
+- Moderation: `/inbox` lists league players with a Remove button (deletes the player and their scores).
+- Programme list is a placeholder (Medicine, Dentistry, Pharmacy, Physiotherapy, Nursing, Public Health, Biomedical Sciences, Other) in `DEPTS` in `worker.js`; the league is called "Campus League" (`LEAGUE_NAME` in `index.html`) until you have permission to use the university's name.
+- Tested with real SQL (node:sqlite) and a headless browser with a mocked board. Not tested on live Cloudflare or with real players.
+
 ## Nicer /inbox page
 
 - The private page now looks like the game: stat tiles (playing now, today, 7 days, ever, came back), lecture counts, a 14-day devices bar chart, finished lectures by type, countries with flags and names, and suggestions as cards with a Delete button. Works on phones.
