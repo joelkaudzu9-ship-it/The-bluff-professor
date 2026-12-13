@@ -127,3 +127,11 @@ test('greetings are varied and remembered across visits', () => {
   for (const k of ['helloMon', 'helloFri', 'helloWknd']) assert.ok(lines[k].length >= 6, k);
   assert.match(html, /helloMon.*helloFri.*helloWknd|dow === 1 \? 'helloMon'/s);
 });
+
+test('professor rig: side-parted hair, expressive face, signature gestures, thinking-time idles', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  for (const needle of ["hairD:", "the parting", "lapel:", "hank:", "case 'challenge'", "case 'stare'", "case 'awe'",
+    "folded:", "tap:", "peer:", "examine:", "JUDGING", "get state()"]) assert.ok(html.includes(needle), needle);
+  assert.ok(/endReading\(\)[^}]*setMood\('challenge'/.test(html), 'challenge pose follows the claim being read');
+  assert.ok(/setMood\([^;]*, 2\.8, \.5\)/.test(html), 'wrong answers get a pause before the reaction');
+});

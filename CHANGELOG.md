@@ -1,5 +1,16 @@
 # Change log
 
+## A more memorable professor
+
+- **Hair:** the cloud of white balls is gone. He now has a silver, side-parted style: a swept fringe of individual locks, wings over the ears, an untidy crown and a darker nape, so the silhouette reads as a person rather than a cotton ball.
+- **Face:** bigger eyes and spectacle rims, bushier two-tone eyebrows that travel further, a resting smirk (one brow slightly higher, smile tilted) so the sarcasm shows before he speaks, and curled moustache tips.
+- **Clothes:** collar points, notched lapels, a pocket handkerchief and gold buttons. The bow tie stays.
+- **Signature gesture:** when he finishes reading a claim he leans toward the screen and raises a wagging finger at you, with one brow cocked ("challenge").
+- **Pause before judgement:** wrong answers now get a half-second of dead-still staring before he reacts; a streak or a right answer gets a shorter beat. A perfect 10/10 gets a slow, genuinely stunned, respectful reaction ("awe") instead of the laugh.
+- **Silently judging you while the clock runs:** while you think he now cycles through checking his watch, folding his arms, drumming on the lectern, peering over his spectacles, tilting his head to examine you, and stroking his chin.
+- Three explicit states (Idle, Teaching, Reaction) are now queryable (`Prof.state`) and he moves between them through the stare rather than snapping.
+- Verified in headless Chromium with screenshots at 2x/3x phone resolution; the lower body is hidden behind the lectern, so folded arms and finger drumming are only partly visible. Not verified on a real phone, and the `og.png` share image still shows the old look.
+
 ## Funnier, more varied welcomes
 
 - **82 new welcome and introduction lines** (library now 510 lines, 592 clips): about 28 new general greetings, 12 morning, 8 evening, 6 Chichewa-seasoned, six each for Monday, Friday and weekends, and 10 new "first claim" introductions. Self-introductions as "Professor Bluff", tea, cobwebs, the class representative, the skeleton in the corner.

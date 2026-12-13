@@ -72,3 +72,7 @@ Not verified:
 - Career: played a lecture (+6 marks, Fresher), seeded 38 marks and played another: "+6 marks, Diploma", rank-up banner shown, his recorded rank-up line spoken, transcript screen showed all 6 awards (locked) and course accuracy. No page errors. 14 unit tests pass.
 - Not verified: the install prompt on a real phone, iOS service-worker behaviour, whether the progression thresholds feel right over weeks of play (they are a first guess), and the humour of the new lines.
 
+
+## Professor redesign (headless Chromium)
+- Screenshots of challenge, stare, awe, sarcastic, laugh, disbelief, folded arms, drumming, peering, head-tilt, disappointed: poses read correctly; no page errors. The stare-then-react chain was checked by stepping the animation (stare, then facepalm, then idle). 19 unit tests pass.
+- Not verified: how it looks and feels on a real phone, and whether the new hair and gestures suit your taste. Folded arms look best from the front; the lectern hides the hands for finger tapping.

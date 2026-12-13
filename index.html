@@ -813,7 +813,7 @@ const Scene3D = (() => {
   const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .85, metalness: 0 }, o));
   const mat = {
     skin: M(0xf0bd98, { roughness: .7 }), skinD: M(0xd89c78, { roughness: .7 }), jacket: M(0x4a2c18, { roughness: .98 }),
-    patch: M(0x2a190c), shirt: M(0xf3ecdc), hair: M(0xf2f1ea, { roughness: 1 }), red: M(0xb3262f), dark: M(0x15100c, { roughness: .4 }),
+    patch: M(0x2a190c), shirt: M(0xf3ecdc), hair: M(0xe9e8e1, { roughness: 1 }), hairD: M(0xb4b2ab, { roughness: 1 }), hairL: M(0xfbfaf5, { roughness: 1 }), lapel: M(0x5f3a21, { roughness: .95 }), hank: M(0xfaf5e8, { roughness: .9 }), gold: M(0xd9a441, { roughness: .35, metalness: .6 }), red: M(0xb3262f), dark: M(0x15100c, { roughness: .4 }),
     white: M(0xffffff, { roughness: .35 }), mouth: M(0x4a1414), wood: M(0x3a2312, { roughness: .75 }), wood2: M(0x4e3119, { roughness: .6 }),
     glass: M(0x3a2a1c, { roughness: .3, metalness: .5 })
   };
@@ -879,6 +879,16 @@ const Scene3D = (() => {
     const tie = new THREE.Group(); tie.position.set(0, 1.52, .3);
     [-1, 1].forEach(s => { const c = mesh(new THREE.ConeGeometry(.065, .11, 14), mat.red, s * .06, 0, 0); c.rotation.z = -s * Math.PI / 2; tie.add(c); });
     tie.add(sph(.03, mat.red, 0, 0, .01)); body.add(tie);
+    // collar points, lapels, pocket handkerchief, buttons
+    [-1, 1].forEach(sd => {
+      const col = mesh(new THREE.BoxGeometry(.105, .06, .028), mat.shirt, sd * .085, 1.575, .165); col.rotation.set(.35, -sd * .5, -sd * .45); body.add(col);
+      const lap = mesh(new THREE.BoxGeometry(.1, .46, .035), mat.lapel, sd * .15, 1.33, .286, false); lap.rotation.z = -sd * .2; lap.rotation.y = -sd * .2; body.add(lap);
+      const notch = mesh(new THREE.BoxGeometry(.075, .07, .036), mat.lapel, sd * .205, 1.54, .26, false); notch.rotation.z = sd * .5; body.add(notch);
+    });
+    const hank = new THREE.Group(); hank.position.set(.235, 1.3, .298); hank.rotation.z = -.12;
+    [[-.026, .0, .35], [.0, .018, 0], [.026, .0, -.35]].forEach(([x, y, r]) => { const f = mesh(new THREE.ConeGeometry(.026, .075, 4), mat.hank, x, y + .03, 0, false); f.rotation.z = r; f.scale.z = .35; hank.add(f); });
+    hank.add(mesh(new THREE.BoxGeometry(.08, .03, .012), mat.hank, 0, -.005, 0, false)); body.add(hank);
+    [1.12, .96].forEach(y => body.add(sph(.022, mat.gold, -.02, y, .335, 1, 1, .55)));
     // elbow patches live on forearm/upper arms below
 
     // ---- head ----
@@ -889,24 +899,36 @@ const Scene3D = (() => {
     const eyes = [], pupils = [], brows = [], lids = [];
     [-1, 1].forEach(s => {
       const eg = new THREE.Group(); eg.position.set(s * .105, .33, .245); head.add(eg);
-      eg.add(sph(.052, mat.white, 0, 0, 0)); const pu = sph(.027, mat.dark, 0, 0, .037); eg.add(pu); pu.add(sph(.008, mat.white, .008, .01, .02));
+      eg.add(sph(.059, mat.white, 0, 0, 0)); const pu = sph(.031, mat.dark, 0, 0, .042); eg.add(pu); pu.add(sph(.0095, mat.white, .009, .011, .022));
       eyes.push(eg); pupils.push(pu);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(.078, .0085, 10, 32), mat.glass); ring.position.set(s * .105, .33, .29); head.add(ring);
-      const bg = new THREE.Group(); bg.position.set(s * .105, .405, .278); head.add(bg);
-      const brow = mesh(new THREE.CapsuleGeometry(.021, .105, 4, 10), mat.hair, 0, 0, 0); brow.rotation.z = Math.PI / 2; brow.scale.set(1, 1, 1.15); bg.add(brow); brows.push(bg);
-      const lid = new THREE.Mesh(new THREE.SphereGeometry(.0575, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat.skin); lid.position.set(s * .105, .33, .245); lid.rotation.x = -1.1; head.add(lid); lids.push(lid);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(.086, .0085, 10, 32), mat.glass); ring.position.set(s * .105, .33, .29); head.add(ring);
+      const bg = new THREE.Group(); bg.position.set(s * .105, .415, .282); head.add(bg);
+      const brow = mesh(new THREE.CapsuleGeometry(.027, .12, 4, 10), mat.hairD, 0, 0, 0); brow.rotation.z = Math.PI / 2; brow.scale.set(1, 1, 1.2); bg.add(brow);
+      const tuft = mesh(new THREE.CapsuleGeometry(.017, .06, 4, 8), mat.hairL, s * .05, .014, .004); tuft.rotation.z = Math.PI / 2 - s * .5; bg.add(tuft); brows.push(bg);
+      const lid = new THREE.Mesh(new THREE.SphereGeometry(.0645, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat.skin); lid.position.set(s * .105, .33, .245); lid.rotation.x = -1.1; head.add(lid); lids.push(lid);
       const m = new THREE.Mesh(new THREE.CapsuleGeometry(.03, .1, 4, 10), mat.hair); m.position.set(s * .07, .192, .283); m.rotation.z = -s * 1.86; m.castShadow = true; head.add(m);
       const temple = mesh(new THREE.BoxGeometry(.01, .01, .24), mat.glass, s * .183, .33, .17, false); head.add(temple);
     });
     head.add(mesh(new THREE.BoxGeometry(.06, .012, .012), mat.glass, 0, .34, .292, false));
     head.add(sph(.045, mat.hair, 0, .205, .287, 1.2, .8, .9));
+    [-1, 1].forEach(sd => { head.add(sph(.02, mat.hairL, sd * .145, .218, .268, 1, 1.2, .9)); head.add(sph(.013, mat.hairL, sd * .163, .238, .262)); });
     head.add(sph(.038, mat.hair, 0, .075, .268, 1, 1.1, .8));
     const mouthOpen = sph(.045, mat.mouth, 0, .14, .262, 1.2, .1, .5); head.add(mouthOpen);
     const teeth = mesh(new THREE.BoxGeometry(.062, .014, .016), mat.white, 0, .15, .276, false); teeth.visible = false; head.add(teeth);
     const smileArc = new THREE.Mesh(new THREE.TorusGeometry(.05, .008, 8, 20, Math.PI), mat.mouth); smileArc.position.set(0, .165, .278); smileArc.rotation.z = Math.PI; head.add(smileArc);
-    // hair
-    [[-.27, .36, -.02, .105], [-.29, .25, -.05, .09], [-.25, .47, -.04, .09], [.27, .36, -.02, .105], [.29, .25, -.05, .09], [.25, .47, -.04, .09], [0, .4, -.24, .18], [-.12, .57, -.02, .09], [.1, .59, -.03, .09], [0, .6, -.1, .08], [-.2, .5, -.14, .1], [.2, .5, -.14, .1]]
-      .forEach(([x, y, z, r]) => head.add(sph(r, mat.hair, x, y, z)));
+    // hair: a silver side-parted style with swept locks, wings over the ears and a slightly untidy crown
+    const hairG = new THREE.Group(); head.add(hairG);
+    const cap_ = new THREE.Mesh(new THREE.SphereGeometry(.318, 28, 18, 0, Math.PI * 2, 0, 1.5), mat.hair); cap_.position.set(0, .285, -.01); cap_.scale.set(1.0, 1.1, 1.04); cap_.rotation.x = -.5; cap_.castShadow = true; hairG.add(cap_);
+    const lock = (x, y, z, len, r, rx, ry, rz, m = mat.hair, flat = .55) => { const o = new THREE.Mesh(new THREE.ConeGeometry(r, len, 9), m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.scale.z = flat; o.castShadow = true; hairG.add(o); return o; };
+    // fringe swept from a part on the wearer's right (screen left) across the forehead to the left
+    for (let k = 0; k < 8; k++) { const u = k / 7; lock(-.1 + u * .23, .515 - u * .015, .22 - u * .035, .2 - u * .03, .042, 1.95 - u * .1, 0, -1.25 - u * .22 + (k % 2) * .1, k % 2 ? mat.hair : mat.hairL, .5); }
+    lock(-.115, .535, .17, .17, .036, 1.6, 0, .9, mat.hairD, .5);  // the parting
+    // wings over the ears
+    [-1, 1].forEach(sd => { for (let k = 0; k < 4; k++) lock(sd * (.265 + k * .004), .37 - k * .05, .015 - k * .03, .2 - k * .02, .05, 0, 0, sd * (-.2 - k * .12 + .15), k % 2 ? mat.hair : mat.hairL, .8); });
+    // untidy crown tufts
+    [[-.12, .6, .02, .3, -.3], [.02, .62, -.01, .12, .1], [.13, .59, -.05, -.4, .45], [-.03, .6, -.13, .35, .12], [.2, .52, -.1, -.5, .8], [-.22, .51, -.08, .5, -.6]].forEach(([x, y, z, rx, rz], k) => lock(x, y, z, .15, .036, rx, 0, rz, k % 2 ? mat.hairL : mat.hair, .8));
+    // back and nape
+    hairG.add(sph(.2, mat.hair, 0, .33, -.2, 1.1, 1, .8)); hairG.add(sph(.13, mat.hairD, 0, .2, -.24, 1.1, .7, .6));
 
     // ---- arms ----
     function buildHand(s) {
@@ -1031,14 +1053,14 @@ const Scene3D = (() => {
         });
         H.thumb.rotation.x = -.15 - A.f * .5; H.thumb.rotation.z = sd * (.55 - A.f * .35);
       });
-      P.brows.forEach((b, i) => { const sd = i === 0 ? -1 : 1, extra = i === 0 ? p.brL : p.brR; b.position.y = .405 + (p.brow + extra) * .035; b.rotation.z = sd * p.browR + sd * extra * .05; });
+      P.brows.forEach((b, i) => { const sd = i === 0 ? -1 : 1, extra = i === 0 ? p.brL : p.brR; b.position.y = .408 + (p.brow + extra) * .046; b.rotation.z = sd * p.browR * 1.5 + sd * extra * .09 + sd * (p.brow + extra) * .03; });
       P.eyes.forEach(e => e.scale.y = Math.max(.08, p.eye));
       P.lids.forEach(l => { l.rotation.x = -1.1 + clamp(p.lid, 0, 1) * 2.55; });
       P.pupils.forEach(pu => { const x = p.px * .022, y = p.py * .017; pu.position.set(x, y, .037 - (x * x + y * y) * 4); });
       P.mouthOpen.scale.set(1.2 - p.mouth * .15 + p.mw * .38, .1 + p.mouth * 1.0, .5);
       P.mouthOpen.position.y = .14 - p.mouth * .02;
       P.teeth.visible = p.mouth > .22 && p.mw > -.4; P.teeth.position.y = .14 - p.mouth * .02 + .045 * (.1 + p.mouth) - .006; P.teeth.scale.x = 1 + p.mw * .25;
-      const sm = p.smile; P.smileArc.rotation.z = sm >= 0 ? Math.PI : 0; P.smileArc.scale.set(1 + p.mw * .2, .12 + Math.abs(sm) * .9, 1);
+      const sm = p.smile; P.smileArc.rotation.z = (sm >= 0 ? Math.PI : 0) + p.sk * .32; P.smileArc.position.x = p.sk * .012; P.smileArc.scale.set(1 + p.mw * .2, .12 + Math.abs(sm) * .9, 1);
       P.smileArc.position.y = sm >= 0 ? .165 - sm * .01 : .115 + Math.abs(sm) * .01; P.smileArc.visible = p.mouth < .35;
 
       // confetti
@@ -1068,7 +1090,7 @@ const Scene3D = (() => {
    ========================================================= */
 const Prof = (() => {
   const H = (x, z, e, f = .3, pt = 0, w = 2.5) => ({ x, z, e, f, pt, w });
-  const blank = () => ({ hx: 0, hy: 0, hz: 0, brow: 0, browR: 0, brL: 0, brR: 0, lid: .17, mouth: 0, mw: 0, smile: .25, eye: 1, lean: 0, tilt: 0, bx: 0, by: 0, breath: 0, sh: 0, px: 0, py: 0, fw: 0,
+  const blank = () => ({ hx: 0, hy: 0, hz: 0, brow: 0, browR: 0, brL: 0, brR: 0, lid: .17, mouth: 0, mw: 0, smile: .25, sk: .4, eye: 1, lean: 0, tilt: 0, bx: 0, by: 0, breath: 0, sh: 0, px: 0, py: 0, fw: 0,
     L: H(.5, .1, 1.55, .3), R: H(.5, .1, 1.55, .3) });
   const zeroLike = o => { const z = {}; for (const k in o) z[k] = typeof o[k] === 'object' ? zeroLike(o[k]) : 0; return z; };
   let cur = blank(), vel = zeroLike(cur), mood = 'idle', base = 'idle', mt = 0, md = 0, talkUntil = 0;
@@ -1078,7 +1100,8 @@ const Prof = (() => {
   let ov = null, beat = null, nextBeat = 0, micro = null, nextMicro = rnd(4, 7), sigh = 0, nod = 0, lastEnv = 0;
   addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
-  const setMood = (m, dur = 0) => { mood = m; mt = 0; md = dur; micro = null; if (m === 'disappointed' || m === 'wait' || m === 'facepalm') sigh = 1; };
+  let pend = null;
+  const setMood = (m, dur = 0, pre = 0) => { pend = null; const real = m; if (pre > 0 && !REDUCED) { pend = [m, dur]; m = 'stare'; dur = pre; } mood = m; mt = 0; md = dur; micro = null; if (real === 'disappointed' || real === 'wait' || real === 'facepalm') sigh = 1; };
   const setBase = m => { base = m; if (!md) mood = m; };
   const talkFor = sec => { talkUntil = performance.now() + sec * 1000; };
   const setAttention = (x, y, w = 1) => { attn.x = x; attn.y = y; attn.w = w; };
@@ -1134,6 +1157,17 @@ const Prof = (() => {
         T.L = H(.25, .95 + sw * .05, .9, .1, 0, .5); T.R = H(.25, .95 - sw * .05, .9, .1, 0, -.5); T.hx = -.05; T.brow = .8; T.smile = .6; T.lean = -.04; T.lid = .03; T.sh = .02; break; }
       case 'scheme': // steepled fingers
         T.L = H(.95, -.52, 1.95, .05, 0, .5); T.R = H(.95, -.52, 1.95, .05, 0, -.5); T.browR = .55; T.brow = -.2; T.smile = .8; T.hz = .15; T.hx = .1; T.lean = .06; T.lid = .35; T.px = s(t * .8) * .8; break;
+      case 'stare': { // the pause: perfectly still, eyes locked on you, one brow already thinking about it
+        T.hx = .02; T.hy = 0; T.hz = .03; T.eye = 1.06; T.lid = 0; T.brow = -.15; T.brL = .5; T.smile = 0; T.sk = 0; T.px = 0; T.py = 0;
+        T.L = H(.5, .08, 1.55, .3); T.R = H(.5, .08, 1.55, .3); break; }
+      case 'challenge': { // his signature: leans toward the screen and stabs a finger at you
+        const k = smooth(clamp(mt / .28, 0, 1)), st = Math.max(0, s(mt * 8)) * .07 * k;
+        T.R = H(.9 + st * .5, .62 + s(mt * 9) * .05 * k, 1.9, .92, 1, -.1); T.L = H(.62, .1, 1.5, .3, 0, .3); T.lean = .17 * k; T.hx = .05 + .08 * k; T.hz = -.07 * k; T.brow = -.35 * k; T.brL = 1.1 * k; T.lid = .12;
+        T.smile = .5; T.sk = .9; T.mouth = .04; T.sh = .02 * k; break; }
+      case 'awe': { // all ten right: slow, genuine, slightly stunned respect
+        const k = smooth(clamp(mt / .5, 0, 1)), cl = mt > .9 ? Math.max(0, s(mt * 7)) : 0;
+        T.L = H(.85, -.5 + cl * .3, 1.95, .1, 0, .3); T.R = H(.85, -.5 + cl * .3, 1.95, .1, 0, -.3);
+        T.hx = -.04 + s(mt * 1.2) * .04; T.brow = 1.5 * k; T.smile = .9; T.sk = 0; T.lid = 0; T.eye = 1.1; T.mouth = .18 * k; T.lean = -.03 * k; T.sh = .02 * k; break; }
       case 'think':
         T.R = H(2.4, -.6, 2.5, .5, 0, 2.5); T.hz = .12; T.hy = .15; T.brow = .6; T.browR = -.15; T.smile = 0; T.py = .6; T.px = .6; break;
     }
@@ -1147,16 +1181,20 @@ const Prof = (() => {
     chin: { dur: 3.0, fn(T, w, u) { arm(T.R, H(2.4, -.6, 2.5, .5, 0, 2.5), w); to(T, 'hz', .1, w); to(T, 'hy', .1, w); to(T, 'py', .4, w); to(T, 'brow', .5, w); to(T, 'smile', 0, w); T.R.z += Math.sin(u * 14) * .03 * w; } },
     throat: { dur: 1.5, fn(T, w, u) { arm(T.R, H(2.5, -.6, 2.8, .85, 0, 2.5), w); const c = Math.max(0, Math.sin(u * 22)); to(T, 'hx', .12 + c * .1, w); T.breath += w * c * .02; T.lean += w * c * .02; } },
     scan: { dur: 3.2, fn(T, w, u) { const d = Math.sin(u * Math.PI * 2) * .26; T.hy += d * w; T.px += Math.sin(u * Math.PI * 2) * .9 * w; to(T, 'brow', .3, w); } },
+    peer: { dur: 2.4, fn(T, w, u) { const k = smooth(clamp(u * 3, 0, 1)); to(T, 'hx', .3 * k, w); to(T, 'py', .9, w); to(T, 'brow', .9, w); to(T, 'brL', .6, w); to(T, 'hz', -.1, w); to(T, 'sk', .8, w); arm(T.R, H(2.5, -.3, 3.0, .6, 1, 2.5), w * .7); } },
+    examine: { dur: 2.6, fn(T, w, u) { to(T, 'hz', .2, w); to(T, 'hy', -.12, w); to(T, 'hx', .1, w); to(T, 'brL', .9, w); to(T, 'brow', -.1, w); to(T, 'lid', .3, w); to(T, 'smile', .1, w); arm(T.R, H(2.4, -.6, 2.5, .5, 0, 2.5), w * .8); } },
+    folded: { dur: 3.4, fn(T, w, u) { arm(T.L, H(.8, -.62, 2.3, .5, 0, .6), w); arm(T.R, H(.8, -.62, 2.3, .5, 0, -.6), w); to(T, 'lean', -.05, w); to(T, 'hx', -.02, w); to(T, 'hz', .06, w); to(T, 'lid', .4, w); to(T, 'brL', .7, w); to(T, 'smile', -.1, w); to(T, 'sk', .9, w); } },
+    tap: { dur: 3.0, fn(T, w, u) { arm(T.R, H(.55, .12, 1.3, .55, 0, -.2), w); T.fw += w * .7; to(T, 'hy', -.1, w); to(T, 'px', .7, w); to(T, 'py', -.3, w); to(T, 'brL', .5, w); to(T, 'lid', .35, w); to(T, 'smile', -.15, w); } },
     lapel: { dur: 2.0, fn(T, w, u) { arm(T.L, H(.7, -.35, 2.0, .6), w); to(T, 'lean', -.04, w); to(T, 'hx', -.04, w); T.sh += w * .02; T.L.e += Math.sin(u * 10) * .05 * w; } }
   };
-  const MICRO_NAMES = Object.keys(MICRO);
+  const MICRO_NAMES = Object.keys(MICRO), JUDGING = ['watch', 'folded', 'tap', 'peer', 'examine', 'chin'];
 
   /* ---------- the layered target ---------- */
   function target(dt, t, m, mt, env, shape) {
     const T = blank(), s = Math.sin;
     // living baseline
     T.breath = s(t * 1.6) * .012; T.hy = s(t * .5) * .06; T.hx = .03 + s(t * .7) * .02; T.hz = s(t * .4) * .03 + s(t * .19) * .018; T.by = s(t * 1.6) * .006;
-    T.bx = s(t * .31) * .03; T.tilt = s(t * .27) * .012; T.brow = s(t * .38) * .08;
+    T.bx = s(t * .31) * .03; T.tilt = s(t * .27) * .012; T.brow = s(t * .38) * .08; T.brR = .12; T.brL = -.05; T.browR = -.06;
     mood_(T, m, t, mt, s);
 
     // gaze: eye contact by default, quick saccades, the occasional thoughtful glance away, curiosity about the finger
@@ -1172,7 +1210,7 @@ const Prof = (() => {
     // speech: mouth, vowel shape, nods and gesture beats
     T.mouth = Math.max(T.mouth, env); T.mw = shape * clamp(env * 1.6, 0, 1) * .9 + T.mw;
     if (env > .02) { T.hx += env * .045; T.hy += s(t * 3.1) * .04 * Math.min(1, env * 2); T.brow += env * .08; }
-    const gestural = !['laugh', 'facepalm', 'celebrate', 'impressed', 'disappointed', 'shock', 'disbelief', 'greet', 'welcome', 'scheme', 'think'].includes(m);
+    const gestural = !['stare', 'challenge', 'awe', 'laugh', 'facepalm', 'celebrate', 'impressed', 'disappointed', 'shock', 'disbelief', 'greet', 'welcome', 'scheme', 'think'].includes(m);
     if (gestural) {
       if (env > .14 && lastEnv <= .14 && !beat && t > nextBeat) { beat = { type: pick(['open', 'chop', 'point', 'flick', 'lift', 'open']), t: 0, dur: rnd(.5, .85), side: Math.random() < .62 ? 'R' : 'L' }; nextBeat = t + rnd(.5, 1.1); }
       if (beat) {
@@ -1193,7 +1231,7 @@ const Prof = (() => {
     lastEnv = env;
 
     // idle micro-behaviours
-    if (!micro && (m === 'idle' || m === 'present' || m === 'wait') && env < .05) { nextMicro -= dt; if (nextMicro <= 0) { micro = { name: pick(MICRO_NAMES), t: 0 }; nextMicro = rnd(5, 10); } }
+    if (!micro && (m === 'idle' || m === 'present' || m === 'wait') && env < .05) { nextMicro -= dt; if (nextMicro <= 0) { micro = { name: pick(m === 'idle' ? MICRO_NAMES : JUDGING), t: 0 }; nextMicro = m === 'idle' ? rnd(5, 10) : rnd(2.5, 5); } }
     if (micro) {
       if (env > .12 || !(m === 'idle' || m === 'present' || m === 'wait')) micro = null;
       else { const d = MICRO[micro.name]; micro.t += dt; const u = micro.t / d.dur; if (u >= 1) micro = null; else d.fn(T, smooth(Math.min(1, u * 5, (1 - u) * 5)), u); }
@@ -1204,7 +1242,7 @@ const Prof = (() => {
   }
 
   /* ---------- springs ---------- */
-  const KEYK = { lid: 620, mouth: 480, mw: 320, eye: 420, px: 340, py: 340, brow: 150, brL: 150, brR: 150, browR: 130, f: 200, pt: 220, w: 120, fw: 90, smile: 100 };
+  const KEYK = { lid: 620, mouth: 480, mw: 320, eye: 420, px: 340, py: 340, brow: 150, brL: 150, brR: 150, browR: 130, f: 200, pt: 220, w: 120, fw: 90, smile: 100, sk: 120 };
   function spring(c, v, tg, k, zt, dt) {
     for (const key in tg) {
       if (typeof tg[key] === 'object') { spring(c[key], v[key], tg[key], k, zt, dt); continue; }
@@ -1214,16 +1252,17 @@ const Prof = (() => {
   }
 
   function update(dt, t, env, shape = 0) {
-    mt += dt; if (md && mt > md) { md = 0; mood = base; mt = 0; }
+    mt += dt; if (md && mt > md) { if (pend) { const q = pend; pend = null; setMood(q[0], q[1]); } else { md = 0; mood = base; mt = 0; } }
     blinkT -= dt; if (blinkT <= 0) { blink = .17; blinkT = doubleBlink ? .22 : rnd(2.2, 5.5); doubleBlink = !doubleBlink && Math.random() < .18; }
     const T = target(dt, t, mood, mt, env, shape);
     if (ov) { for (const k in ov) { if (typeof ov[k] === 'object') Object.assign(T[k], ov[k]); else T[k] = ov[k]; } }
     if (blink > 0) { blink -= dt; const b = Math.sin(clamp(1 - blink / .17, 0, 1) * Math.PI); T.lid = Math.max(T.lid, b * 1.02); }
-    const snappy = ['impressed', 'celebrate', 'shock', 'disbelief', 'greet', 'laugh', 'facepalm'].includes(mood);
+    const snappy = ['challenge', 'impressed', 'celebrate', 'shock', 'disbelief', 'greet', 'laugh', 'facepalm'].includes(mood);
     spring(cur, vel, T, snappy ? 130 : mood === 'welcome' || mood === 'final' ? 60 : 78, snappy ? .62 : .72, dt);
     return cur;
   }
-  return { update, setMood, setBase, talkFor, setAttention, preview(o) { ov = o; }, forceMicro(n) { micro = { name: n, t: 0 }; }, get mood() { return mood; }, get talking() { return performance.now() < talkUntil; }, get speaking() { return false; }, get micro() { return micro && micro.name; } };
+  const REACTING = ['laugh', 'facepalm', 'celebrate', 'impressed', 'disappointed', 'shock', 'disbelief', 'shrug', 'sarcastic', 'stare', 'awe', 'final'];
+  return { get state() { return REACTING.includes(mood) ? 'reaction' : (performance.now() < talkUntil || lastEnv > .05 || mood === 'challenge' || mood === 'present' && lastEnv > .02) ? 'teaching' : 'idle'; }, update, setMood, setBase, talkFor, setAttention, preview(o) { ov = o; }, forceMicro(n) { micro = { name: n, t: 0 }; }, get mood() { return mood; }, get talking() { return performance.now() < talkUntil; }, get speaking() { return false; }, get micro() { return micro && micro.name; } };
 })();
 
 /* =========================================================
@@ -1524,7 +1563,7 @@ function updateHud() {
 
 // The clock waits while the professor speaks (claim, comment, reaction) and while you read the answer and tap Next; it runs only while you think and respond. The speech wait is capped at 15 s per line in case audio stalls.
 function beginReading() { reading = true; clearTimeout(readingCap); readingCap = setTimeout(endReading, 15000); }
-function endReading() { if (!reading) return; reading = false; clearTimeout(readingCap); shownAt = performance.now(); }
+function endReading() { if (!reading) return; reading = false; clearTimeout(readingCap); shownAt = performance.now(); if (screenName === 'play' && !locked && !finished) Prof.setMood('challenge', 1.5); }
 let card = null, claimMoodTimer = null;
 function showClaim() {
   clearTimeout(claimMoodTimer); locked = false; const c = set[i]; updateHud(); shownAt = performance.now();
@@ -1586,9 +1625,9 @@ function answer(guess, swiped) {
   if (right) line = (streak === 3 || streak === 5 || streak === 8) ? Lines.pick('streak' + streak) : prev === false ? Lines.pick('rightComeback') : quip ? Lines.pick('rare') : body ? Lines.pick('rightBody') : rt < 2.5 ? Lines.pick('rightFast') : rt > 14 ? Lines.pick('rightSlow') : Lines.pick('right');
   else line = prevStreak >= 3 ? Lines.pick('wrongBreak') : wrongRun >= 3 ? Lines.pick('wrongRun') : quip ? Lines.pick('rare') : body ? Lines.pick('wrongBody') : rt < 2 ? Lines.pick('wrongFast') : Lines.pick('wrong');
   if (right) {
-    if (streak >= 5) { Prof.setMood('shock', 1.6); Snd.streak(streak); Scene3D.burst(70); } else { Prof.setMood('impressed', 2.2); if (streak >= 3) Snd.streak(streak); }
+    if (streak >= 5) { Prof.setMood('shock', 1.6, .3); Snd.streak(streak); Scene3D.burst(70); } else { Prof.setMood('impressed', 2.2, .25); if (streak >= 3) Snd.streak(streak); }
     setTimeout(() => Snd.clap(3 + Math.min(streak, 4)), 350); Scene3D.punch(3);
-  } else { const r = Math.random(); Prof.setMood(wrongRun >= 3 ? 'sarcastic' : r < .24 ? 'facepalm' : r < .48 ? 'disappointed' : r < .68 ? 'shrug' : r < .85 ? 'sarcastic' : 'laugh', 2.8); Scene3D.shake(.07); Scene3D.punch(-2); }
+  } else { const r = Math.random(); Prof.setMood(wrongRun >= 3 ? 'sarcastic' : r < .22 ? 'facepalm' : r < .42 ? 'disappointed' : r < .58 ? 'shrug' : r < .74 ? 'sarcastic' : 'laugh', 2.8, .5); Scene3D.shake(.07); Scene3D.punch(-2); }
   if (Speech.enabled && Gesture.seen && !finished) beginReading();
   say(line, { pitch: right ? 128 : 100, rate: right ? 1.05 : .92, onSpoken: endReading });
   const fb = $('#fb'); fb.classList.remove('hidden'); fb.classList.add('fade');
@@ -1669,7 +1708,7 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
   const nameEl = $('#myname'); if (nameEl) { nameEl.value = myName; nameEl.oninput = () => { myName = cleanName(nameEl.value); try { localStorage.setItem('bp_name', myName); } catch {} }; }
   const line = gotRank ? Lines.pick('rank' + g.after) : g && g.awards.length ? Lines.pick('award_' + g.awards[0]) : timedOut ? Lines.pick('timeout') : s === 10 ? Lines.pick('perfect') : Lines.pick('end' + [10, 9, 7, 5, 3, 0].find(n => s >= n));
   const tier = s >= 9 ? 3 : s >= 7 ? 2 : s >= 5 ? 1 : 0;
-  Prof.setMood(s >= 10 ? 'laugh' : s >= 8 ? 'final' : s >= 6 ? 'impressed' : timedOut ? 'disappointed' : s >= 3 ? 'shrug' : 'facepalm', s >= 9 ? 4 : 3.2);
+  Prof.setMood(s >= 10 ? 'awe' : s >= 8 ? 'final' : s >= 6 ? 'impressed' : timedOut ? 'disappointed' : s >= 3 ? 'shrug' : 'facepalm', s >= 9 ? 4 : 3.2, s >= 10 ? .7 : .4);
   setTimeout(() => { say(line, { pitch: s >= 7 ? 130 : 98 }); }, 250);
   if (!quiet) { Snd.fanfare(tier); if (s >= 8) { Scene3D.burst(170); setTimeout(() => Scene3D.burst(120), 600); } if (s === 10) Snd.evilChord(); buzz(s >= 7 ? [20, 40, 20, 40, 60] : 120); }
   $('#sh').onclick = async () => {
