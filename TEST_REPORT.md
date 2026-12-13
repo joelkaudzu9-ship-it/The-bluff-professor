@@ -76,3 +76,6 @@ Not verified:
 ## Professor redesign (headless Chromium)
 - Screenshots of challenge, stare, awe, sarcastic, laugh, disbelief, folded arms, drumming, peering, head-tilt, disappointed: poses read correctly; no page errors. The stare-then-react chain was checked by stepping the animation (stare, then facepalm, then idle). 19 unit tests pass.
 - Not verified: how it looks and feels on a real phone, and whether the new hair and gestures suit your taste. Folded arms look best from the front; the lectern hides the hands for finger tapping.
+
+## Bigger claim bank
+- 19 tests pass. Shipped daily versions checked: day 2 is all new claims; 16 consecutive editions use 160 different claims. Headless simulation of 8 extra lectures: 80 distinct claims, max 2 per category. Not verified: how the new clips sound (pronunciations for Berners-Lee, Lovelace, Mansa Musa, Kilimanjaro, Asante, Adwa and others were set by hand).

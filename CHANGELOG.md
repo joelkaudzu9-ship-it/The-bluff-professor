@@ -1,5 +1,12 @@
 # Change log
 
+## Twice the claims; far fewer repeats
+
+- **84 new sourced claims** (bank 80 to 164; 88 true, 76 false), each checked against a page that was actually opened. Voice clips rendered for all of them (676 clips, 22 MB).
+- **Daily lecture:** from tomorrow (day 2) the first edition is made only of new claims, then the daily rotation runs through all 164 with no repeats (16 days per cycle, was 8). Past editions are unchanged.
+- **Extra lectures:** unheard claims first; once everything has been heard, the claim heard longest ago returns first (before it was random among the heard). No more than two from one category per lecture, and the question order is shuffled. Simulated 8 lectures in a row: 80 different claims, none repeated.
+- Honest limit: with 164 claims a player who plays a lot will still see repeats after about 16 lectures. More sourced claims are the real fix.
+
 ## A more memorable professor
 
 - **Hair:** the cloud of white balls is gone. He now has a silver, side-parted style: a swept fringe of individual locks, wings over the ears, an untidy crown and a darker nape, so the silhouette reads as a person rather than a cotton ball.

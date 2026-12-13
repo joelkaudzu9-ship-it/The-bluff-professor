@@ -19,7 +19,7 @@ function loadDailySet(bank, versions) {
 }
 
 const v1 = [{ startDay: 0, poolSize: 80, previousPoolSize: 0, seed: 0xB1AFF00D }];
-const getV1 = loadDailySet(claims, v1);
+const getV1 = loadDailySet(claims.slice(0, 80), v1);
 const firstCycle = Array.from({ length: 8 }, (_, day) => getV1(day));
 assert(firstCycle.every(set => set.length === 10), 'Every daily edition must contain ten claims');
 for (const edition of firstCycle) {
@@ -34,7 +34,7 @@ assert.strictEqual(new Set(firstCycleIds).size, 80, 'The first eight editions mu
 assert.strictEqual(JSON.stringify(getV1(3).map(c => c.id)), JSON.stringify(getV1(3).map(c => c.id)), 'An edition must be deterministic');
 
 // Simulate the documented append-only upgrade: ten new claims become available on day 8.
-const extendedBank = claims.concat(Array.from({ length: 10 }, (_, i) => ({ id: 81 + i, t: `Future claim ${i + 1}` })));
+const extendedBank = claims.slice(0, 80).concat(Array.from({ length: 10 }, (_, i) => ({ id: 81 + i, t: `Future claim ${i + 1}` })));
 const v2 = [
   ...v1,
   { startDay: 8, poolSize: 90, previousPoolSize: 80, seed: 0xA17E2026 }
@@ -50,4 +50,12 @@ const launchUtc = Date.UTC(2026, 11, 12);
 const utcDay = iso => Math.floor((Date.UTC(new Date(iso).getUTCFullYear(), new Date(iso).getUTCMonth(), new Date(iso).getUTCDate()) - launchUtc) / 86400000);
 assert.strictEqual(utcDay('2026-12-11T23:59:59Z'), -1, 'The day before launch must remain preview-only');
 assert.strictEqual(utcDay('2026-12-12T00:00:00Z'), 0, 'The official first edition must open at midnight UTC');
+// The versions actually shipped in index.html: day 2 serves only the 84 new claims, then the full pool cycles with no repeats.
+const shipped = JSON.parse(html.match(/const DAILY_POOL_VERSIONS = (\[[\s\S]*?\]);/)[1].replace(/0x[0-9A-Fa-f]+/g, m => String(parseInt(m, 16))).replace(/(\w+):/g, '"$1":'));
+assert.strictEqual(shipped[shipped.length - 1].poolSize, claims.length, 'Shipped pool must cover the whole bank');
+const getS = loadDailySet(claims, shipped);
+for (let day = 0; day < 2; day++) assert.strictEqual(JSON.stringify(getS(day).map(c => c.id)), JSON.stringify(getV1(day).map(c => c.id)), `Shipped edition ${day} changed`);
+assert(getS(2).every(c => c.id > 80), 'The first edition after the upgrade must be all new claims');
+const days = Array.from({ length: 16 }, (_, i) => getS(3 + i)).flat().map(c => c.id);
+assert.strictEqual(new Set(days).size, 160, 'A full cycle of the shipped pool must not repeat a claim');
 console.log('PASS: 80-claim category- and difficulty-balanced rotation, determinism, historical stability, future pool extension, and UTC launch boundary.');

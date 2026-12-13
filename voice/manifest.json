@@ -4146,6 +4146,594 @@
 "d": 4.97,
 "b": 35013,
 "speed": 0.95
+},
+"b44ea378ec0db114": {
+"t": "A mother bird will abandon her chicks if a human has touched them.",
+"say": "A mother bird will abandon her chicks if a human has touched them.",
+"d": 4.03,
+"b": 28461,
+"speed": 0.95
+},
+"74ad3a868b457d30": {
+"t": "Baby flamingos are born bright pink.",
+"say": "Baby flamingos are born bright pink.",
+"d": 2.93,
+"b": 20733,
+"speed": 0.95
+},
+"f04ccf5353493527": {
+"t": "An owl can turn its head a full 360 degrees.",
+"say": "An owl can turn its head a full three hundred and sixty degrees.",
+"d": 4.22,
+"b": 29805,
+"speed": 0.95
+},
+"033fb7f27ecdb23c": {
+"t": "A woodpecker's tongue is so long that it coils around the back of its skull.",
+"say": "A woodpecker's tongue is so long that it coils around the back of its skull.",
+"d": 4.63,
+"b": 32661,
+"speed": 0.95
+},
+"352f22ce86dfd1d6": {
+"t": "Frigatebirds have been recorded sleeping while they fly.",
+"say": "Frigatebirds have been recorded sleeping while they fly.",
+"d": 3.41,
+"b": 24093,
+"speed": 0.95
+},
+"145c0da2e085ba02": {
+"t": "Camels store water in their humps.",
+"say": "Camels store water in their humps.",
+"d": 2.47,
+"b": 17541,
+"speed": 0.95
+},
+"c14888fb93164e89": {
+"t": "A porcupine can shoot its quills at attackers.",
+"say": "A porcupine can shoot its quills at attackers.",
+"d": 3.26,
+"b": 23085,
+"speed": 0.95
+},
+"dd2da5fc39cbb488": {
+"t": "The duck-billed platypus is a mammal that lays eggs.",
+"say": "The duck-billed platypus is a mammal that lays eggs.",
+"d": 3.62,
+"b": 25605,
+"speed": 0.95
+},
+"21ff10c3bded2df9": {
+"t": "A giraffe's long neck has the same number of vertebrae as most other mammals.",
+"say": "A giraffe's long neck has the same number of vertebrae as most other mammals.",
+"d": 4.97,
+"b": 35013,
+"speed": 0.95
+},
+"78fad94b47236447": {
+"t": "Koalas can sleep for around 20 hours a day.",
+"say": "Koalas can sleep for around twenty hours a day.",
+"d": 3.26,
+"b": 23085,
+"speed": 0.95
+},
+"2992df94c6218c9e": {
+"t": "Snakes are slimy.",
+"say": "Snakes are slimy.",
+"d": 1.7,
+"b": 12165,
+"speed": 0.95
+},
+"7a300bf837fd6c4c": {
+"t": "Snakes dislocate their jaws to swallow large prey.",
+"say": "Snakes dislocate their jaws to swallow large prey.",
+"d": 3.48,
+"b": 24597,
+"speed": 0.95
+},
+"dac8360527986697": {
+"t": "A turtle can crawl out of its shell the way a hermit crab leaves its home.",
+"say": "A turtle can crawl out of its shell the way a hermit crab leaves its home.",
+"d": 4.66,
+"b": 32829,
+"speed": 0.95
+},
+"64eb6196c25480ea": {
+"t": "Whether a baby crocodile is male or female depends on how warm its egg was.",
+"say": "Whether a baby crocodile is male or female depends on how warm its egg was.",
+"d": 5.38,
+"b": 37869,
+"speed": 0.95
+},
+"07218cbd938eb63d": {
+"t": "Snakes flick their forked tongues mainly to smell.",
+"say": "Snakes flick their forked tongues mainly to smell.",
+"d": 3.14,
+"b": 22245,
+"speed": 0.95
+},
+"65f79c12c7c5571a": {
+"t": "Sharks have skeletons made of cartilage instead of bone.",
+"say": "Sharks have skeletons made of cartilage instead of bone.",
+"d": 3.7,
+"b": 26109,
+"speed": 0.95
+},
+"3811f0c97b331e65": {
+"t": "Every shark will suffocate if it stops swimming.",
+"say": "Every shark will suffocate if it stops swimming.",
+"d": 3.05,
+"b": 21573,
+"speed": 0.95
+},
+"1be6a052848d7a08": {
+"t": "Among seahorses, it is the male that gets pregnant and gives birth.",
+"say": "Among seahorses, it is the male that gets pregnant and gives birth.",
+"d": 4.3,
+"b": 30309,
+"speed": 0.95
+},
+"94bfd3385860a8c4": {
+"t": "Piranhas are ravenous man-eaters that strip any victim in seconds.",
+"say": "Piranhas are ravenous man-eaters that strip any victim in seconds.",
+"d": 4.54,
+"b": 31989,
+"speed": 0.95
+},
+"1014e987bb02dcff": {
+"t": "Sharks never get cancer.",
+"say": "Sharks never get cancer.",
+"d": 1.99,
+"b": 14181,
+"speed": 0.95
+},
+"bdebc2c54d8005b1": {
+"t": "If you cut an earthworm in half, you get two living worms.",
+"say": "If you cut an earthworm in half, you get two living worms.",
+"d": 4.44,
+"b": 31317,
+"speed": 0.95
+},
+"bb17617d2c3ef111": {
+"t": "Spiders are a kind of insect.",
+"say": "Spiders are a kind of insect.",
+"d": 2.47,
+"b": 17541,
+"speed": 0.95
+},
+"a6e96eafd41acdbb": {
+"t": "Butterflies taste with their feet.",
+"say": "Butterflies taste with their feet.",
+"d": 2.47,
+"b": 17541,
+"speed": 0.95
+},
+"969284755032b549": {
+"t": "A snail's mouth contains thousands of tiny teeth.",
+"say": "A snail's mouth contains thousands of tiny teeth.",
+"d": 3.58,
+"b": 25269,
+"speed": 0.95
+},
+"d62668d5da14793d": {
+"t": "A whale's spout is a jet of water shot up from its blowhole.",
+"say": "A whale's spout is a jet of water shot up from its blowhole.",
+"d": 3.89,
+"b": 27453,
+"speed": 0.95
+},
+"eeaae0d6609b4e26": {
+"t": "Dolphins sleep with only half of their brain at a time.",
+"say": "Dolphins sleep with only half of their brain at a time.",
+"d": 3.62,
+"b": 25605,
+"speed": 0.95
+},
+"14a4873c2f39ff54": {
+"t": "Coral is an animal, not a plant.",
+"say": "Coral is an animal, not a plant.",
+"d": 2.64,
+"b": 18717,
+"speed": 0.95
+},
+"dbd23ffa3c4b498a": {
+"t": "Sea stars have no blood.",
+"say": "Sea stars have no blood.",
+"d": 2.18,
+"b": 15525,
+"speed": 0.95
+},
+"b262ff0a3c727914": {
+"t": "Earth has seasons because it is closer to the Sun in summer.",
+"say": "Earth has seasons because it is closer to the Sun in summer.",
+"d": 4.1,
+"b": 28965,
+"speed": 0.95
+},
+"08269b2797afd9dd": {
+"t": "The far side of the Moon never receives any sunlight.",
+"say": "The far side of the Moon never receives any sunlight.",
+"d": 3.53,
+"b": 24933,
+"speed": 0.95
+},
+"88ac25f0ab0be4ae": {
+"t": "Saturn is the only planet in our solar system less dense than water.",
+"say": "Saturn is the only planet in our solar system less dense than water.",
+"d": 4.78,
+"b": 33669,
+"speed": 0.95
+},
+"1c0b71821d6df74a": {
+"t": "Mars looks red mainly because iron in its rocks and dust has rusted.",
+"say": "Mars looks red mainly because iron in its rocks and dust has rusted.",
+"d": 5.02,
+"b": 35349,
+"speed": 0.95
+},
+"8ca026806fa8d738": {
+"t": "Astronauts float inside the space station because there is no gravity up there.",
+"say": "Astronauts float inside the space station because there is no gravity up there.",
+"d": 4.9,
+"b": 34509,
+"speed": 0.95
+},
+"fd3c2b1c1601205e": {
+"t": "Sunlight takes about eight minutes to reach Earth.",
+"say": "Sunlight takes about eight minutes to reach Earth.",
+"d": 3.24,
+"b": 22917,
+"speed": 0.95
+},
+"dd3374983e0d540e": {
+"t": "A black hole acts like a cosmic vacuum cleaner that sucks in everything nearby.",
+"say": "A black hole acts like a cosmic vacuum cleaner that sucks in everything nearby.",
+"d": 5.21,
+"b": 36693,
+"speed": 0.95
+},
+"8d7c835935df7f0d": {
+"t": "The direction water swirls down your sink depends on which hemisphere you are in.",
+"say": "The direction water swirls down your sink depends on which hemisphere you are in.",
+"d": 4.9,
+"b": 34509,
+"speed": 0.95
+},
+"7f4834f199e55781": {
+"t": "Diamonds form when coal is squeezed under great pressure.",
+"say": "Diamonds form when coal is squeezed under great pressure.",
+"d": 3.77,
+"b": 26613,
+"speed": 0.95
+},
+"12b3fe7ab59eb3a0": {
+"t": "On the Moon, a hammer and a feather dropped together hit the ground at the same time.",
+"say": "On the Moon, a hammer and a feather dropped together hit the ground at the same time.",
+"d": 4.56,
+"b": 32157,
+"speed": 0.95
+},
+"37afaed0c6f55ccc": {
+"t": "Perfectly pure water is an excellent conductor of electricity.",
+"say": "Perfectly pure water is an excellent conductor of electricity.",
+"d": 4.37,
+"b": 30813,
+"speed": 0.95
+},
+"db1024be7be8eb04": {
+"t": "Thunder is the sound of air heated rapidly and expanding around a lightning bolt.",
+"say": "Thunder is the sound of air heated rapidly and expanding around a lightning bolt.",
+"d": 5.33,
+"b": 37533,
+"speed": 0.95
+},
+"dcda1d762feebb0e": {
+"t": "Sound travels faster through ocean water than through air.",
+"say": "Sound travels faster through ocean water than through air.",
+"d": 3.89,
+"b": 27453,
+"speed": 0.95
+},
+"b60e59f1e0f3bd2f": {
+"t": "Helium is the second most abundant element in the universe.",
+"say": "Helium is the second most abundant element in the universe.",
+"d": 4.1,
+"b": 28965,
+"speed": 0.95
+},
+"a3d086cac651b7ca": {
+"t": "You lose most of your body heat through your head.",
+"say": "You lose most of your body heat through your head.",
+"d": 3.07,
+"b": 21741,
+"speed": 0.95
+},
+"136753eb26737b67": {
+"t": "Hair and fingernails keep growing after a person dies.",
+"say": "Hair and fingernails keep growing after a person dies.",
+"d": 3.58,
+"b": 25269,
+"speed": 0.95
+},
+"89918cd3ba42e7a7": {
+"t": "Skin is the largest organ of the human body.",
+"say": "Skin is the largest organ of the human body.",
+"d": 3.36,
+"b": 23757,
+"speed": 0.95
+},
+"9d286b8bf6a05981": {
+"t": "Newborn babies have more bones than adults do.",
+"say": "Newborn babies have more bones than adults do.",
+"d": 3.41,
+"b": 24093,
+"speed": 0.95
+},
+"48baa60a0da0dc8c": {
+"t": "Reading in dim light permanently damages your eyes.",
+"say": "Reading in dim light permanently damages your eyes.",
+"d": 3.58,
+"b": 25269,
+"speed": 0.95
+},
+"64fd8b35ddc6cf13": {
+"t": "Being out in cold weather is what directly causes the common cold.",
+"say": "Being out in cold weather is what directly causes the common cold.",
+"d": 4.85,
+"b": 34173,
+"speed": 0.95
+},
+"6e1978b7f71dd747": {
+"t": "The smallest bone in the human body is in the middle ear.",
+"say": "The smallest bone in the human body is in the middle ear.",
+"d": 3.58,
+"b": 25269,
+"speed": 0.95
+},
+"1c60a4bb811fe4a7": {
+"t": "The original computer 'bug' was a real moth found in a computer in 1947.",
+"say": "The original computer bug was a real moth found in a computer in nineteen forty-seven.",
+"d": 5.95,
+"b": 41901,
+"speed": 0.95
+},
+"9d8d4903716fb0cf": {
+"t": "Tim Berners-Lee invented the World Wide Web while working at CERN.",
+"say": "Tim Berners-Lee invented the World Wide Web while working at CERN.",
+"d": 4.49,
+"b": 31653,
+"speed": 0.95
+},
+"b64549f3a3427bff": {
+"t": "GPS satellite clocks must be adjusted to account for relativity.",
+"say": "GPS satellite clocks must be adjusted to account for relativity.",
+"d": 4.9,
+"b": 34509,
+"speed": 0.95
+},
+"f33578c7ed3d2115": {
+"t": "Ada Lovelace's 1843 notes on the Analytical Engine include a table often called the first computer program.",
+"say": "Ada Lovelace's eighteen forty-three notes on the Analytical Engine include a table often called the first computer program.",
+"d": 8.23,
+"b": 57861,
+"speed": 0.95
+},
+"d8ed1a9d358b4f87": {
+"t": "Thomas Edison invented the very first electric light bulb from scratch.",
+"say": "Thomas Edison invented the very first electric light bulb from scratch.",
+"d": 5.06,
+"b": 35685,
+"speed": 0.95
+},
+"afbd8e3786b7fc95": {
+"t": "The term Wi-Fi is short for 'wireless fidelity'.",
+"say": "The term Wi-Fi is short for wireless fidelity.",
+"d": 3.29,
+"b": 23253,
+"speed": 0.95
+},
+"a9c81c40361e73a8": {
+"t": "Browsing in Incognito mode hides your activity from your internet provider and employer.",
+"say": "Browsing in Incognito mode hides your activity from your internet provider and employer.",
+"d": 6.12,
+"b": 43077,
+"speed": 0.95
+},
+"3a1c911a3b5380d4": {
+"t": "Marie Antoinette famously said, \"Let them eat cake.\".",
+"say": "Marie Antoinette famously said, \"Let them eat cake.\".",
+"d": 3.6,
+"b": 25437,
+"speed": 0.95
+},
+"3c16a18a2fe2bfca": {
+"t": "Great Zimbabwe was built by the ancestors of the Shona people.",
+"say": "Great Zimbabwe was built by the ancestors of the Shona people.",
+"d": 4.32,
+"b": 30477,
+"speed": 0.95
+},
+"d21c397c967ead4a": {
+"t": "Mali's ruler Mansa Musa made a famous pilgrimage to Mecca.",
+"say": "Mali's ruler Mansa Musa made a famous pilgrimage to Mecca.",
+"d": 4.7,
+"b": 33165,
+"speed": 0.95
+},
+"ef19ae606c8a6d0c": {
+"t": "Ethiopia defeated an invading Italian army at the Battle of Adwa.",
+"say": "Ethiopia defeated an invading Italian army at the Battle of Adwa.",
+"d": 5.21,
+"b": 36693,
+"speed": 0.95
+},
+"e5fc43c1a462071b": {
+"t": "Paul Revere rode through the night shouting, \"The British are coming!\".",
+"say": "Paul Revere rode through the night shouting, \"The British are coming!\".",
+"d": 4.85,
+"b": 34173,
+"speed": 0.95
+},
+"1180720b6648e421": {
+"t": "The pyramids of Giza were built by slaves.",
+"say": "The pyramids of Giza were built by slaves.",
+"d": 2.93,
+"b": 20733,
+"speed": 0.95
+},
+"a604cb2cecbc9f3c": {
+"t": "Sydney is the capital city of Australia.",
+"say": "Sydney is the capital city of Australia.",
+"d": 3.19,
+"b": 22581,
+"speed": 0.95
+},
+"4c4f36177a276999": {
+"t": "The Sahara is the largest desert on Earth.",
+"say": "The Sahara is the largest desert on Earth.",
+"d": 3.05,
+"b": 21573,
+"speed": 0.95
+},
+"72983d27a0d4edb3": {
+"t": "The Dead Sea is really a salt lake, not a sea.",
+"say": "The Dead Sea is really a salt lake, not a sea.",
+"d": 3.96,
+"b": 27957,
+"speed": 0.95
+},
+"bbc950abb5614de5": {
+"t": "Lesotho is a country completely surrounded by South Africa.",
+"say": "Lesotho is a country completely surrounded by South Africa.",
+"d": 4.58,
+"b": 32325,
+"speed": 0.95
+},
+"f8cd6a3d04ea7a15": {
+"t": "Mount Kilimanjaro, Africa's highest mountain, is a volcano.",
+"say": "Mount Kilimanjaro, Africa's highest mountain, is a volcano.",
+"d": 5.18,
+"b": 36525,
+"speed": 0.95
+},
+"191b8b098a15124d": {
+"t": "Cinco de Mayo celebrates Mexico's independence day.",
+"say": "Cinco de Mayo celebrates Mexico's independence day.",
+"d": 4.3,
+"b": 30309,
+"speed": 0.95
+},
+"e98183691faa0079": {
+"t": "In Mary Shelley's novel, Frankenstein is the name of the monster.",
+"say": "In Mary Shelley's novel, Frankenstein is the name of the monster.",
+"d": 4.32,
+"b": 30477,
+"speed": 0.95
+},
+"d9612a8a500a49aa": {
+"t": "Kente cloth, made of narrow strips sewn together, is linked to the Asante of Ghana.",
+"say": "Kente cloth, made of narrow strips sewn together, is linked to the Asante of Ghana.",
+"d": 6.05,
+"b": 42573,
+"speed": 0.95
+},
+"6c2f72b3c32f1e8b": {
+"t": "In West Africa, griots are hereditary storytellers, historians and musicians.",
+"say": "In West Africa, griots are hereditary storytellers, historians and musicians.",
+"d": 6.12,
+"b": 43077,
+"speed": 0.95
+},
+"4077c239de2e3f2b": {
+"t": "The distress signal SOS stands for \"Save Our Souls.\".",
+"say": "The distress signal SOS stands for \"Save Our Souls.\".",
+"d": 3.38,
+"b": 23925,
+"speed": 0.95
+},
+"8c044603562c2aad": {
+"t": "The word \"posh\" comes from \"port out, starboard home.\".",
+"say": "The word \"posh\" comes from \"port out, starboard home.\".",
+"d": 3.29,
+"b": 23253,
+"speed": 0.95
+},
+"fd3f3fb63919d7a6": {
+"t": "The word \"quarantine\" comes from Italian words meaning forty days.",
+"say": "The word \"quarantine\" comes from Italian words meaning forty days.",
+"d": 3.72,
+"b": 26277,
+"speed": 0.95
+},
+"820637dbeaeb3ed9": {
+"t": "Swahili is a Bantu language that includes many Arabic loanwords.",
+"say": "Swahili is a Bantu language that includes many Arabic loanwords.",
+"d": 4.82,
+"b": 34005,
+"speed": 0.95
+},
+"5b71b68be6ef44e1": {
+"t": "Amharic, spoken in Ethiopia, is written in a script that came from Ge'ez.",
+"say": "Amharic, spoken in Ethiopia, is written in a script that came from Ge'ez.",
+"d": 5.06,
+"b": 35685,
+"speed": 0.95
+},
+"8fb409763abff114": {
+"t": "Papua New Guinea has more languages than any other country.",
+"say": "Papua New Guinea has more languages than any other country.",
+"d": 3.89,
+"b": 27453,
+"speed": 0.95
+},
+"2d0a07de60b56adc": {
+"t": "Fortune cookies are a traditional Chinese dessert.",
+"say": "Fortune cookies are a traditional Chinese dessert.",
+"d": 3.5,
+"b": 24765,
+"speed": 0.95
+},
+"bfaf997e23562e4a": {
+"t": "Marco Polo brought pasta to Italy from China.",
+"say": "Marco Polo brought pasta to Italy from China.",
+"d": 3.41,
+"b": 24093,
+"speed": 0.95
+},
+"2be6734e046d0104": {
+"t": "Wild coffee plants originally grew in the highlands of Ethiopia.",
+"say": "Wild coffee plants originally grew in the highlands of Ethiopia.",
+"d": 4.73,
+"b": 33333,
+"speed": 0.95
+},
+"b4306aeb9fbd696d": {
+"t": "Cassava, now a major African food crop, was brought to Africa from South America.",
+"say": "Cassava, now a major African food crop, was brought to Africa from South America.",
+"d": 6.26,
+"b": 44085,
+"speed": 0.95
+},
+"2496e61326ddb7ff": {
+"t": "Peanuts are true nuts.",
+"say": "Peanuts are true nuts.",
+"d": 1.97,
+"b": 14013,
+"speed": 0.95
+},
+"751e887f8438fbfb": {
+"t": "Caesar salad was created in the Mexican city of Tijuana.",
+"say": "Caesar salad was created in the Mexican city of Tijuana.",
+"d": 4.32,
+"b": 30477,
+"speed": 0.95
+},
+"0c21218641932b44": {
+"t": "Cooking a dish with wine or spirits burns off all of the alcohol.",
+"say": "Cooking a dish with wine or spirits burns off all of the alcohol.",
+"d": 4.54,
+"b": 31989,
+"speed": 0.95
 }
 }
 }

@@ -958,5 +958,1013 @@
     },
     "category": "BIRDS",
     "difficulty": 2
+  },
+  {
+    "id": 81,
+    "t": "A mother bird will abandon her chicks if a human has touched them.",
+    "a": false,
+    "why": "Parent birds do not abandon young because people touched them; they have put too much time and energy into raising them.",
+    "source": {
+      "label": "Cornell Lab of Ornithology — If I handle a baby bird, will the parents abandon it?",
+      "url": "https://www.allaboutbirds.org/news/if-i-handle-a-baby-bird-will-the-parents-abandon-it/"
+    },
+    "category": "BIRDS",
+    "difficulty": 1
+  },
+  {
+    "id": 82,
+    "t": "Baby flamingos are born bright pink.",
+    "a": false,
+    "why": "Flamingo chicks hatch with white-gray downy feathers and take several years to turn pink, which comes from pigments in their food.",
+    "source": {
+      "label": "Smithsonian's National Zoo — Why Are Flamingos Pink? And Other Flamingo Facts",
+      "url": "https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts"
+    },
+    "category": "BIRDS",
+    "difficulty": 2
+  },
+  {
+    "id": 83,
+    "t": "An owl can turn its head a full 360 degrees.",
+    "a": false,
+    "why": "Owls can rotate their necks a maximum of about 270 degrees, which is three quarters of a full circle.",
+    "source": {
+      "label": "National Geographic — How Owls Twist Their Heads Almost 360 Degrees",
+      "url": "https://www.nationalgeographic.com/animals/article/how-owls-twist-heads-almost-360-degrees"
+    },
+    "category": "BIRDS",
+    "difficulty": 2
+  },
+  {
+    "id": 84,
+    "t": "A woodpecker's tongue is so long that it coils around the back of its skull.",
+    "a": true,
+    "why": "The bone supporting a woodpecker's tongue wraps around the skull, letting the very long tongue coil around the back of its head.",
+    "source": {
+      "label": "American Bird Conservancy — The Amazing Secrets of Woodpecker Tongues",
+      "url": "https://abcbirds.org/blog21/woodpecker-tongues/"
+    },
+    "category": "BIRDS",
+    "difficulty": 3
+  },
+  {
+    "id": 85,
+    "t": "Frigatebirds have been recorded sleeping while they fly.",
+    "a": true,
+    "why": "Brain recordings of great frigatebirds flying over the ocean showed they can sleep, with one brain hemisphere at a time or both together.",
+    "source": {
+      "label": "Nature Communications (PubMed Central) — Evidence that birds sleep in mid-flight",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4976198"
+    },
+    "category": "BIRDS",
+    "difficulty": 3
+  },
+  {
+    "id": 86,
+    "t": "Camels store water in their humps.",
+    "a": false,
+    "why": "A camel's hump does not hold water; it stores fat that the camel can use for nourishment when food is scarce.",
+    "source": {
+      "label": "Library of Congress — How much water does a camel's hump hold?",
+      "url": "https://www.loc.gov/everyday-mysteries/zoology/item/how-much-water-does-a-camels-hump-hold/"
+    },
+    "category": "MAMMALS",
+    "difficulty": 1
+  },
+  {
+    "id": 87,
+    "t": "A porcupine can shoot its quills at attackers.",
+    "a": false,
+    "why": "Porcupines cannot throw or shoot quills; the barbed quills simply stick in flesh on contact and pull free from the porcupine.",
+    "source": {
+      "label": "Mass Audubon — The Truth About Porcupine Projectiles",
+      "url": "https://www.massaudubon.org/news/latest/the-truth-about-porcupine-projectiles"
+    },
+    "category": "MAMMALS",
+    "difficulty": 2
+  },
+  {
+    "id": 88,
+    "t": "The duck-billed platypus is a mammal that lays eggs.",
+    "a": true,
+    "why": "The platypus is a monotreme, one of the few mammal groups that lay eggs, which have a leathery shell.",
+    "source": {
+      "label": "Carnegie Museum of Natural History — Do any mammals lay eggs?",
+      "url": "https://carnegiemnh.org/do-any-mammals-lay-eggs"
+    },
+    "category": "MAMMALS",
+    "difficulty": 1
+  },
+  {
+    "id": 89,
+    "t": "A giraffe's long neck has the same number of vertebrae as most other mammals.",
+    "a": true,
+    "why": "Giraffes have the standard number of neck vertebrae shared by most mammals, which is seven; each one is just hugely elongated.",
+    "source": {
+      "label": "National Geographic — How giraffes became winners by a neck",
+      "url": "https://www.nationalgeographic.com/science/article/how-giraffes-became-winners-by-a-neck"
+    },
+    "category": "MAMMALS",
+    "difficulty": 2
+  },
+  {
+    "id": 90,
+    "t": "Koalas can sleep for around 20 hours a day.",
+    "a": true,
+    "why": "Koalas may sleep 18 to 22 hours a day because their eucalyptus diet gives them very little energy.",
+    "source": {
+      "label": "National Geographic — Koalas 101",
+      "url": "https://www.nationalgeographic.com/animals/mammals/k/koala/"
+    },
+    "category": "MAMMALS",
+    "difficulty": 1
+  },
+  {
+    "id": 91,
+    "t": "Snakes are slimy.",
+    "a": false,
+    "why": "People who have touched snakes generally describe them as dry and smooth, and slightly cool to the touch.",
+    "source": {
+      "label": "Lincoln Park Zoo — 9 Myths About Snakes",
+      "url": "https://www.lpzoo.org/9-myths-about-snakes/"
+    },
+    "category": "REPTILES",
+    "difficulty": 1
+  },
+  {
+    "id": 92,
+    "t": "Snakes dislocate their jaws to swallow large prey.",
+    "a": false,
+    "why": "A snake's jaw does not actually dislocate; a stretchy adaptation at the jaw lets the mouth open very wide.",
+    "source": {
+      "label": "Lincoln Park Zoo — 9 Myths About Snakes",
+      "url": "https://www.lpzoo.org/9-myths-about-snakes/"
+    },
+    "category": "REPTILES",
+    "difficulty": 3
+  },
+  {
+    "id": 93,
+    "t": "A turtle can crawl out of its shell the way a hermit crab leaves its home.",
+    "a": false,
+    "why": "A turtle's shell is part of its skeleton: its plates are fused to the vertebrae and ribs, and the limb girdles attach inside it.",
+    "source": {
+      "label": "UC Museum of Paleontology — Testudines: More on Morphology",
+      "url": "https://ucmp.berkeley.edu/anapsids/testudines/testudinesmm.html"
+    },
+    "category": "REPTILES",
+    "difficulty": 2
+  },
+  {
+    "id": 94,
+    "t": "Whether a baby crocodile is male or female depends on how warm its egg was.",
+    "a": true,
+    "why": "In crocodilians, sex is set by egg temperature during a sensitive window of development, not by sex chromosomes.",
+    "source": {
+      "label": "Animals via PubMed Central — Temperature-Dependent Sex Determination in Crocodilians and Climate Challenges",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11240705/"
+    },
+    "category": "REPTILES",
+    "difficulty": 2
+  },
+  {
+    "id": 95,
+    "t": "Snakes flick their forked tongues mainly to smell.",
+    "a": true,
+    "why": "Snakes use their tongues to collect scent molecules and carry them to organs in the roof of the mouth, to smell rather than taste.",
+    "source": {
+      "label": "UConn Today — Smelling in Stereo: The Real Reason Snakes Have Flicking, Forked Tongues",
+      "url": "https://today.uconn.edu/?p=174171"
+    },
+    "category": "REPTILES",
+    "difficulty": 2
+  },
+  {
+    "id": 96,
+    "t": "Sharks have skeletons made of cartilage instead of bone.",
+    "a": true,
+    "why": "Sharks are fish whose skeletons are cartilage, which helps make them lighter and more buoyant than a bony skeleton would.",
+    "source": {
+      "label": "Australian Museum — What is a shark?",
+      "url": "https://australian.museum/publications/sharks/what-is-a-shark"
+    },
+    "category": "FISH",
+    "difficulty": 1
+  },
+  {
+    "id": 97,
+    "t": "Every shark will suffocate if it stops swimming.",
+    "a": false,
+    "why": "Some sharks, such as nurse sharks, can move water over their gills without constantly swimming.",
+    "source": {
+      "label": "University of Wisconsin–Madison — Curiosities: Why do sharks have to swim constantly?",
+      "url": "https://news.wisc.edu/curiosities-why-do-sharks-have-to-swim-constantly"
+    },
+    "category": "FISH",
+    "difficulty": 3
+  },
+  {
+    "id": 98,
+    "t": "Among seahorses, it is the male that gets pregnant and gives birth.",
+    "a": true,
+    "why": "Seahorses and sea dragons are the only species where the male gets pregnant and gives birth after the female places eggs in his brood pouch.",
+    "source": {
+      "label": "NOAA National Ocean Service — Seahorse",
+      "url": "https://oceanservice.noaa.gov/facts/seahorse.html"
+    },
+    "category": "FISH",
+    "difficulty": 1
+  },
+  {
+    "id": 99,
+    "t": "Piranhas are ravenous man-eaters that strip any victim in seconds.",
+    "a": false,
+    "why": "Most piranhas are surprisingly harmless, often nipping the fins or scales of other fish; frenzies mostly happened where meat was dumped in the water.",
+    "source": {
+      "label": "Smithsonian Magazine — Relax, It's Only a Piranha",
+      "url": "https://www.smithsonianmag.com/science-nature/relax-its-only-a-piranha-69263130/"
+    },
+    "category": "FISH",
+    "difficulty": 2
+  },
+  {
+    "id": 100,
+    "t": "Sharks never get cancer.",
+    "a": false,
+    "why": "Sharks do get cancer; tumors have been found in at least 23 shark species, and scientists have known this for over a century and a half.",
+    "source": {
+      "label": "Scientific American — Sharks Do Get Cancer, Tumor Found on Great White",
+      "url": "https://www.scientificamerican.com/article/sharks-do-get-cancer-tumor-found-great-white"
+    },
+    "category": "FISH",
+    "difficulty": 3
+  },
+  {
+    "id": 101,
+    "t": "If you cut an earthworm in half, you get two living worms.",
+    "a": false,
+    "why": "The tail end cut from the body will die; the brain and main breathing system sit between the head and the clitellum.",
+    "source": {
+      "label": "Earthworm Society of Britain — If I cut an earthworm in two will it grow into two earthworms?",
+      "url": "https://www.earthwormsoc.org.uk/FAQchop"
+    },
+    "category": "INVERTEBRATES",
+    "difficulty": 2
+  },
+  {
+    "id": 102,
+    "t": "Spiders are a kind of insect.",
+    "a": false,
+    "why": "Spiders are arachnids, one of eleven arachnid orders; arachnids have four pairs of legs while insects have three.",
+    "source": {
+      "label": "Burke Museum — Spider Myths: Arachnids",
+      "url": "https://www.burkemuseum.org/static/spidermyth/myths/arachnid.html"
+    },
+    "category": "INVERTEBRATES",
+    "difficulty": 1
+  },
+  {
+    "id": 103,
+    "t": "Butterflies taste with their feet.",
+    "a": true,
+    "why": "Butterflies have contact chemoreceptors on their feet that detect plant chemicals, much as taste buds do for us.",
+    "source": {
+      "label": "Carleton University — Do butterflies really taste through their feet?",
+      "url": "https://carleton.ca/biology/cu-faq/do-butterflies-really-taste-through-their-feet/"
+    },
+    "category": "INVERTEBRATES",
+    "difficulty": 2
+  },
+  {
+    "id": 104,
+    "t": "A snail's mouth contains thousands of tiny teeth.",
+    "a": true,
+    "why": "Snails feed with a flexible ribbon called a radula that is covered in thousands of microscopic teeth.",
+    "source": {
+      "label": "Natural History Museum of Los Angeles County — A Microscopic Look at Snail Jaws",
+      "url": "https://nhm.org/stories/microscopic-look-snail-jaws"
+    },
+    "category": "INVERTEBRATES",
+    "difficulty": 2
+  },
+  {
+    "id": 105,
+    "t": "A whale's spout is a jet of water shot up from its blowhole.",
+    "a": false,
+    "why": "A spout is warm exhaled air meeting colder air at the surface and condensing into tiny water droplets.",
+    "source": {
+      "label": "Smithsonian Ocean — Humpback Whale Spout",
+      "url": "https://ocean.si.edu/ocean-life/marine-mammals/humpback-whale-spout"
+    },
+    "category": "MARINE LIFE",
+    "difficulty": 2
+  },
+  {
+    "id": 106,
+    "t": "Dolphins sleep with only half of their brain at a time.",
+    "a": true,
+    "why": "Dolphins show unihemispheric sleep, shutting down one half of the brain at a time, possibly so they can keep breathing at the surface.",
+    "source": {
+      "label": "Smithsonian Magazine — Dolphins Sleep With Only Half Their Brain at a Time",
+      "url": "https://www.smithsonianmag.com/smart-news/dolphins-sleep-with-only-half-their-brain-at-a-time-81426439/"
+    },
+    "category": "MARINE LIFE",
+    "difficulty": 2
+  },
+  {
+    "id": 107,
+    "t": "Coral is an animal, not a plant.",
+    "a": true,
+    "why": "Corals are animals because they do not make their own food as plants do; reefs are built by tiny creatures called polyps.",
+    "source": {
+      "label": "NOAA National Ocean Service — What is coral?",
+      "url": "https://oceanservice.noaa.gov/facts/coral.html"
+    },
+    "category": "MARINE LIFE",
+    "difficulty": 1
+  },
+  {
+    "id": 108,
+    "t": "Sea stars have no blood.",
+    "a": true,
+    "why": "Sea stars use a water vascular system of seawater-filled tubes, rather than blood, to carry nutrients and gases around the body.",
+    "source": {
+      "label": "Smithsonian Ocean — Echinoderms",
+      "url": "https://ocean.si.edu/ocean-life/invertebrates/echinoderms"
+    },
+    "category": "MARINE LIFE",
+    "difficulty": 3
+  },
+  {
+    "id": 109,
+    "t": "Earth has seasons because it is closer to the Sun in summer.",
+    "a": false,
+    "why": "Seasons come from Earth's tilted axis, not its distance from the Sun. NASA calls the closer-in-summer idea incorrect.",
+    "source": {
+      "label": "NASA Space Place — What Causes the Seasons?",
+      "url": "https://spaceplace.nasa.gov/seasons/en"
+    },
+    "category": "SPACE",
+    "difficulty": 1
+  },
+  {
+    "id": 110,
+    "t": "The far side of the Moon never receives any sunlight.",
+    "a": false,
+    "why": "Half the Moon is always lit; the far side gets full sunlight during a new Moon. It is only hidden from our view.",
+    "source": {
+      "label": "NASA Scientific Visualization Studio — Lunar Near and Far Side Phases",
+      "url": "https://svs.gsfc.nasa.gov/14992"
+    },
+    "category": "SPACE",
+    "difficulty": 1
+  },
+  {
+    "id": 111,
+    "t": "Saturn is the only planet in our solar system less dense than water.",
+    "a": true,
+    "why": "NASA says Saturn's average density is less than water, so it could float in a bathtub if one were big enough.",
+    "source": {
+      "label": "NASA Science — Saturn Facts",
+      "url": "https://science.nasa.gov/saturn/facts"
+    },
+    "category": "SPACE",
+    "difficulty": 2
+  },
+  {
+    "id": 112,
+    "t": "Mars looks red mainly because iron in its rocks and dust has rusted.",
+    "a": true,
+    "why": "NASA says Mars looks reddish due to oxidization, or rusting, of iron in its rocks, regolith and dust.",
+    "source": {
+      "label": "NASA Science — Mars Facts",
+      "url": "https://science.nasa.gov/mars/facts/"
+    },
+    "category": "SPACE",
+    "difficulty": 2
+  },
+  {
+    "id": 113,
+    "t": "Astronauts float inside the space station because there is no gravity up there.",
+    "a": false,
+    "why": "Gravity there is still strong. Astronauts float because they and the station are all in free fall around Earth together.",
+    "source": {
+      "label": "NASA — What Is Microgravity?",
+      "url": "https://www.nasa.gov/humans-in-space/what-is-microgravity/"
+    },
+    "category": "SPACE",
+    "difficulty": 2
+  },
+  {
+    "id": 114,
+    "t": "Sunlight takes about eight minutes to reach Earth.",
+    "a": true,
+    "why": "NASA says it takes light about 8 minutes and 20 seconds to travel from the Sun to us.",
+    "source": {
+      "label": "NASA Space Place — All About the Sun",
+      "url": "https://spaceplace.nasa.gov/all-about-the-sun"
+    },
+    "category": "SPACE",
+    "difficulty": 1
+  },
+  {
+    "id": 115,
+    "t": "A black hole acts like a cosmic vacuum cleaner that sucks in everything nearby.",
+    "a": false,
+    "why": "Outside its event horizon a black hole's gravity is like any object of the same mass, so things only fall in if they get too close.",
+    "source": {
+      "label": "NASA Imagine the Universe — Cool Black Hole Facts",
+      "url": "https://imagine.gsfc.nasa.gov/science/toolbox/cool_black_hole_fact1.html"
+    },
+    "category": "SPACE",
+    "difficulty": 3
+  },
+  {
+    "id": 116,
+    "t": "The direction water swirls down your sink depends on which hemisphere you are in.",
+    "a": false,
+    "why": "The Coriolis effect is too weak at sink scale; drain shape and leftover motion in the water decide the swirl.",
+    "source": {
+      "label": "Scientific American — Does Water Flowing down a Drain Spin Differently Depending on the Hemisphere?",
+      "url": "https://www.scientificamerican.com/article/can-somebody-finally-sett/"
+    },
+    "category": "SCIENCE",
+    "difficulty": 2
+  },
+  {
+    "id": 117,
+    "t": "Diamonds form when coal is squeezed under great pressure.",
+    "a": false,
+    "why": "Coal is a crustal material and is not found at the mantle pressures where diamonds form, so diamonds do not come from coal.",
+    "source": {
+      "label": "GIA — How Do Diamonds Form in the Deep Earth?",
+      "url": "https://www.gia.edu/jp/gems-gemology/winter-2018-how-do-diamonds-form-in-the-deep-earth"
+    },
+    "category": "SCIENCE",
+    "difficulty": 2
+  },
+  {
+    "id": 118,
+    "t": "On the Moon, a hammer and a feather dropped together hit the ground at the same time.",
+    "a": true,
+    "why": "Apollo 15's David Scott showed the two strike the lunar surface simultaneously, because with no air they fall at the same rate.",
+    "source": {
+      "label": "NASA NSSDC — Apollo 15 Hammer-Feather Drop",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html"
+    },
+    "category": "SCIENCE",
+    "difficulty": 1
+  },
+  {
+    "id": 119,
+    "t": "Perfectly pure water is an excellent conductor of electricity.",
+    "a": false,
+    "why": "USGS says pure water is an excellent insulator. It conducts only once dissolved substances (ions) are in it.",
+    "source": {
+      "label": "USGS Water Science School — Conductivity, Electrical Conductance, and Water",
+      "url": "https://www.usgs.gov/water-science-school/science/conductivity-electrical-conductance-and-water"
+    },
+    "category": "SCIENCE",
+    "difficulty": 3
+  },
+  {
+    "id": 120,
+    "t": "Thunder is the sound of air heated rapidly and expanding around a lightning bolt.",
+    "a": true,
+    "why": "The National Weather Service says lightning heats the air rapidly so it expands, creating the sound wave we hear as thunder.",
+    "source": {
+      "label": "National Weather Service — Lightning Science: Thunder",
+      "url": "https://www.weather.gov/safety/lightning-science-thunder"
+    },
+    "category": "SCIENCE",
+    "difficulty": 1
+  },
+  {
+    "id": 121,
+    "t": "Sound travels faster through ocean water than through air.",
+    "a": true,
+    "why": "NOAA gives roughly 1,500 meters per second in water versus about 340 in air.",
+    "source": {
+      "label": "NOAA National Ocean Service — How far does light and sound travel in the ocean?",
+      "url": "https://oceanservice.noaa.gov/facts/sound.html"
+    },
+    "category": "SCIENCE",
+    "difficulty": 2
+  },
+  {
+    "id": 122,
+    "t": "Helium is the second most abundant element in the universe.",
+    "a": true,
+    "why": "Jefferson Lab notes helium is the second most abundant element in the universe, and was found on the Sun before Earth.",
+    "source": {
+      "label": "Jefferson Lab — It's Elemental: Helium",
+      "url": "https://education.jlab.org/itselemental/ele002.html"
+    },
+    "category": "SCIENCE",
+    "difficulty": 2
+  },
+  {
+    "id": 123,
+    "t": "You lose most of your body heat through your head.",
+    "a": false,
+    "why": "Any uncovered body part loses heat in proportion to its exposed area. Studies have debunked the head myth.",
+    "source": {
+      "label": "NPR — Scientists Shed Light on Festive Medical Myths",
+      "url": "https://www.npr.org/2008/12/24/98453682/scientists-shed-light-on-festive-medical-myths"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 1
+  },
+  {
+    "id": 124,
+    "t": "Hair and fingernails keep growing after a person dies.",
+    "a": false,
+    "why": "After death the skin dehydrates and shrinks back, making hair and nails look longer. They do not actually grow.",
+    "source": {
+      "label": "Live Science — Do Hair and Nails Keep Growing After a Person Dies?",
+      "url": "https://www.livescience.com/32174-do-hair-and-nails-keep-growing-after-death.html"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 125,
+    "t": "Skin is the largest organ of the human body.",
+    "a": true,
+    "why": "Cleveland Clinic describes the skin as the body's largest organ, protecting against germs and regulating temperature.",
+    "source": {
+      "label": "Cleveland Clinic — Skin",
+      "url": "https://my.clevelandclinic.org/health/body/10978-skin"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 1
+  },
+  {
+    "id": 126,
+    "t": "Newborn babies have more bones than adults do.",
+    "a": true,
+    "why": "A newborn has roughly 275 to 300 bones versus 206 in most adults, because small bones fuse together as a child grows.",
+    "source": {
+      "label": "Cleveland Clinic — How Many Bones Does a Baby Have?",
+      "url": "https://health.clevelandclinic.org/how-many-bones-does-a-baby-have"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 127,
+    "t": "Reading in dim light permanently damages your eyes.",
+    "a": false,
+    "why": "University of Utah Health says reading in dim light will not hurt your eyes, though more light can be helpful.",
+    "source": {
+      "label": "University of Utah Health — Can Reading in Low Light Harm Your Eyes?",
+      "url": "https://healthcare.utah.edu/healthfeed/2021/11/can-reading-low-light-harm-your-eyes-top-10-eye-health-myths-debunked"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 128,
+    "t": "Being out in cold weather is what directly causes the common cold.",
+    "a": false,
+    "why": "Colds are caused by viruses such as rhinoviruses, not by cold weather itself.",
+    "source": {
+      "label": "BBC Science Focus — Cold weather doesn't cause colds. Here's what does",
+      "url": "https://www.sciencefocus.com/the-human-body/cold-weather-doesnt-cause-colds-heres-what-does"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 129,
+    "t": "The smallest bone in the human body is in the middle ear.",
+    "a": true,
+    "why": "Cleveland Clinic says the stapes, a middle ear bone, is the smallest bone in the body, only a few millimeters across.",
+    "source": {
+      "label": "Cleveland Clinic — Ossicles",
+      "url": "https://my.clevelandclinic.org/health/body/ossicles"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 130,
+    "t": "The original computer 'bug' was a real moth found in a computer in 1947.",
+    "a": true,
+    "why": "The Smithsonian holds the Harvard Mark II log book with a moth taped in, labeled 'first actual case of bug being found'.",
+    "source": {
+      "label": "Smithsonian National Museum of American History — Log Book With Computer Bug",
+      "url": "https://www.si.edu/object/log-book-computer-bug:nmah_334663"
+    },
+    "category": "TECHNOLOGY",
+    "difficulty": 2
+  },
+  {
+    "id": 131,
+    "t": "Tim Berners-Lee invented the World Wide Web while working at CERN.",
+    "a": true,
+    "why": "CERN says Berners-Lee, a British scientist, invented the World Wide Web in 1989 while working there.",
+    "source": {
+      "label": "CERN — A short history of the Web",
+      "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+    },
+    "category": "TECHNOLOGY",
+    "difficulty": 1
+  },
+  {
+    "id": 132,
+    "t": "GPS satellite clocks must be adjusted to account for relativity.",
+    "a": true,
+    "why": "NIST describes satellite clock corrections for both velocity time dilation and the gravitational potential difference.",
+    "source": {
+      "label": "NIST — Relativity in the Global Positioning System (Ashby/Allan paper)",
+      "url": "https://tf.nist.gov/general/pdf/1229.pdf"
+    },
+    "category": "TECHNOLOGY",
+    "difficulty": 3
+  },
+  {
+    "id": 133,
+    "t": "Ada Lovelace's 1843 notes on the Analytical Engine include a table often called the first computer program.",
+    "a": true,
+    "why": "Oxford's Bodleian says her Note G table is often described as the first computer program, though it is really an execution trace.",
+    "source": {
+      "label": "Bodleian Libraries — Ada Lovelace and the Analytical Engine",
+      "url": "https://blogs.bodleian.ox.ac.uk/adalovelace/2018/07/26/ada-lovelace-and-the-analytical-engine/"
+    },
+    "category": "TECHNOLOGY",
+    "difficulty": 3
+  },
+  {
+    "id": 134,
+    "t": "Thomas Edison invented the very first electric light bulb from scratch.",
+    "a": false,
+    "why": "Electric bulbs existed earlier but were delicate and short-lived. Edison made a cheap, practical, long-lasting one.",
+    "source": {
+      "label": "National Geographic — Thomas Edison didn't invent the light bulb",
+      "url": "https://www.nationalgeographic.com/history/article/thomas-edison-light-bulb-history"
+    },
+    "category": "TECHNOLOGY",
+    "difficulty": 2
+  },
+  {
+    "id": 135,
+    "t": "The term Wi-Fi is short for 'wireless fidelity'.",
+    "a": false,
+    "why": "Merriam-Webster says Wi-Fi is not an abbreviation and doesn't stand for anything; it is just a brand name.",
+    "source": {
+      "label": "Merriam-Webster — What Does 'Wi-Fi' Really Mean?",
+      "url": "https://www.merriam-webster.com/wordplay/what-does-wi-fi-really-mean"
+    },
+    "category": "TECHNOLOGY",
+    "difficulty": 2
+  },
+  {
+    "id": 136,
+    "t": "Browsing in Incognito mode hides your activity from your internet provider and employer.",
+    "a": false,
+    "why": "Google says Incognito doesn't make you invisible; websites, schools, employers and internet providers may still see your activity.",
+    "source": {
+      "label": "Google Chrome Help — How Chrome Incognito keeps your browsing private",
+      "url": "https://support.google.com/chrome/answer/9845881"
+    },
+    "category": "TECHNOLOGY",
+    "difficulty": 1
+  },
+  {
+    "id": 137,
+    "t": "Marie Antoinette famously said, \"Let them eat cake.\"",
+    "a": false,
+    "why": "Historians say she almost certainly never said it. A similar story about a princess appeared in Rousseau's writing when she was only a child.",
+    "source": {
+      "label": "HISTORY.com — Did Marie Antoinette really say 'Let them eat cake'?",
+      "url": "https://www.history.com/news/did-marie-antoinette-really-say-let-them-eat-cake"
+    },
+    "category": "HISTORY",
+    "difficulty": 1
+  },
+  {
+    "id": 138,
+    "t": "Great Zimbabwe was built by the ancestors of the Shona people.",
+    "a": true,
+    "why": "The Met Museum says it was built by ancestors of the Shona, and UNESCO notes the name means 'house in stone'.",
+    "source": {
+      "label": "The Metropolitan Museum of Art — Great Zimbabwe",
+      "url": "https://www.metmuseum.org/en/perspectives/great-zimbabwe"
+    },
+    "category": "HISTORY",
+    "difficulty": 2
+  },
+  {
+    "id": 139,
+    "t": "Mali's ruler Mansa Musa made a famous pilgrimage to Mecca.",
+    "a": true,
+    "why": "He ruled the Mali Empire in West Africa and set off on pilgrimage to Mecca in 1324, passing through Cairo.",
+    "source": {
+      "label": "World History Encyclopedia — Mansa Musa I",
+      "url": "https://www.worldhistory.org/Mansa_Musa_I/"
+    },
+    "category": "HISTORY",
+    "difficulty": 2
+  },
+  {
+    "id": 140,
+    "t": "Ethiopia defeated an invading Italian army at the Battle of Adwa.",
+    "a": true,
+    "why": "At Adwa in 1896 an Ethiopian force overpowered the Italians, and Italy then recognised Ethiopian independence.",
+    "source": {
+      "label": "HISTORY.com — Battle of Adwa",
+      "url": "https://www.history.com/news/battle-adwa-ethiopia-africa-colonization"
+    },
+    "category": "HISTORY",
+    "difficulty": 2
+  },
+  {
+    "id": 141,
+    "t": "Paul Revere rode through the night shouting, \"The British are coming!\"",
+    "a": false,
+    "why": "He almost certainly did not. The phrase first appears decades later, and he most likely said the regulars were coming out.",
+    "source": {
+      "label": "Paul Revere House — What did Paul Revere actually say?",
+      "url": "https://www.paulreverehouse.org/wp-content/uploads/2021/06/Ep.-3_-What-did-PR-Actually-Say_.pdf"
+    },
+    "category": "HISTORY",
+    "difficulty": 2
+  },
+  {
+    "id": 142,
+    "t": "The pyramids of Giza were built by slaves.",
+    "a": false,
+    "why": "Archaeologist Mark Lehner found a workers' town with bakeries, and evidence that the builders were fed, skilled workers, not slaves.",
+    "source": {
+      "label": "Harvard Magazine — Who Built the Pyramids?",
+      "url": "https://www.harvardmagazine.com/2003/07/who-built-the-pyramids-html?page=all"
+    },
+    "category": "HISTORY",
+    "difficulty": 2
+  },
+  {
+    "id": 143,
+    "t": "Sydney is the capital city of Australia.",
+    "a": false,
+    "why": "The capital is Canberra, chosen as a compromise because neither Sydney nor Melbourne would accept the other.",
+    "source": {
+      "label": "National Museum of Australia — Founding of Canberra",
+      "url": "https://www.nma.gov.au/defining-moments/resources/founding-of-canberra"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 1
+  },
+  {
+    "id": 144,
+    "t": "The Sahara is the largest desert on Earth.",
+    "a": false,
+    "why": "Deserts are defined by low precipitation, so icy Antarctica is the largest desert. The Sahara is the largest hot desert.",
+    "source": {
+      "label": "Live Science — What is the largest desert on Earth?",
+      "url": "https://www.livescience.com/largest-desert-on-earth"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 2
+  },
+  {
+    "id": 145,
+    "t": "The Dead Sea is really a salt lake, not a sea.",
+    "a": true,
+    "why": "NOAA describes it as not really a sea but a large salt water lake, many times saltier than the ocean.",
+    "source": {
+      "label": "NOAA — Dead Sea",
+      "url": "https://noaa.gov/node/8595"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 2
+  },
+  {
+    "id": 146,
+    "t": "Lesotho is a country completely surrounded by South Africa.",
+    "a": true,
+    "why": "Australia's foreign affairs department describes Lesotho as an enclave within South Africa, encircled by another country.",
+    "source": {
+      "label": "Australian Government DFAT — Lesotho country brief",
+      "url": "https://www.dfat.gov.au/geo/lesotho"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 2
+  },
+  {
+    "id": 147,
+    "t": "Mount Kilimanjaro, Africa's highest mountain, is a volcano.",
+    "a": true,
+    "why": "It is a giant stratovolcano that began forming about a million years ago. Its summit cone, Kibo, is dormant.",
+    "source": {
+      "label": "Live Science — Kilimanjaro: Facts About Africa's Highest Peak",
+      "url": "https://www.livescience.com/23421-kilimanjaro.html"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 2
+  },
+  {
+    "id": 148,
+    "t": "Cinco de Mayo celebrates Mexico's independence day.",
+    "a": false,
+    "why": "It commemorates the Battle of Puebla. Mexican independence is celebrated on September 16.",
+    "source": {
+      "label": "Library of Congress — Cinco de Mayo is not Mexican Independence Day",
+      "url": "https://blogs.loc.gov/law/2011/05/cinco-de-mayo-is-not-mexican-independence-day/"
+    },
+    "category": "CULTURE",
+    "difficulty": 1
+  },
+  {
+    "id": 149,
+    "t": "In Mary Shelley's novel, Frankenstein is the name of the monster.",
+    "a": false,
+    "why": "Victor Frankenstein is the scientist. His creature is never given a name in the novel.",
+    "source": {
+      "label": "Smithsonian Magazine — Frankenstein and his monster",
+      "url": "https://www.smithsonianmag.com/history/in-mary-shelleys-frankenstein-the-titular-scientist-laments-his-nightmarish-creation-but-the-real-world-cant-get-enough-of-his-monster-180987538/"
+    },
+    "category": "CULTURE",
+    "difficulty": 1
+  },
+  {
+    "id": 150,
+    "t": "Kente cloth, made of narrow strips sewn together, is linked to the Asante of Ghana.",
+    "a": true,
+    "why": "The Met Museum says kente is made from narrow strips of cloth sewn together and is associated with the Asante of Ghana.",
+    "source": {
+      "label": "The Metropolitan Museum of Art — Kente Prestige Cloth",
+      "url": "https://metmuseum.org/en/art/collection/search/85576"
+    },
+    "category": "CULTURE",
+    "difficulty": 2
+  },
+  {
+    "id": 151,
+    "t": "In West Africa, griots are hereditary storytellers, historians and musicians.",
+    "a": true,
+    "why": "The Met Museum says griots are born into the role as poets, historians, genealogists and musicians, often playing the kora or balafon.",
+    "source": {
+      "label": "The Metropolitan Museum of Art — Sahel: Sunjata stories and songs",
+      "url": "https://www.metmuseum.org/en/perspectives/sahel-sunjata-stories-songs"
+    },
+    "category": "CULTURE",
+    "difficulty": 3
+  },
+  {
+    "id": 152,
+    "t": "The distress signal SOS stands for \"Save Our Souls.\"",
+    "a": false,
+    "why": "The letters do not stand for anything. 'Save Our Souls' is a backronym invented long after the signal was chosen.",
+    "source": {
+      "label": "Mental Floss — What SOS stands for",
+      "url": "https://www.mentalfloss.com/history/what-sos-stands-for"
+    },
+    "category": "LANGUAGE",
+    "difficulty": 1
+  },
+  {
+    "id": 153,
+    "t": "The word \"posh\" comes from \"port out, starboard home.\"",
+    "a": false,
+    "why": "Merriam-Webster says there is no evidence for this story. 'Posh' appeared in the early 1900s with no nautical link.",
+    "source": {
+      "label": "Merriam-Webster — Does 'Posh' Really Come From Ocean Travel?",
+      "url": "https://www.merriam-webster.com/wordplay/posh-history-and-meaning"
+    },
+    "category": "LANGUAGE",
+    "difficulty": 2
+  },
+  {
+    "id": 154,
+    "t": "The word \"quarantine\" comes from Italian words meaning forty days.",
+    "a": true,
+    "why": "It derives from 'quaranta giorni'. Ships arriving in Venice from infected ports had to wait forty days.",
+    "source": {
+      "label": "CDC — History of Quarantine",
+      "url": "https://www.cdc.gov/quarantine/historyquarantine.html"
+    },
+    "category": "LANGUAGE",
+    "difficulty": 2
+  },
+  {
+    "id": 155,
+    "t": "Swahili is a Bantu language that includes many Arabic loanwords.",
+    "a": true,
+    "why": "Kiswahili is Bantu at its core, but it borrows many Arabic words, including its own name from the Arabic for 'coast'.",
+    "source": {
+      "label": "University of Notre Dame — Kiswahili",
+      "url": "https://sites.nd.edu/sla2019/?p=1159"
+    },
+    "category": "LANGUAGE",
+    "difficulty": 2
+  },
+  {
+    "id": 156,
+    "t": "Amharic, spoken in Ethiopia, is written in a script that came from Ge'ez.",
+    "a": true,
+    "why": "Amharic took over the Ethiopian script from Ge'ez, the classical Ethiopian language, around the 13th or 14th century.",
+    "source": {
+      "label": "INALCO — Writing in Amharic",
+      "url": "https://inalco.fr/en/writing-amharic"
+    },
+    "category": "LANGUAGE",
+    "difficulty": 3
+  },
+  {
+    "id": 157,
+    "t": "Papua New Guinea has more languages than any other country.",
+    "a": true,
+    "why": "Ethnologue says Papua New Guinea has the most languages in the world, with over 800.",
+    "source": {
+      "label": "Ethnologue — What countries have the most languages?",
+      "url": "https://ethnologue.com/insights/countries-most-languages"
+    },
+    "category": "LANGUAGE",
+    "difficulty": 2
+  },
+  {
+    "id": 158,
+    "t": "Fortune cookies are a traditional Chinese dessert.",
+    "a": false,
+    "why": "They are most likely of Japanese origin, and the modern cookie took shape in California bakeries.",
+    "source": {
+      "label": "Smithsonian Magazine — Cracking Open the History of Fortune Cookies",
+      "url": "https://www.smithsonianmag.com/arts-culture/cracking-open-the-history-of-fortune-cookies-28538557/"
+    },
+    "category": "FOOD",
+    "difficulty": 1
+  },
+  {
+    "id": 159,
+    "t": "Marco Polo brought pasta to Italy from China.",
+    "a": false,
+    "why": "This is a myth. Pasta was already known in Sicily about a century before Polo's travels.",
+    "source": {
+      "label": "National Geographic — Pasta in Italy",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/daily-life-pasta-italy-neapolitan-diet"
+    },
+    "category": "FOOD",
+    "difficulty": 2
+  },
+  {
+    "id": 160,
+    "t": "Wild coffee plants originally grew in the highlands of Ethiopia.",
+    "a": true,
+    "why": "Coffea arabica is native to Ethiopia's southwestern highlands, where the Kaffa region has a long coffee history.",
+    "source": {
+      "label": "National Geographic — The crucible of coffee in Ethiopia",
+      "url": "https://www.nationalgeographic.com/travel/article/take-a-trip-to-the-crucible-of-coffee-in-ethiopia-kaffa"
+    },
+    "category": "FOOD",
+    "difficulty": 2
+  },
+  {
+    "id": 161,
+    "t": "Cassava, now a major African food crop, was brought to Africa from South America.",
+    "a": true,
+    "why": "Portuguese traders brought it from Brazil to the Congo River region, and it later replaced traditional staples in many areas.",
+    "source": {
+      "label": "FAO — Cassava in Africa",
+      "url": "https://www.fao.org/4/A0154e/A0154E01.htm"
+    },
+    "category": "FOOD",
+    "difficulty": 3
+  },
+  {
+    "id": 162,
+    "t": "Peanuts are true nuts.",
+    "a": false,
+    "why": "Peanuts are not true nuts. They are seeds of a plant related to peas and beans.",
+    "source": {
+      "label": "University of Georgia Extension — Peanuts, the nuts that aren't really nuts",
+      "url": "https://site.caes.uga.edu/pins/2015/12/peanuts-the-nuts-that-arent-really-nuts"
+    },
+    "category": "FOOD",
+    "difficulty": 1
+  },
+  {
+    "id": 163,
+    "t": "Caesar salad was created in the Mexican city of Tijuana.",
+    "a": true,
+    "why": "National Geographic says it was born in 1924 in Tijuana, and credits the Cardini family rather than Rome.",
+    "source": {
+      "label": "National Geographic — The story behind Caesar salad",
+      "url": "https://www.nationalgeographic.com/travel/article/story-behind-caesar-salad"
+    },
+    "category": "FOOD",
+    "difficulty": 2
+  },
+  {
+    "id": 164,
+    "t": "Cooking a dish with wine or spirits burns off all of the alcohol.",
+    "a": false,
+    "why": "USDA data show some alcohol remains. Even after an hour of cooking, about a quarter is still left.",
+    "source": {
+      "label": "Idaho State University — Does alcohol burn off during cooking?",
+      "url": "https://isu.edu/news/2019-fall/no-worries-the-alcohol-burns-off-during-cookingbut-does-it-really.html"
+    },
+    "category": "FOOD",
+    "difficulty": 2
   }
 ]

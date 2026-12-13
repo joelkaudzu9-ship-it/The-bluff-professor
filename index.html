@@ -1305,7 +1305,7 @@ function balancedShuffle(items, seed) {
 // appended, add a version at the next unused day: {startDay, poolSize, previousPoolSize, seed}.
 // The first day of a new version serves only the newly added claims; subsequent editions
 // reshuffle the full pool. This exhausts the existing pool before any claim repeats.
-const DAILY_POOL_VERSIONS = [{ startDay: 0, poolSize: 80, previousPoolSize: 0, seed: 0xB1AFF00D }];
+const DAILY_POOL_VERSIONS = [{ startDay: 0, poolSize: 80, previousPoolSize: 0, seed: 0xB1AFF00D }, { startDay: 2, poolSize: 164, previousPoolSize: 80, seed: 0x5EED2026 }];
 const dailySet = d => {
   const v = [...DAILY_POOL_VERSIONS].reverse().find(x => d >= x.startDay) || DAILY_POOL_VERSIONS[0];
   const pool = bank.slice(0, Math.min(v.poolSize, bank.length));
@@ -1393,10 +1393,16 @@ const Lectures = (() => {
 })();
 // Unseen claims first, preferring the chosen course; once everything has been heard, claims repeat.
 function extraSet(course) {
-  const todayIds = new Set(dailySet(Math.max(0, dayNum())).map(c => c.id)), seen = new Set(Lectures.seen()), cats = COURSES[course] || null;
-  const rank = c => (seen.has(c.id) ? 2 : 0) + (cats && !cats.includes(c.category) ? 1 : 0);
+  // Never the daily's claims; unheard claims first (preferring the chosen course); once everything has been heard,
+  // the ones heard longest ago come back first. Never more than two from one category in a lecture, so it stays varied.
+  const todayIds = new Set(dailySet(Math.max(0, dayNum())).map(c => c.id)), seenList = Lectures.seen(), seenAt = new Map(seenList.map((id, k) => [id, k])), cats = COURSES[course] || null;
+  const rank = c => (seenAt.has(c.id) ? 1000 + seenAt.get(c.id) : 0) + (cats && !cats.includes(c.category) ? 500 : 0);
   const pool = seededShuffle(bank.filter(c => !todayIds.has(c.id)), (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0);
-  return pool.map((c, k) => [rank(c), k, c]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).slice(0, 10).map(x => x[2]);
+  const ordered = pool.map((c, k) => [rank(c), k, c]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]);
+  const picked = [], per = {};
+  for (const c of ordered) { if (picked.length >= 10) break; if ((per[c.category] || 0) >= 2) continue; per[c.category] = (per[c.category] || 0) + 1; picked.push(c); }
+  for (const c of ordered) { if (picked.length >= 10) break; if (!picked.includes(c)) picked.push(c); }
+  return seededShuffle(picked, (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0);
 }
 const courseChips = () => `<div class="courses" aria-label="Choose a course"><span class="coursesL">Or pick a course</span>${Object.keys(COURSES).map(n => `<button type="button" class="chip" data-course="${n}">${n}</button>`).join('')}</div>`;
 function wireLectureButtons() {
