@@ -1,5 +1,9 @@
 # Change log
 
+## Nicer /inbox page
+
+- The private page now looks like the game: stat tiles (playing now, today, 7 days, ever, came back), lecture counts, a 14-day devices bar chart, finished lectures by type, countries with flags and names, and suggestions as cards with a Delete button. Works on phones.
+
 ## Anonymous play counts
 
 - The game now sends a tiny background ping (opened, lecture started, lecture finished) with a random device id made on the phone, the lecture type, the score and the country. Sent 1.5 s after the event with `sendBeacon`, never waited for, errors ignored, so it cannot slow or interrupt play. Nothing is sent unless the feedback endpoint is configured.

@@ -50,8 +50,8 @@ test('anonymous play counts: pings are validated and stats are computed (real SQ
   assert.equal(sql.prepare("SELECT COUNT(*) n FROM events WHERE score > 10").get().n, 0);
   const f = new FormData(); f.set('key', 'k');
   const html = await (await worker.fetch(new Request('https://x.test/inbox', { method: 'POST', body: f }), env)).text();
-  assert.match(html, /Different devices today: <b>2<\/b>/); assert.match(html, /MW/); assert.match(html, /ZA/); assert.match(html, /daily/);
-  assert.match(html, /5\.5/, 'average of finished scores 7 and 4');
+  assert.match(html, /<b>2<\/b><span>devices today/); assert.match(html, /Malawi/); assert.match(html, /South Africa/); assert.match(html, /Daily lecture/);
+  assert.match(html, /Daily lecture<\/td><td>2<\/td><td>7<\/td>/); assert.match(html, /Extra lecture<\/td><td>1<\/td><td>4<\/td>/);
 });
 
 test('game sends play pings in the background only', () => {

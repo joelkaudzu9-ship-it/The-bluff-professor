@@ -146,31 +146,56 @@ async function statsHtml(env, now = Date.now()) {
     q("SELECT COALESCE(country, '?') c, COUNT(DISTINCT dev) n FROM events GROUP BY c ORDER BY n DESC LIMIT 8"),
     q("SELECT CAST(strftime('%H', ts / 1000, 'unixepoch') AS INTEGER) h, COUNT(*) n FROM events WHERE ev = 'start' AND ts >= ? GROUP BY h ORDER BY n DESC LIMIT 3", w0)
   ]);
-  const n = v => Number(v || 0), td = (...c) => "<tr>" + c.map(x => `<td style="padding:4px 10px">${esc(String(x))}</td>`).join("") + "</tr>";
-  const tbl = (head, rows) => `<table style="border-collapse:collapse;margin:6px 0 16px"><tr>${head.map(h => `<th style="text-align:left;padding:4px 10px;color:#bba47b">${h}</th>`).join("")}</tr>${rows.join("")}</table>`;
-  return `<h2>Players (anonymous)</h2>
-<p style="font-size:1.05rem;line-height:1.7">Playing in the last 5 minutes: <b>${n(live.n)}</b><br>Different devices today: <b>${n(today.n)}</b> · last 7 days: <b>${n(week.n)}</b> · ever: <b>${n(all.n)}</b><br>Came back on another day: <b>${n(again.n)}</b><br>Today: ${n(evToday.opens)} opens, ${n(evToday.starts)} lectures started, ${n(evToday.finishes)} finished<br>All time: ${n(evAll.opens)} opens, ${n(evAll.starts)} started, ${n(evAll.finishes)} finished</p>
-<h3>Last 14 days (UTC)</h3>${tbl(["Day", "Devices", "Started", "Finished", "Avg score"], daily.map(r => td(r.d, r.players, n(r.starts), n(r.finishes), r.avg == null ? "-" : r.avg)))}
-<h3>Finished lectures by type</h3>${tbl(["Type", "Count", "Avg score"], modes.map(r => td(r.mode || "?", r.n, r.avg == null ? "-" : r.avg)))}
-<h3>Countries (devices)</h3>${tbl(["Country", "Devices"], countries.map(r => td(r.c, r.n)))}
-<p>Busiest hours (UTC, last 7 days): ${hours.map(r => String(r.h).padStart(2, "0") + ":00").join(", ") || "-"}. Malawi is UTC+2.</p>
-<p style="color:#bba47b">Devices are counted by a random id stored on each phone. There are no names or accounts, so I cannot tell you who is playing, only how many. One person on two phones counts twice; clearing browser data makes a new device.</p>`;
+  const n = v => Number(v || 0), tile = (v, l, cls = "") => `<div class="tile ${cls}"><b>${v}</b><span>${l}</span></div>`;
+  const tbl = (head, rows) => rows.length ? `<div class="card"><table><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${rows.join("")}</table></div>` : `<div class="card" style="color:var(--mut)">Nothing yet.</div>`;
+  const td = (...c) => "<tr>" + c.map(x => `<td>${x}</td>`).join("") + "</tr>";
+  let names; try { names = new Intl.DisplayNames(["en"], { type: "region" }); } catch { names = null; }
+  const flag = c => /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map(ch => 127397 + ch.charCodeAt(0))) : "🌍";
+  const cname = c => { try { return (names && /^[A-Z]{2}$/.test(c) && names.of(c)) || c; } catch { return c; } };
+  const byDay = new Map(daily.map(r => [r.d, r])), bars = [];
+  for (let k = 13; k >= 0; k--) { const d = new Date(now - k * 86400000).toISOString().slice(0, 10), r = byDay.get(d), v = r ? n(r.players) : 0; bars.push({ d, v }); }
+  const max = Math.max(1, ...bars.map(x => x.v));
+  const chart = `<div class="card"><div class="bars">${bars.map(x => `<div class="bar" title="${x.d}: ${x.v} devices"><em>${x.v || ""}</em><i style="height:${Math.round(x.v / max * 86)}%"></i><small>${x.d.slice(8)}</small></div>`).join("")}</div></div>`;
+  const modeName = { daily: "Daily lecture", extra: "Extra lecture", duel: "Challenge", practice: "Practice" };
+  return `<div class="row"><div><h1>Professor's office</h1><p class="sub">Who has been to class. All anonymous.</p></div></div>
+<div class="tiles">${tile(n(live.n), "playing in the last 5 minutes", "live")}${tile(n(today.n), "devices today")}${tile(n(week.n), "devices, last 7 days")}${tile(n(all.n), "devices ever")}${tile(n(again.n), "came back another day")}</div>
+<h2>Lectures</h2>
+<div class="tiles">${tile(n(evToday.starts), "started today")}${tile(n(evToday.finishes), "finished today")}${tile(n(evAll.starts), "started, all time")}${tile(n(evAll.finishes), "finished, all time")}${tile(n(evAll.opens), "opens, all time")}</div>
+<h2>Devices per day (UTC)</h2>${chart}
+<h2>Finished lectures by type</h2>${tbl(["Type", "Finished", "Avg score"], modes.map(r => td(esc(modeName[r.mode] || r.mode || "?"), n(r.n), r.avg == null ? "-" : r.avg)))}
+<h2>Where they are (country)</h2>${tbl(["Country", "Devices"], countries.map(r => td(`${flag(r.c)} ${esc(cname(r.c))}`, n(r.n))))}
+<p class="note">Busiest hours, last 7 days (UTC; Malawi is UTC+2): ${hours.map(r => String(r.h).padStart(2, "0") + ":00").join(", ") || "none yet"}.<br>Devices are counted by a random id stored on each phone. No names or accounts, so this shows how many people, never who. One person on two phones counts twice; clearing browser data makes a new device. Country comes from the network, so a VPN or some mobile carriers can show the wrong one.</p>`;
 }
 
 const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const page = body => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Inbox</title><body style="font:16px system-ui;max-width:640px;margin:24px auto;padding:0 16px;background:#17100f;color:#f3e6c4">${body}`, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+const CSS = `:root{--bg:#17100f;--card:#221915;--line:rgba(216,179,107,.28);--gold:#d8b36b;--cream:#f3e6c4;--mut:#bba47b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 50% -10%,#2b1d14,#17100f 60%);color:var(--cream);font:16px/1.5 Georgia,'Times New Roman',serif;padding:20px 16px 60px}
+.wrap{max-width:720px;margin:0 auto}h1{font-size:1.9rem;color:var(--gold);margin:.2em 0 0;letter-spacing:.01em}.sub{color:var(--mut);margin:0 0 18px;font-style:italic}
+h2{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:normal;margin:28px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tile b{display:block;font-size:2rem;line-height:1.1;color:var(--gold)}.tile span{color:var(--mut);font-size:.86rem}.tile.live b{color:#8fd19e}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:120px;padding-top:8px}.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.bar i{display:block;width:100%;background:linear-gradient(#e8cf92,#c79f58);border-radius:5px 5px 0 0;min-height:2px}.bar small{font-size:.62rem;color:var(--mut);margin-top:4px}.bar em{font-style:normal;font-size:.7rem;color:var(--cream)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:normal;color:var(--mut);font-size:.8rem;padding:6px 8px;border-bottom:1px solid var(--line)}td{padding:8px;border-bottom:1px solid rgba(216,179,107,.12)}tr:last-child td{border-bottom:0}td:not(:first-child),th:not(:first-child){text-align:right}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}.msg small{color:var(--mut)}.msg p{margin:.5em 0 .7em;white-space:pre-wrap;font-size:1.05rem}
+button{font:inherit;background:transparent;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer}button.main{background:linear-gradient(#e8cf92,#c79f58);color:#2a1b0e;border:0;font-weight:bold}
+input{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--cream);width:100%;margin:12px 0}
+.note{color:var(--mut);font-size:.85rem;margin-top:22px}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}`;
+const page = body => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Professor's office</title><style>${CSS}</style><body><div class="wrap">${body}</div>`, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 
 async function handleInbox(request, env) {
-  const form = `<h2>Suggestion box</h2><form method="post"><input type="password" name="key" placeholder="Admin key" autofocus style="padding:10px;width:70%"> <button style="padding:10px">Open</button></form>`;
+  const form = `<h1>Professor's office</h1><p class="sub">Enter your passphrase.</p><form method="post"><input type="password" name="key" placeholder="Admin key" autofocus><button class="main">Open</button></form>`;
   if (request.method !== "POST") return page(form);
   const data = await request.formData(); const key = String(data.get("key") || "");
   if (!env.ADMIN_KEY || key.length !== env.ADMIN_KEY.length || ![...key].every((c, i) => c === env.ADMIN_KEY[i])) return page(form + "<p>Wrong key.</p>");
   const del = data.get("delete"); if (del && String(del).startsWith("m:")) await env.FEEDBACK.delete(String(del));
   const list = await env.FEEDBACK.list({ prefix: "m:", limit: 500 });
-  const items = [];
+  const items = [], hid = `<input type="hidden" name="key" value="${esc(key)}">`;
   for (const k of list.keys.slice().reverse()) {
     const text = await env.FEEDBACK.get(k.name); const ts = Number(k.name.split(":")[1]);
-    items.push(`<div style="border:1px solid #5a4a2a;border-radius:10px;padding:12px;margin:12px 0"><small>${new Date(ts).toUTCString()}</small><p style="white-space:pre-wrap;margin:.5em 0">${esc(text || "")}</p><form method="post"><input type="hidden" name="key" value="${esc(key)}"><button name="delete" value="${esc(k.name)}">Delete</button></form></div>`);
+    items.push(`<div class="msg"><small>${esc(new Date(ts).toUTCString())}</small><p>${esc(text || "")}</p><form method="post">${hid}<button name="delete" value="${esc(k.name)}">Delete</button></form></div>`);
   }
-  return page(`${await statsHtml(env).catch(() => "<p>Play counts unavailable.</p>")}<h2>${items.length} message${items.length === 1 ? "" : "s"}</h2>${items.join("") || "<p>Nothing yet.</p>"}<form method="post"><input type="hidden" name="key" value="${esc(key)}"><button>Refresh</button></form>`);
+  const stats = await statsHtml(env).catch(() => "<h1>Professor's office</h1><p>Play counts unavailable.</p>");
+  return page(`${stats}<h2>Suggestion box · ${items.length} message${items.length === 1 ? "" : "s"}</h2>${items.join("") || '<div class="card" style="color:var(--mut)">Nothing yet.</div>'}<form method="post" style="margin-top:22px">${hid}<button class="main">Refresh</button></form>`);
 }
