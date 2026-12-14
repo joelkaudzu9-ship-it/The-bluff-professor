@@ -1,5 +1,9 @@
 # Change log
 
+## League programmes
+
+- Programme list now follows KUHeS undergraduate degrees: Medicine, Dentistry, Pharmacy, Medical Laboratory Sciences, Biomedical Sciences, Physiotherapy, Occupational Therapy, Nutrition and Dietetics, Nursing and Midwifery (all nursing and midwifery variants merged), Health Management, Other. The list came from a second-hand summary, so please check it against the KUHeS site; entries that look postgraduate were left out. Edit `DEPTS` in `worker.js` to change it.
+
 ## Anatomy course fixed (from a player's suggestion)
 
 - **Bug:** since the "two per category" rule, picking a course gave only two claims from it and the rest from other topics. Now a chosen course always fills first with its own claims (a multi-topic course like Zoology allows up to four per topic); off-topic claims are used only if the course runs out. Simulated four lectures per course: Anatomy, Zoology and History and Culture were 40 of 40 on topic.

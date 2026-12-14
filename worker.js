@@ -174,7 +174,7 @@ async function statsHtml(env, now = Date.now()) {
    (one per device per day, 0 to 10, a daily lecture must have been started at least 20 seconds earlier) but the
    claims are still in the browser, so this is bragging-rights grade, not tamper-proof. */
 const LAUNCH_MS = Date.UTC(2026, 11, 12), DAY_MS = 864e5;
-const DEPTS = ["Medicine", "Dentistry", "Pharmacy", "Physiotherapy", "Nursing", "Public Health", "Biomedical Sciences", "Other"];
+const DEPTS = ["Medicine", "Dentistry", "Pharmacy", "Medical Laboratory Sciences", "Biomedical Sciences", "Physiotherapy", "Occupational Therapy", "Nutrition and Dietetics", "Nursing and Midwifery", "Health Management", "Other"];
 const BAD = ["fuck", "shit", "bitch", "dick", "cock", "pussy", "whore", "slut", "rape", "nazi", "nigg", "cunt", "porn", "sex", "kill", "admin", "professor"];
 const utcDay = (now = Date.now()) => Math.floor((now - LAUNCH_MS) / DAY_MS);
 const weekOf = day => { const d = new Date(LAUNCH_MS + day * DAY_MS); return new Date(d.getTime() - ((d.getUTCDay() + 6) % 7) * DAY_MS).toISOString().slice(0, 10); };
