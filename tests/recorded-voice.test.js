@@ -30,7 +30,7 @@ test('every line the professor can speak has a recorded clip on disk', () => {
 
 test('clips are small and sane', () => {
   const total = Object.values(manifest.clips).reduce((n, c) => n + c.b, 0);
-  assert.ok(total < 24e6, 'voice folder should stay under 24 MB, got ' + total);
+  assert.ok(total < 30e6, 'voice folder should stay under 30 MB, got ' + total);
   for (const c of Object.values(manifest.clips)) assert.ok(c.d > .5 && c.d < 30, c.t + ' duration ' + c.d);
 });
 

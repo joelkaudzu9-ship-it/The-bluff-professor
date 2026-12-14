@@ -2278,5 +2278,581 @@
     },
     "category": "HUMAN BODY",
     "difficulty": 2
+  },
+  {
+    "id": 191,
+    "t": "Lake Malawi lies entirely inside Malawi.",
+    "a": false,
+    "why": "The lake is shared by Malawi, Tanzania and Mozambique.",
+    "source": {
+      "label": "European Space Agency — Lake Malawi, Great Rift Valley",
+      "url": "https://www.esa.int/spaceinimages/Images/2010/10/Lake_Malawi_Great_Rift_Valley"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 1
+  },
+  {
+    "id": 192,
+    "t": "Lake Malawi is the largest lake in Africa.",
+    "a": false,
+    "why": "It is the third largest lake in Africa and ninth largest in the world.",
+    "source": {
+      "label": "IUCN World Heritage Outlook — Lake Malawi National Park",
+      "url": "https://worldheritageoutlook.iucn.org/explore-sites/lake-malawi-national-park"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 2
+  },
+  {
+    "id": 193,
+    "t": "Over 99% of Lake Malawi's cichlids live nowhere else on Earth.",
+    "a": true,
+    "why": "More than 99% of the lake's cichlids are found only in Lake Malawi.",
+    "source": {
+      "label": "IUCN World Heritage Outlook — Lake Malawi National Park",
+      "url": "https://worldheritageoutlook.iucn.org/explore-sites/lake-malawi-national-park"
+    },
+    "category": "FISH",
+    "difficulty": 3
+  },
+  {
+    "id": 194,
+    "t": "Gule Wamkulu is performed by a secret society of initiated Chewa men.",
+    "a": true,
+    "why": "The Nyau brotherhood performs this dance, which UNESCO lists as intangible heritage.",
+    "source": {
+      "label": "UNESCO — Gule Wamkulu",
+      "url": "https://ich.unesco.org/en/RL/gule-wamkulu-00142"
+    },
+    "category": "CULTURE",
+    "difficulty": 2
+  },
+  {
+    "id": 195,
+    "t": "The Gule Wamkulu dance is performed only in Malawi.",
+    "a": false,
+    "why": "UNESCO lists it as shared heritage of Malawi, Mozambique and Zambia.",
+    "source": {
+      "label": "UNESCO — Gule Wamkulu",
+      "url": "https://ich.unesco.org/en/RL/gule-wamkulu-00142"
+    },
+    "category": "CULTURE",
+    "difficulty": 3
+  },
+  {
+    "id": 196,
+    "t": "Malawi became independent from Britain on 6 July 1964.",
+    "a": true,
+    "why": "Malawi gained full independence on 6 July 1964 under the name Malawi.",
+    "source": {
+      "label": "Encyclopedia.com — Malawi",
+      "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/malawi-0"
+    },
+    "category": "HISTORY",
+    "difficulty": 1
+  },
+  {
+    "id": 197,
+    "t": "The name Malawi comes from the Maravi, a Bantu people.",
+    "a": true,
+    "why": "The name, adopted at independence, is derived from the Maravi, a Bantu group.",
+    "source": {
+      "label": "Encyclopedia.com — Malawi",
+      "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/malawi-0"
+    },
+    "category": "HISTORY",
+    "difficulty": 2
+  },
+  {
+    "id": 198,
+    "t": "Blantyre is the capital city of Malawi.",
+    "a": false,
+    "why": "Lilongwe became the capital on 1 January 1975.",
+    "source": {
+      "label": "Encyclopedia.com — Malawi",
+      "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/malawi-0"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 1
+  },
+  {
+    "id": 199,
+    "t": "Zomba was Malawi's capital in the early days of British rule.",
+    "a": true,
+    "why": "Zomba was the capital during the early British administration, before Lilongwe took over in 1975.",
+    "source": {
+      "label": "Encyclopedia.com — Malawi",
+      "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/malawi-0"
+    },
+    "category": "HISTORY",
+    "difficulty": 2
+  },
+  {
+    "id": 200,
+    "t": "Mulanje Massif is the highest point in south-central Africa.",
+    "a": true,
+    "why": "NASA describes the Mulanje massif in southern Malawi as the highest point in south-central Africa.",
+    "source": {
+      "label": "NASA Earth Observatory — Mount Mulanje",
+      "url": "https://science.nasa.gov/?p=1131149"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 2
+  },
+  {
+    "id": 201,
+    "t": "The endangered Mulanje cedar is Malawi's national tree.",
+    "a": true,
+    "why": "NASA notes scattered groves of Mulanje cedar, Malawi's national tree, survive in some valleys.",
+    "source": {
+      "label": "NASA Earth Observatory — Mount Mulanje",
+      "url": "https://science.nasa.gov/?p=1131149"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 3
+  },
+  {
+    "id": 202,
+    "t": "The Shire River carries water out of Lake Malawi toward the Zambezi.",
+    "a": true,
+    "why": "The Shire drains Lake Malawi and is the Zambezi's last great tributary.",
+    "source": {
+      "label": "FAO — Lake Malawi and the Shire River",
+      "url": "https://www.fao.org/3/w4347e/w4347e0o.htm"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 2
+  },
+  {
+    "id": 203,
+    "t": "Nsima, Malawi's staple, is a thick porridge made from maize flour.",
+    "a": true,
+    "why": "UNESCO describes nsima as thick porridge prepared with maize flour, eaten communally.",
+    "source": {
+      "label": "UNESCO — Nsima, culinary tradition of Malawi",
+      "url": "https://ich.unesco.org/en/RL/nsima-culinary-tradition-of-malawi-01292?RL=01292"
+    },
+    "category": "FOOD",
+    "difficulty": 1
+  },
+  {
+    "id": 204,
+    "t": "Africa is the largest continent on Earth.",
+    "a": false,
+    "why": "Asia is the largest continent. Africa is the second largest.",
+    "source": {
+      "label": "National Geographic Education — Continent",
+      "url": "https://education.nationalgeographic.org/resource/Continent/"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 1
+  },
+  {
+    "id": 205,
+    "t": "Lake Tanganyika is the deepest lake in the world.",
+    "a": false,
+    "why": "It is the second deepest lake on the planet, with a maximum depth of about 1,470 m.",
+    "source": {
+      "label": "European Space Agency — Africa's ancient Lake Tanganyika",
+      "url": "https://esa.int/Applications/Observing_the_Earth/Earth_from_Space_Africa_s_ancient_Lake_Tanganyika"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 3
+  },
+  {
+    "id": 206,
+    "t": "At peak flow, Victoria Falls is the world's largest curtain of falling water.",
+    "a": true,
+    "why": "The falls on the Zambezi, between Zambia and Zimbabwe, are 1,708 m wide.",
+    "source": {
+      "label": "IUCN World Heritage Outlook — Mosi-oa-Tunya / Victoria Falls",
+      "url": "https://worldheritageoutlook.iucn.org/node/1037"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 2
+  },
+  {
+    "id": 207,
+    "t": "Hippos are strong swimmers that paddle across rivers.",
+    "a": false,
+    "why": "Hippos cannot swim or float; they walk or run along the riverbed.",
+    "source": {
+      "label": "National Geographic — Hippopotamus",
+      "url": "https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus"
+    },
+    "category": "MAMMALS",
+    "difficulty": 2
+  },
+  {
+    "id": 208,
+    "t": "Lions are the kings of the jungle.",
+    "a": false,
+    "why": "African lions do not live in jungle; they live on grassy plains, savannas and woodlands.",
+    "source": {
+      "label": "Phoenix Zoo — African Lion",
+      "url": "https://phoenixzoo.org/explore/animals/african-lion/"
+    },
+    "category": "MAMMALS",
+    "difficulty": 1
+  },
+  {
+    "id": 209,
+    "t": "The okapi is a kind of zebra.",
+    "a": false,
+    "why": "The okapi is the giraffe's only living relative, found in the Ituri Rainforest of DR Congo.",
+    "source": {
+      "label": "National Geographic — Okapi",
+      "url": "https://www.nationalgeographic.com/animals/mammals/facts/okapi"
+    },
+    "category": "MAMMALS",
+    "difficulty": 2
+  },
+  {
+    "id": 210,
+    "t": "Aardvarks are closely related to South American anteaters.",
+    "a": false,
+    "why": "Aardvarks, found in sub-Saharan Africa, only share feeding adaptations with anteaters.",
+    "source": {
+      "label": "Lincoln Park Zoo — Aardvark",
+      "url": "https://go.lpzoo.org/animals/aardvark/"
+    },
+    "category": "MAMMALS",
+    "difficulty": 3
+  },
+  {
+    "id": 211,
+    "t": "The Cape of Good Hope is the southernmost point of Africa.",
+    "a": false,
+    "why": "The southernmost tip of Africa is at Cape Agulhas.",
+    "source": {
+      "label": "SANParks — Southernmost Tip of Africa",
+      "url": "https://www.sanparks.org/parks/agulhas/explore/heritage/southernmost-tip-of-africa"
+    },
+    "category": "GEOGRAPHY",
+    "difficulty": 2
+  },
+  {
+    "id": 212,
+    "t": "Malaria is caused by a virus spread by mosquitoes.",
+    "a": false,
+    "why": "Malaria is caused by Plasmodium parasites, spread by Anopheles mosquitoes.",
+    "source": {
+      "label": "CDC — Malaria biology",
+      "url": "https://www.cdc.gov/malaria/about/biology/"
+    },
+    "category": "SCIENCE",
+    "difficulty": 1
+  },
+  {
+    "id": 213,
+    "t": "Dust from the Sahara, mostly from Chad, helps fertilize the Amazon rainforest.",
+    "a": true,
+    "why": "The dust carries phosphorus, which Amazon soils lack, from the Bodele Depression in Chad.",
+    "source": {
+      "label": "NASA — Saharan dust feeds the Amazon's plants",
+      "url": "https://www.nasa.gov/science-research/earth-science/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants/"
+    },
+    "category": "SCIENCE",
+    "difficulty": 3
+  },
+  {
+    "id": 214,
+    "t": "Early Homo sapiens fossils about 300,000 years old were found in Morocco.",
+    "a": true,
+    "why": "Jebel Irhoud fossils date to roughly 350,000 to 280,000 years ago.",
+    "source": {
+      "label": "Natural History Museum — Oldest known Homo sapiens fossils discovered in Morocco",
+      "url": "https://www.nhm.ac.uk/discover/news/2017/june/oldest-known-homo-sapiens-fossils-discovered-in-morocco.html"
+    },
+    "category": "SCIENCE",
+    "difficulty": 3
+  },
+  {
+    "id": 215,
+    "t": "Fleming spotted penicillin's power in 1928 when a mould stopped bacteria growing in a lab dish.",
+    "a": true,
+    "why": "Alexander Fleming returned from holiday in 1928 to find mould in a Petri dish, and saw that it was stopping bacteria from growing.",
+    "source": {
+      "label": "Science Museum Blog — Wonderful things: penicillin powder",
+      "url": "https://blog.sciencemuseum.org.uk/wonderful-things-penicillin-powder"
+    },
+    "category": "HISTORY",
+    "difficulty": 1
+  },
+  {
+    "id": 216,
+    "t": "Ignaz Semmelweis cut deaths on his hospital ward by making doctors disinfect their hands.",
+    "a": true,
+    "why": "From 1847 he required doctors and students to disinfect their hands with chlorinated lime, and his ward's death rate fell sharply in 1848, though many colleagues rejected his findings.",
+    "source": {
+      "label": "Science History Institute — Ignaz Semmelweis",
+      "url": "https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/"
+    },
+    "category": "HISTORY",
+    "difficulty": 2
+  },
+  {
+    "id": 217,
+    "t": "John Snow traced London's 1854 cholera outbreak to a contaminated water pump.",
+    "a": true,
+    "why": "Snow mapped the deaths, which clustered around a Broad Street pump. He showed cholera spread through sewage-contaminated water, not bad air.",
+    "source": {
+      "label": "Museum of London — John Snow: Cholera and the Broad Street pump",
+      "url": "https://www.londonmuseum.org.uk/collections/london-stories/john-snow-cholera-broad-street-pump/"
+    },
+    "category": "HISTORY",
+    "difficulty": 2
+  },
+  {
+    "id": 218,
+    "t": "The word vaccine comes from the Latin for cow, because Jenner used cowpox against smallpox.",
+    "a": true,
+    "why": "In 1796 Edward Jenner tested cowpox material on a boy who proved immune to smallpox, and named the method vaccination after the Latin vacca, meaning cow.",
+    "source": {
+      "label": "Science Museum Group — Edward Jenner",
+      "url": "https://collection.sciencemuseumgroup.org.uk/people/cp37470/edward-jenner"
+    },
+    "category": "HISTORY",
+    "difficulty": 2
+  },
+  {
+    "id": 219,
+    "t": "Smallpox is the only human disease that has ever been wiped out worldwide.",
+    "a": true,
+    "why": "WHO declared smallpox eradicated in 1980 and calls it the only human disease eradicated so far.",
+    "source": {
+      "label": "WHO — History of smallpox vaccination",
+      "url": "https://who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination"
+    },
+    "category": "SCIENCE",
+    "difficulty": 2
+  },
+  {
+    "id": 220,
+    "t": "William Harvey described how blood circulates around the body in 1628.",
+    "a": true,
+    "why": "The English physician published On the Motion of the Heart and Blood in 1628, setting out the system of blood circulation.",
+    "source": {
+      "label": "World History Encyclopedia — William Harvey's Discovery of Blood Circulation",
+      "url": "https://www.worldhistory.org/article/2268/william-harveys-discovery-of-blood-circulation/"
+    },
+    "category": "HISTORY",
+    "difficulty": 2
+  },
+  {
+    "id": 221,
+    "t": "A virus cannot multiply on its own; it has to infect a cell and use that cell's machinery.",
+    "a": true,
+    "why": "A virus cannot replicate alone. It must infect cells and use components of the host cell to make copies of itself.",
+    "source": {
+      "label": "NIH NHGRI — Genetics Glossary: Virus",
+      "url": "https://www.genome.gov/genetics-glossary/Virus"
+    },
+    "category": "SCIENCE",
+    "difficulty": 2
+  },
+  {
+    "id": 222,
+    "t": "More than 99 percent of any two people's DNA is identical.",
+    "a": true,
+    "why": "Any two people's genomes are on average about 99.6 percent identical. The often-quoted 99.9 percent counts only single-letter differences.",
+    "source": {
+      "label": "NIH NHGRI — Human Genomic Variation",
+      "url": "https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genomic-variation"
+    },
+    "category": "SCIENCE",
+    "difficulty": 3
+  },
+  {
+    "id": 223,
+    "t": "Scurvy is caused by not getting enough vitamin C in the diet over a long time.",
+    "a": true,
+    "why": "The NHS says scurvy is caused by not having enough vitamin C in your diet over a long period of time.",
+    "source": {
+      "label": "NHS — Scurvy",
+      "url": "https://www.nhs.uk/conditions/scurvy"
+    },
+    "category": "SCIENCE",
+    "difficulty": 2
+  },
+  {
+    "id": 224,
+    "t": "Aspirin is a lab-made relative of a chemical found in willow tree bark.",
+    "a": true,
+    "why": "Aspirin is a synthetic derivative of salicylic acid, a substance found in tree bark. Willow bark gave us salicin, named from the Latin word for willow.",
+    "source": {
+      "label": "Science Museum Blog — Bayer works wonders: the invention of aspirin",
+      "url": "https://blog.sciencemuseum.org.uk/bayer-works-wonders-invention-aspirin/"
+    },
+    "category": "SCIENCE",
+    "difficulty": 3
+  },
+  {
+    "id": 225,
+    "t": "Fluoride in drinking water helps reduce tooth decay.",
+    "a": true,
+    "why": "The CDC says fluoridated water strengthens the tooth surface and reduces cavities by about 25 percent in children and adults.",
+    "source": {
+      "label": "CDC — About Community Water Fluoridation",
+      "url": "https://www.cdc.gov/fluoridation/about/index.html"
+    },
+    "category": "SCIENCE",
+    "difficulty": 1
+  },
+  {
+    "id": 226,
+    "t": "Wilhelm Roentgen discovered X-rays in 1895.",
+    "a": true,
+    "why": "Röntgen noticed a new kind of ray in November 1895, and his December image of his wife's hand showed her bones and wedding ring.",
+    "source": {
+      "label": "World History Encyclopedia — Discovery of X-Rays",
+      "url": "https://worldhistory.org/article/2497/discovery-of-x-rays"
+    },
+    "category": "TECHNOLOGY",
+    "difficulty": 2
+  },
+  {
+    "id": 227,
+    "t": "Antibiotics are an effective treatment for colds and flu.",
+    "a": false,
+    "why": "Antibiotics do not treat infections caused by viruses, like colds, flu or COVID-19.",
+    "source": {
+      "label": "CDC — Antibiotics: the wrong tool for a virus",
+      "url": "https://www.cdc.gov/antibiotic-use/communication-resources/wrong-tool-for-virus.html"
+    },
+    "category": "SCIENCE",
+    "difficulty": 1
+  },
+  {
+    "id": 228,
+    "t": "A flu shot can give you the flu.",
+    "a": false,
+    "why": "The CDC says flu vaccines cannot cause flu illness. Shots contain inactivated virus or a single viral protein.",
+    "source": {
+      "label": "CDC — Misconceptions about seasonal flu and flu vaccines",
+      "url": "https://www.cdc.gov/flu/prevention/misconceptions.html"
+    },
+    "category": "SCIENCE",
+    "difficulty": 1
+  },
+  {
+    "id": 229,
+    "t": "Stress and spicy food are the main causes of stomach ulcers.",
+    "a": false,
+    "why": "The most common causes of peptic ulcers are infection with the germ H. pylori and long-term use of certain painkillers. Stress and spicy food do not cause them.",
+    "source": {
+      "label": "Mayo Clinic — Peptic ulcer",
+      "url": "https://www.mayoclinic.org/diseases-conditions/peptic-ulcer/symptoms-causes/syc-20354223"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 230,
+    "t": "All bacteria are harmful germs.",
+    "a": false,
+    "why": "Most microbes help human health or have no effect on it. Only a very tiny fraction cause disease.",
+    "source": {
+      "label": "National Academies — Are all microbes dangerous?",
+      "url": "https://www.nationalacademies.org/based-on-science/are-all-microbes-dangerous"
+    },
+    "category": "SCIENCE",
+    "difficulty": 1
+  },
+  {
+    "id": 231,
+    "t": "Antibiotic resistance means your body gets used to antibiotics.",
+    "a": false,
+    "why": "It is the microbes that change over time and stop responding to medicines, not the person taking them.",
+    "source": {
+      "label": "WHO — Antimicrobial resistance fact sheet",
+      "url": "https://who.int/news-room/fact-sheets/detail/antimicrobial-resistance"
+    },
+    "category": "SCIENCE",
+    "difficulty": 3
+  },
+  {
+    "id": 232,
+    "t": "Taking vitamin C supplements prevents colds.",
+    "a": false,
+    "why": "For most people, vitamin C supplements do not reduce the risk of catching a cold, though regular users may have slightly shorter colds.",
+    "source": {
+      "label": "NIH Office of Dietary Supplements — Vitamin C",
+      "url": "https://ods.od.nih.gov/factsheets/vitaminC-Consumer/"
+    },
+    "category": "SCIENCE",
+    "difficulty": 2
+  },
+  {
+    "id": 233,
+    "t": "Washing your hands in hot water kills germs better than cold water.",
+    "a": false,
+    "why": "Warm and cold water remove the same number of germs. Water only kills germs if it is hot enough to scald your hands, so scrubbing for 20 seconds with soap matters most.",
+    "source": {
+      "label": "CDC — Hand hygiene frequently asked questions",
+      "url": "https://www.cdc.gov/clean-hands/faq"
+    },
+    "category": "SCIENCE",
+    "difficulty": 2
+  },
+  {
+    "id": 234,
+    "t": "MRI scanners work by firing X-rays through the body.",
+    "a": false,
+    "why": "Unlike X-rays and CT scans, MRI scans do not use ionising radiation. They use strong magnets.",
+    "source": {
+      "label": "Guy's and St Thomas' NHS Foundation Trust — MRI",
+      "url": "https://www.guysandstthomas.nhs.uk/our-services/mri"
+    },
+    "category": "TECHNOLOGY",
+    "difficulty": 2
+  },
+  {
+    "id": 235,
+    "t": "Ultrasound scans work by sending X-rays into the body.",
+    "a": false,
+    "why": "Ultrasound uses sound waves and does not use any radiation, unlike X-rays or CT scans.",
+    "source": {
+      "label": "NHS — Ultrasound scan",
+      "url": "https://www.nhs.uk/conditions/ultrasound-scan/"
+    },
+    "category": "TECHNOLOGY",
+    "difficulty": 2
+  },
+  {
+    "id": 236,
+    "t": "Malaria is caused by a virus carried by mosquitoes.",
+    "a": false,
+    "why": "Malaria is a disease caused by a parasite that infects a certain type of mosquito, not by a virus.",
+    "source": {
+      "label": "CDC — About malaria",
+      "url": "https://www.cdc.gov/malaria/about/index.html?rel=0"
+    },
+    "category": "SCIENCE",
+    "difficulty": 2
+  },
+  {
+    "id": 237,
+    "t": "Everyone needs exactly eight glasses of water a day.",
+    "a": false,
+    "why": "Eight glasses is an easy-to-remember goal, but needs differ from person to person with health, age, activity, climate and weather.",
+    "source": {
+      "label": "Mayo Clinic — Water: how much should you drink every day?",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/water/art-20044256"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
+  },
+  {
+    "id": 238,
+    "t": "Eating carrots gives you night vision.",
+    "a": false,
+    "why": "Carrots cannot help the average person see better in the dark. The myth was popularised by British WWII propaganda that hid radar; only a vitamin A shortage causes night blindness.",
+    "source": {
+      "label": "Smithsonian Magazine — A WWII propaganda campaign popularized the carrot myth",
+      "url": "https://www.smithsonianmag.com/arts-culture/a-wwii-propaganda-campaign-popularized-the-myth-that-carrots-help-you-see-in-the-dark-28812484/"
+    },
+    "category": "HUMAN BODY",
+    "difficulty": 2
   }
 ]

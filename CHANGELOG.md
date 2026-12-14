@@ -1,5 +1,11 @@
 # Change log
 
+## More Chichewa, and 48 more claims
+
+- **Chichewa:** about one professor line in three now carries Chichewa (was one in eight), never twice in a row. 40 new lines in the greeting, right-answer, wrong-answer and goodbye groups use common words (bodza, zoona, mwachita bwino, mayeso, aphunzitsi, ophunzira, tiyeni, palibe vuto and more), each glossed in English inside the sentence. Every word is listed in `CHICHEWA_REVIEW.md` for you to check: I am not a Chichewa speaker and have not heard how they sound.
+- **48 new sourced claims** (Malawi and Africa; medicine and biology), bank now 238 (125 true, 113 false). 790 clips, 26 MB (size guard raised to 30 MB). Tomorrow's daily is built from the new claims first.
+- Note: a first visit now downloads a lot; a lite mode is a good next step.
+
 ## Downloadable certificate
 
 - From the transcript screen, once you reach Diploma (40 marks), you can type a name and download a certificate for your highest rank as a 1080x1350 PNG (a Share button also appears on phones that can share files). It shows your name, claims judged, accuracy, lectures, the rank and a rank-specific line from the professor, a wax seal and signature. Drawn on a canvas on the player's own device; nothing is uploaded.

@@ -2551,6 +2551,76 @@
 "b": 57021,
 "speed": 0.94
 },
+"3273d85aff4bf670": {
+"t": "Mwaswera bwanji. That is good afternoon. I am told it is rude to greet in the wrong half of the day.",
+"say": "Mwaswera bwanji. That is good afternoon. I am told it is rude to greet in the wrong half of the day.",
+"d": 7.1,
+"b": 49965,
+"speed": 0.94
+},
+"7fafef692b50e7dd": {
+"t": "Tiyeni. That means let us go. I looked it up, so you may now assume I am fluent.",
+"say": "Tiyeni. That means let us go. I looked it up, so you may now assume I am fluent.",
+"d": 5.59,
+"b": 39381,
+"speed": 0.94
+},
+"dee2fbcc37c17a8e": {
+"t": "Aphunzitsi is the Chichewa word for teachers. I am told that includes me. I did not argue.",
+"say": "Aphunzitsi is the Chichewa word for teachers. I am told that includes me. I did not argue.",
+"d": 7.61,
+"b": 53493,
+"speed": 0.94
+},
+"546ea27f2eba4fd3": {
+"t": "Ophunzira. That means students. That is you. I have named you, and I will now be judging you.",
+"say": "Ophunzira. That means students. That is you. I have named you, and I will now be judging you.",
+"d": 7.32,
+"b": 51477,
+"speed": 0.94
+},
+"c97eab3b2d18aecb": {
+"t": "Welcome to sukulu. That is school. Please do not tell the others I am still learning the word.",
+"say": "Welcome to sukulu. That is school. Please do not tell the others I am still learning the word.",
+"d": 6.58,
+"b": 46269,
+"speed": 0.94
+},
+"2761b74ef8fd3d9a": {
+"t": "Chonde, sit down. Chonde means please. I am being polite. It will not last.",
+"say": "Chonde, sit down. Chonde means please. I am being polite. It will not last.",
+"d": 6.43,
+"b": 45261,
+"speed": 0.94
+},
+"d1890427f74b3f35": {
+"t": "Palibe vuto. That means no problem. I say it now, before the first wrong answer. Remember it fondly.",
+"say": "Palibe vuto. That means no problem. I say it now, before the first wrong answer. Remember it fondly.",
+"d": 7.66,
+"b": 53829,
+"speed": 0.94
+},
+"d4e45400ee0af998": {
+"t": "Today, class, I speak Chichewa. Zikomo. Muli bwanji. Chabwino. That is the entire lecture. Now, the claims.",
+"say": "Today, class, I speak Chichewa. Zikomo. Muli bwanji. Chabwino. That is the entire lecture. Now, the claims.",
+"d": 9.46,
+"b": 66429,
+"speed": 0.94
+},
+"5ea5d9462ba6d5c2": {
+"t": "Mayeso. That means exams. A beautiful word that I am forced to say every day.",
+"say": "Mayeso. That means exams. A beautiful word that I am forced to say every day.",
+"d": 6.22,
+"b": 43749,
+"speed": 0.94
+},
+"1c26a29fc09c5b0d": {
+"t": "Dikirani. Wait. I am still arranging my dignity.",
+"say": "Dikirani. Wait. I am still arranging my dignity.",
+"d": 3.79,
+"b": 26781,
+"speed": 0.94
+},
 "65b2eaab85256e79": {
 "t": "Back again? Splendid. Attendance has never been higher, and neither has my suspicion.",
 "say": "Back again? Splendid. Attendance has never been higher, and neither has my suspicion.",
@@ -2698,6 +2768,76 @@
 "b": 38709,
 "speed": 0.94
 },
+"88341fa72a00b015": {
+"t": "Mwachita bwino. Well done. It is the first time I have said that and not coughed.",
+"say": "Mwachita bwino. Well done. It is the first time I have said that and not coughed.",
+"d": 5.98,
+"b": 42069,
+"speed": 0.94
+},
+"4be80f5982d26401": {
+"t": "Ndi zoona. It is true. Or rather, you are correct. Sit back down, you are making the others nervous.",
+"say": "Ndi zoona. It is true. Or rather, you are correct. Sit back down, you are making the others nervous.",
+"d": 7.44,
+"b": 52317,
+"speed": 0.94
+},
+"c5316acdb14c497f": {
+"t": "Zoona. Truth. You found it. I was not helping.",
+"say": "Zoona. Truth. You found it. I was not helping.",
+"d": 4.03,
+"b": 28461,
+"speed": 0.94
+},
+"2784c51441c013a8": {
+"t": "Zabwino. Good. Very good. I do not say it often, so please enjoy it quickly.",
+"say": "Zabwino. Good. Very good. I do not say it often, so please enjoy it quickly.",
+"d": 6.82,
+"b": 47949,
+"speed": 0.94
+},
+"6ea695416646b31f": {
+"t": "Ndiwe wanzeru. You are clever. Do not tell them I said that. Particularly the engineers.",
+"say": "Ndiwe wanzeru. You are clever. Do not tell them I said that. Particularly the engineers.",
+"d": 7.01,
+"b": 49293,
+"speed": 0.94
+},
+"1580ba2be02e05d1": {
+"t": "Pitirizani. Keep going. Despite myself, I am enjoying this.",
+"say": "Pitirizani. Keep going. Despite myself, I am enjoying this.",
+"d": 5.28,
+"b": 37197,
+"speed": 0.94
+},
+"eae7285d10ccbe75": {
+"t": "Mwachita bwino kwambiri. Very well done. My Chichewa and your answer are both, remarkably, correct.",
+"say": "Mwachita bwino kwambiri. Very well done. My Chichewa and your answer are both, remarkably, correct.",
+"d": 8.06,
+"b": 56685,
+"speed": 0.94
+},
+"449f79388fa16d24": {
+"t": "Chabwino, zoona. Good, true. Two words. One happy professor.",
+"say": "Chabwino, zoona. Good, true. Two words. One happy professor.",
+"d": 5.06,
+"b": 35685,
+"speed": 0.94
+},
+"5017756fc5e15cdf": {
+"t": "Eya, ndi zoona. Yes, it is true. I did not expect to say that, and I did not expect you to be right.",
+"say": "Eya, ndi zoona. Yes, it is true. I did not expect to say that, and I did not expect you to be right.",
+"d": 7.97,
+"b": 56013,
+"speed": 0.94
+},
+"1fb119c3ca53e3ed": {
+"t": "Palibe vuto. No problem. You answered correctly, so for once there is none.",
+"say": "Palibe vuto. No problem. You answered correctly, so for once there is none.",
+"d": 5.45,
+"b": 38373,
+"speed": 0.94
+},
 "639c3dec61029dfc": {
 "t": "Correct. A future consultant. Please wait until you are qualified before introducing yourself as one.",
 "say": "Correct. A future consultant. Please wait until you are qualified before introducing yourself as one.",
@@ -2796,6 +2936,90 @@
 "b": 36861,
 "speed": 0.94
 },
+"8541aabf991abe1d": {
+"t": "Bodza. That is Chichewa for a lie. Not you, the claim. Mostly.",
+"say": "Bodza. That is Chichewa for a lie. Not you, the claim. Mostly.",
+"d": 5.66,
+"b": 39885,
+"speed": 0.94
+},
+"6c75d53a8cca87b2": {
+"t": "Si zoona. It is not true. Gently put. I have been practising gentle.",
+"say": "Si zoona. It is not true. Gently put. I have been practising gentle.",
+"d": 5.21,
+"b": 36693,
+"speed": 0.94
+},
+"2d74140f2487601b": {
+"t": "Ayi, bodza. No, a lie. The claim was a lie and your answer was a brave one.",
+"say": "Ayi, bodza. No, a lie. The claim was a lie and your answer was a brave one.",
+"d": 6.02,
+"b": 42405,
+"speed": 0.94
+},
+"9166ac2caf3a3526": {
+"t": "Zabodza. Lies. The claim was a lie, and you believed it. That is what lies are for.",
+"say": "Zabodza. Lies. The claim was a lie, and you believed it. That is what lies are for.",
+"d": 6.86,
+"b": 48285,
+"speed": 0.94
+},
+"5b711ffa2e554fba": {
+"t": "You may say sindikudziwa, which means I do not know. I would still say ayi. It is a flexible word.",
+"say": "You may say sindikudziwa, which means I do not know. I would still say ayi. It is a flexible word.",
+"d": 7.99,
+"b": 56181,
+"speed": 0.94
+},
+"af916d4ad17a72e0": {
+"t": "Pepani, but it is bodza. A lie. Sorry, and also lie.",
+"say": "Pepani, but it is bodza. A lie. Sorry, and also lie.",
+"d": 4.56,
+"b": 32157,
+"speed": 0.94
+},
+"5c916b5317a098e9": {
+"t": "Ayi. Yesetsani. That means try hard. It is not a request, it is a diagnosis.",
+"say": "Ayi. Yesetsani. That means try hard. It is not a request, it is a diagnosis.",
+"d": 7.13,
+"b": 50133,
+"speed": 0.94
+},
+"5a71953103bdd267": {
+"t": "Bodza lalikulu. A big lie. And you walked straight into it with your whole chest.",
+"say": "Bodza lalikulu. A big lie. And you walked straight into it with your whole chest.",
+"d": 5.54,
+"b": 39045,
+"speed": 0.94
+},
+"a49568d8ea3aefa4": {
+"t": "Chonde, think. Chonde means please. I am asking nicely. I will not ask nicely again.",
+"say": "Chonde, think. Chonde means please. I am asking nicely. I will not ask nicely again.",
+"d": 7.32,
+"b": 51477,
+"speed": 0.94
+},
+"dbb260d73e95f69d": {
+"t": "Mayeso is exams, and that was a failed one. Ayi. Try again tomorrow.",
+"say": "Mayeso is exams, and that was a failed one. Ayi. Try again tomorrow.",
+"d": 5.76,
+"b": 40557,
+"speed": 0.94
+},
+"fe8a5cc6d9c25838": {
+"t": "Si zoona, but you were so confident. I admire the confidence. The accuracy, less so.",
+"say": "Si zoona, but you were so confident. I admire the confidence. The accuracy, less so.",
+"d": 7.18,
+"b": 50469,
+"speed": 0.94
+},
+"ab1e7af2db76f46e": {
+"t": "Ndadabwa. I am surprised. Not that you were wrong. That you were wrong so quickly.",
+"say": "Ndadabwa. I am surprised. Not that you were wrong. That you were wrong so quickly.",
+"d": 6.29,
+"b": 44253,
+"speed": 0.94
+},
 "37f62d13ef646f51": {
 "t": "Wrong. A future doctor, I see. Have you considered diagnosing your own mistake first?",
 "say": "Wrong. A future doctor, I see. Have you considered diagnosing your own mistake first?",
@@ -2827,8 +3051,8 @@
 "3fa592cf4ec62949": {
 "t": "Wrong. The heart sinks. Yours, mostly.",
 "say": "Wrong. The heart sinks. Yours, mostly.",
-"d": 3.46,
-"b": 24429,
+"d": 3.48,
+"b": 24597,
 "speed": 0.94
 },
 "f34b65e24bcee000": {
@@ -2922,6 +3146,62 @@
 "b": 34341,
 "speed": 0.94
 },
+"45abee8cd87325f2": {
+"t": "Zikomo, ophunzira. Thank you, students. Go well, revise, and come back tomorrow.",
+"say": "Zikomo, ophunzira. Thank you, students. Go well, revise, and come back tomorrow.",
+"d": 6.72,
+"b": 47277,
+"speed": 0.94
+},
+"3a068df329149193": {
+"t": "Mwatopa, but mwachita bwino. You are tired, but well done. Both are true.",
+"say": "Mwatopa, but mwachita bwino. You are tired, but well done. Both are true.",
+"d": 6.24,
+"b": 43917,
+"speed": 0.94
+},
+"f8083f95508145b1": {
+"t": "Tiyeni, class dismissed. Go. Eat nsima. Think about what you got wrong.",
+"say": "Tiyeni, class dismissed. Go. Eat nsima. Think about what you got wrong.",
+"d": 5.38,
+"b": 37869,
+"speed": 0.94
+},
+"211d7a65161b2545": {
+"t": "Pitirizani. Keep going. Come again tomorrow. I will be here, judging, as always.",
+"say": "Pitirizani. Keep going. Come again tomorrow. I will be here, judging, as always.",
+"d": 6.91,
+"b": 48621,
+"speed": 0.94
+},
+"4e318bbe00e64406": {
+"t": "Mayeso tomorrow. A new set of claims, and a new chance to be wrong in public.",
+"say": "Mayeso tomorrow. A new set of claims, and a new chance to be wrong in public.",
+"d": 5.81,
+"b": 40893,
+"speed": 0.94
+},
+"91860621f34f581d": {
+"t": "Zikomo kwambiri. Palibe vuto. Thank you, and no problem. Mostly.",
+"say": "Zikomo kwambiri. Palibe vuto. Thank you, and no problem. Mostly.",
+"d": 5.98,
+"b": 42069,
+"speed": 0.94
+},
+"f77826156a43a2cb": {
+"t": "Zoona zake. The truth of it is, you did better than I expected. Please keep that to yourself.",
+"say": "Zoona zake. The truth of it is, you did better than I expected. Please keep that to yourself.",
+"d": 7.61,
+"b": 53493,
+"speed": 0.94
+},
+"5e7914b0ca6d703e": {
+"t": "Pepani. Zikomo. Chabwino. Pretty much my entire vocabulary. I will see you tomorrow.",
+"say": "Pepani. Zikomo. Chabwino. Pretty much my entire vocabulary. I will see you tomorrow.",
+"d": 7.78,
+"b": 54669,
+"speed": 0.94
+},
 "1c4a9342c893c1ae": {
 "t": "I once taught a pigeon to swipe. It scored higher than the last class.",
 "say": "I once taught a pigeon to swipe. It scored higher than the last class.",
@@ -3002,8 +3282,8 @@
 "1688a7a809708370": {
 "t": "The timetable is a work of speculative fiction. I am merely a character.",
 "say": "The timetable is a work of speculative fiction. I am merely a character.",
-"d": 5.62,
-"b": 39549,
+"d": 5.59,
+"b": 39381,
 "speed": 0.94
 },
 "0469af00e0638a8e": {
@@ -3086,8 +3366,8 @@
 "0ff9f876bdaac884": {
 "t": "The human body. I remember your last attempt. The skeleton in the corner remembers too.",
 "say": "The human body. I remember your last attempt. The skeleton in the corner remembers too.",
-"d": 6.31,
-"b": 44421,
+"d": 6.29,
+"b": 44253,
 "speed": 0.94
 },
 "441d2ae710923b87": {
@@ -3107,8 +3387,8 @@
 "891ab59fbfb3564f": {
 "t": "Technology again. The computers are quietly laughing at your record.",
 "say": "Technology again. The computers are quietly laughing at your record.",
-"d": 4.39,
-"b": 30981,
+"d": 4.42,
+"b": 31149,
 "speed": 0.94
 },
 "733ccca01f8eb8b6": {
@@ -3212,8 +3492,8 @@
 "468a7e72dd783ae0": {
 "t": "You have earned a Diploma. Do not frame it yet. Frame it later.",
 "say": "You have earned a Diploma. Do not frame it yet. Frame it later.",
-"d": 5.21,
-"b": 36693,
+"d": 5.18,
+"b": 36525,
 "speed": 0.94
 },
 "f63aabc237634d3e": {
@@ -3261,8 +3541,8 @@
 "29ce1adb4f0597dd": {
 "t": "You are at Masters level. Please remember the people who helped you. Me. I helped.",
 "say": "You are at Masters level. Please remember the people who helped you. Me. I helped.",
-"d": 6.31,
-"b": 44421,
+"d": 6.34,
+"b": 44589,
 "speed": 0.94
 },
 "9efa1169e12ddabb": {
@@ -3296,8 +3576,8 @@
 "86ba88e5c6dcdbb5": {
 "t": "First Class. A perfect lecture. I have written it on your record, in pen.",
 "say": "First Class. A perfect lecture. I have written it on your record, in pen.",
-"d": 5.95,
-"b": 41901,
+"d": 5.81,
+"b": 40893,
 "speed": 0.94
 },
 "ee63e264295a5514": {
@@ -3331,15 +3611,15 @@
 "a82242cf3abe1027": {
 "t": "A full week of attendance. Teacher's Pet. I did not choose the title. The board did.",
 "say": "A full week of attendance. Teacher's Pet. I did not choose the title. The board did.",
-"d": 6.38,
-"b": 44925,
+"d": 6.41,
+"b": 45093,
 "speed": 0.94
 },
 "1630e673b92a26db": {
 "t": "A subject mastered. Eighty five percent or better. Do not let it go to your head.",
 "say": "A subject mastered. Eighty five percent or better. Do not let it go to your head.",
-"d": 5.71,
-"b": 40221,
+"d": 5.69,
+"b": 40053,
 "speed": 0.94
 },
 "47ba794b51904c6b": {
@@ -3387,8 +3667,8 @@
 "232b85f184b89db5": {
 "t": "Another day, another lecture. You are becoming a regular. I am becoming concerned.",
 "say": "Another day, another lecture. You are becoming a regular. I am becoming concerned.",
-"d": 6.79,
-"b": 47781,
+"d": 6.77,
+"b": 47613,
 "speed": 0.94
 },
 "d91091d6a5c361a2": {
@@ -3527,8 +3807,8 @@
 "71f8e58c5fa5c908": {
 "t": "Happy Friday. May your weekend be long and your marks be longer.",
 "say": "Happy Friday. May your weekend be long and your marks be longer.",
-"d": 4.27,
-"b": 30141,
+"d": 4.3,
+"b": 30309,
 "speed": 0.94
 },
 "61da997ea7402c68": {
@@ -3765,8 +4045,8 @@
 "44324c20da06271e": {
 "t": "Ostriches bury their heads in the sand when frightened.",
 "say": "Ostriches bury their heads in the sand when frightened.",
-"d": 3.6,
-"b": 25437,
+"d": 3.58,
+"b": 25269,
 "speed": 0.95
 },
 "5289eda1e398aa99": {
@@ -3800,8 +4080,8 @@
 "e4e95885826f58fb": {
 "t": "Mantis shrimp have more types of colour-detecting cells in their eyes than humans do.",
 "say": "Mantis shrimp have more types of colour-detecting cells in their eyes than humans do.",
-"d": 5.35,
-"b": 37701,
+"d": 5.33,
+"b": 37533,
 "speed": 0.95
 },
 "a95f86456d3a61c1": {
@@ -3933,8 +4213,8 @@
 "8c795a3f17292d0d": {
 "t": "A ruby-throated hummingbird's migration across the Gulf of Mexico is always broken into several short flights with landings on oil rigs.",
 "say": "A ruby-throated hummingbird's migration across the Gulf of Mexico is always broken into several short flights with landings on oil rigs.",
-"d": 9.53,
-"b": 66933,
+"d": 9.55,
+"b": 67101,
 "speed": 0.95
 },
 "331f1bec083f0c9c": {
@@ -3996,8 +4276,8 @@
 "935b6f9c4842c3aa": {
 "t": "The Oort Cloud is a giant spherical shell surrounding the solar system, but its existence is inferred rather than directly observed.",
 "say": "The Oort Cloud is a giant spherical shell surrounding the solar system, but its existence is inferred rather than directly observed.",
-"d": 8.86,
-"b": 62229,
+"d": 8.74,
+"b": 61389,
 "speed": 0.95
 },
 "16713f3418f3b154": {
@@ -4108,8 +4388,8 @@
 "5149b6bc6b9b3450": {
 "t": "The first flight of the Wright brothers' aircraft travelled more than a mile.",
 "say": "The first flight of the Wright brothers aircraft travelled more than a mile.",
-"d": 4.42,
-"b": 31149,
+"d": 4.39,
+"b": 30981,
 "speed": 0.95
 },
 "4adc23e2ae1b8faa": {
@@ -4122,8 +4402,8 @@
 "246a2e57988c6323": {
 "t": "Lemmings deliberately throw themselves off cliffs as a form of mass suicide.",
 "say": "Lemmings deliberately throw themselves off cliffs as a form of mass suicide.",
-"d": 4.99,
-"b": 35181,
+"d": 5.02,
+"b": 35349,
 "speed": 0.95
 },
 "c41dafbe607c342e": {
@@ -4164,8 +4444,8 @@
 "f04ccf5353493527": {
 "t": "An owl can turn its head a full 360 degrees.",
 "say": "An owl can turn its head a full three hundred and sixty degrees.",
-"d": 4.22,
-"b": 29805,
+"d": 4.25,
+"b": 29973,
 "speed": 0.95
 },
 "033fb7f27ecdb23c": {
@@ -4185,8 +4465,8 @@
 "145c0da2e085ba02": {
 "t": "Camels store water in their humps.",
 "say": "Camels store water in their humps.",
-"d": 2.47,
-"b": 17541,
+"d": 2.45,
+"b": 17373,
 "speed": 0.95
 },
 "c14888fb93164e89": {
@@ -4199,15 +4479,15 @@
 "dd2da5fc39cbb488": {
 "t": "The duck-billed platypus is a mammal that lays eggs.",
 "say": "The duck-billed platypus is a mammal that lays eggs.",
-"d": 3.62,
-"b": 25605,
+"d": 3.65,
+"b": 25773,
 "speed": 0.95
 },
 "21ff10c3bded2df9": {
 "t": "A giraffe's long neck has the same number of vertebrae as most other mammals.",
 "say": "A giraffe's long neck has the same number of vertebrae as most other mammals.",
-"d": 4.97,
-"b": 35013,
+"d": 4.99,
+"b": 35181,
 "speed": 0.95
 },
 "78fad94b47236447": {
@@ -4297,8 +4577,8 @@
 "bb17617d2c3ef111": {
 "t": "Spiders are a kind of insect.",
 "say": "Spiders are a kind of insect.",
-"d": 2.47,
-"b": 17541,
+"d": 2.5,
+"b": 17709,
 "speed": 0.95
 },
 "a6e96eafd41acdbb": {
@@ -4430,8 +4710,8 @@
 "dcda1d762feebb0e": {
 "t": "Sound travels faster through ocean water than through air.",
 "say": "Sound travels faster through ocean water than through air.",
-"d": 3.89,
-"b": 27453,
+"d": 3.86,
+"b": 27285,
 "speed": 0.95
 },
 "b60e59f1e0f3bd2f": {
@@ -4640,8 +4920,8 @@
 "6c2f72b3c32f1e8b": {
 "t": "In West Africa, griots are hereditary storytellers, historians and musicians.",
 "say": "In West Africa, griots are hereditary storytellers, historians and musicians.",
-"d": 6.12,
-"b": 43077,
+"d": 6.1,
+"b": 42909,
 "speed": 0.95
 },
 "4077c239de2e3f2b": {
@@ -4675,8 +4955,8 @@
 "5b71b68be6ef44e1": {
 "t": "Amharic, spoken in Ethiopia, is written in a script that came from Ge'ez.",
 "say": "Amharic, spoken in Ethiopia, is written in a script that came from Ge'ez.",
-"d": 5.06,
-"b": 35685,
+"d": 5.04,
+"b": 35517,
 "speed": 0.95
 },
 "8fb409763abff114": {
@@ -4710,8 +4990,8 @@
 "b4306aeb9fbd696d": {
 "t": "Cassava, now a major African food crop, was brought to Africa from South America.",
 "say": "Cassava, now a major African food crop, was brought to Africa from South America.",
-"d": 6.26,
-"b": 44085,
+"d": 6.29,
+"b": 44253,
 "speed": 0.95
 },
 "2496e61326ddb7ff": {
@@ -4745,8 +5025,8 @@
 "6a8632dfd18d4cf9": {
 "t": "Every artery in the body carries oxygen-rich blood.",
 "say": "Every artery in the body carries oxygen-rich blood.",
-"d": 3.7,
-"b": 26109,
+"d": 3.72,
+"b": 26277,
 "speed": 0.95
 },
 "c793b00a9ebad796": {
@@ -4815,8 +5095,8 @@
 "557fb90dc43aa391": {
 "t": "Red blood cells are the blood cells that fight infection.",
 "say": "Red blood cells are the blood cells that fight infection.",
-"d": 3.65,
-"b": 25773,
+"d": 3.62,
+"b": 25605,
 "speed": 0.95
 },
 "d544535145241c9b": {
@@ -4906,8 +5186,8 @@
 "069d40fe8c0b9b40": {
 "t": "The left side of your brain controls movement on the right side of your body.",
 "say": "The left side of your brain controls movement on the right side of your body.",
-"d": 4.54,
-"b": 31989,
+"d": 4.56,
+"b": 32157,
 "speed": 0.95
 },
 "e7b7e3d586f51f63": {
@@ -4915,6 +5195,342 @@
 "say": "Some people are mainly left-brained, while others are mainly right-brained.",
 "d": 5.11,
 "b": 36021,
+"speed": 0.95
+},
+"2a17dc41ba6ea013": {
+"t": "Lake Malawi lies entirely inside Malawi.",
+"say": "Lake Malawi lies entirely inside Malawi.",
+"d": 3.43,
+"b": 24261,
+"speed": 0.95
+},
+"e65f2fb03f0e3714": {
+"t": "Lake Malawi is the largest lake in Africa.",
+"say": "Lake Malawi is the largest lake in Africa.",
+"d": 3.12,
+"b": 22077,
+"speed": 0.95
+},
+"d4d9720af935e05c": {
+"t": "Over 99% of Lake Malawi's cichlids live nowhere else on Earth.",
+"say": "Over ninety-nine percent of Lake Malawi's cichlids live nowhere else on Earth.",
+"d": 5.3,
+"b": 37365,
+"speed": 0.95
+},
+"dc05dd3a31a9b5c4": {
+"t": "Gule Wamkulu is performed by a secret society of initiated Chewa men.",
+"say": "Gule Wamkulu is performed by a secret society of initiated Chewa men.",
+"d": 5.4,
+"b": 38037,
+"speed": 0.95
+},
+"b645f28c983cd67e": {
+"t": "The Gule Wamkulu dance is performed only in Malawi.",
+"say": "The Gule Wamkulu dance is performed only in Malawi.",
+"d": 4.15,
+"b": 29301,
+"speed": 0.95
+},
+"00bbc08de1fee3b5": {
+"t": "Malawi became independent from Britain on 6 July 1964.",
+"say": "Malawi became independent from Britain on six July nineteen sixty-four.",
+"d": 5.26,
+"b": 37029,
+"speed": 0.95
+},
+"ce7c20dc0e829c30": {
+"t": "The name Malawi comes from the Maravi, a Bantu people.",
+"say": "The name Malawi comes from the Maravi, a Bantu people.",
+"d": 4.54,
+"b": 31989,
+"speed": 0.95
+},
+"32a3a2888610e880": {
+"t": "Blantyre is the capital city of Malawi.",
+"say": "Blantyre is the capital city of Malawi.",
+"d": 3.26,
+"b": 23085,
+"speed": 0.95
+},
+"6d7fcc642ae49c16": {
+"t": "Zomba was Malawi's capital in the early days of British rule.",
+"say": "Zomba was Malawi's capital in the early days of British rule.",
+"d": 4.49,
+"b": 31653,
+"speed": 0.95
+},
+"d9fc753b149f2ddd": {
+"t": "Mulanje Massif is the highest point in south-central Africa.",
+"say": "Mulanje Massif is the highest point in south-central Africa.",
+"d": 4.22,
+"b": 29805,
+"speed": 0.95
+},
+"748b3a7f4ea2488f": {
+"t": "The endangered Mulanje cedar is Malawi's national tree.",
+"say": "The endangered Mulanje cedar is Malawi's national tree.",
+"d": 4.1,
+"b": 28965,
+"speed": 0.95
+},
+"10e4ac44a134369e": {
+"t": "The Shire River carries water out of Lake Malawi toward the Zambezi.",
+"say": "The Shire River carries water out of Lake Malawi toward the Zambezi.",
+"d": 4.61,
+"b": 32493,
+"speed": 0.95
+},
+"01ae5bd4dfe19d92": {
+"t": "Nsima, Malawi's staple, is a thick porridge made from maize flour.",
+"say": "Nsima, Malawi's staple, is a thick porridge made from maize flour.",
+"d": 4.32,
+"b": 30477,
+"speed": 0.95
+},
+"1f8cef57d3737b49": {
+"t": "Africa is the largest continent on Earth.",
+"say": "Africa is the largest continent on Earth.",
+"d": 3.17,
+"b": 22413,
+"speed": 0.95
+},
+"80fa83a9c0e3694b": {
+"t": "Lake Tanganyika is the deepest lake in the world.",
+"say": "Lake Tanganyika is the deepest lake in the world.",
+"d": 3.31,
+"b": 23421,
+"speed": 0.95
+},
+"5284fba89cc4fc74": {
+"t": "At peak flow, Victoria Falls is the world's largest curtain of falling water.",
+"say": "At peak flow, Victoria Falls is the world's largest curtain of falling water.",
+"d": 5.47,
+"b": 38541,
+"speed": 0.95
+},
+"dd60adc949f357dd": {
+"t": "Hippos are strong swimmers that paddle across rivers.",
+"say": "Hippos are strong swimmers that paddle across rivers.",
+"d": 3.58,
+"b": 25269,
+"speed": 0.95
+},
+"efe9ed58ec021504": {
+"t": "Lions are the kings of the jungle.",
+"say": "Lions are the kings of the jungle.",
+"d": 2.66,
+"b": 18885,
+"speed": 0.95
+},
+"5b212fc8f38eecda": {
+"t": "The okapi is a kind of zebra.",
+"say": "The okapi is a kind of zebra.",
+"d": 2.74,
+"b": 19389,
+"speed": 0.95
+},
+"24ea3ecffd6f0705": {
+"t": "Aardvarks are closely related to South American anteaters.",
+"say": "Aardvarks are closely related to South American anteaters.",
+"d": 4.06,
+"b": 28629,
+"speed": 0.95
+},
+"b75d9dd6d059446c": {
+"t": "The Cape of Good Hope is the southernmost point of Africa.",
+"say": "The Cape of Good Hope is the southernmost point of Africa.",
+"d": 3.62,
+"b": 25605,
+"speed": 0.95
+},
+"e0cd29bf95319885": {
+"t": "Malaria is caused by a virus spread by mosquitoes.",
+"say": "Malaria is caused by a virus spread by mosquitoes.",
+"d": 3.72,
+"b": 26277,
+"speed": 0.95
+},
+"7b8eca0a07698ec4": {
+"t": "Dust from the Sahara, mostly from Chad, helps fertilize the Amazon rainforest.",
+"say": "Dust from the Sahara, mostly from Chad, helps fertilize the Amazon rainforest.",
+"d": 5.9,
+"b": 41565,
+"speed": 0.95
+},
+"977b1f4a4b61aa5c": {
+"t": "Early Homo sapiens fossils about 300,000 years old were found in Morocco.",
+"say": "Early Homo sapiens fossils about three hundred thousand years old were found in Morocco.",
+"d": 6.0,
+"b": 42237,
+"speed": 0.95
+},
+"4c7c3095d3e03bef": {
+"t": "Fleming spotted penicillin's power in 1928 when a mould stopped bacteria growing in a lab dish.",
+"say": "Fleming spotted penicillin's power in nineteen twenty-eight when a mould stopped bacteria growing in a lab dish.",
+"d": 7.22,
+"b": 50805,
+"speed": 0.95
+},
+"a1cb5b62d6992dbc": {
+"t": "Ignaz Semmelweis cut deaths on his hospital ward by making doctors disinfect their hands.",
+"say": "Ignaz Semmelweis cut deaths on his hospital ward by making doctors disinfect their hands.",
+"d": 6.0,
+"b": 42237,
+"speed": 0.95
+},
+"4c99cce3d13c526d": {
+"t": "John Snow traced London's 1854 cholera outbreak to a contaminated water pump.",
+"say": "John Snow traced London's eighteen fifty-four cholera outbreak to a contaminated water pump.",
+"d": 6.19,
+"b": 43581,
+"speed": 0.95
+},
+"35fcbeab6b1c8539": {
+"t": "The word vaccine comes from the Latin for cow, because Jenner used cowpox against smallpox.",
+"say": "The word vaccine comes from the Latin for cow, because Jenner used cowpox against smallpox.",
+"d": 6.62,
+"b": 46605,
+"speed": 0.95
+},
+"bed2cc1e64f71a30": {
+"t": "Smallpox is the only human disease that has ever been wiped out worldwide.",
+"say": "Smallpox is the only human disease that has ever been wiped out worldwide.",
+"d": 5.06,
+"b": 35685,
+"speed": 0.95
+},
+"50f9d29b2258a853": {
+"t": "William Harvey described how blood circulates around the body in 1628.",
+"say": "William Harvey described how blood circulates around the body in sixteen twenty-eight.",
+"d": 5.38,
+"b": 37869,
+"speed": 0.95
+},
+"fde49a4fa976c2a3": {
+"t": "A virus cannot multiply on its own; it has to infect a cell and use that cell's machinery.",
+"say": "A virus cannot multiply on its own; it has to infect a cell and use that cell's machinery.",
+"d": 6.91,
+"b": 48621,
+"speed": 0.95
+},
+"8e20da6a1bf26676": {
+"t": "More than 99 percent of any two people's DNA is identical.",
+"say": "More than ninety-nine percent of any two people's DNA is identical.",
+"d": 4.97,
+"b": 35013,
+"speed": 0.95
+},
+"36944c61fe31222f": {
+"t": "Scurvy is caused by not getting enough vitamin C in the diet over a long time.",
+"say": "Scurvy is caused by not getting enough vitamin C in the diet over a long time.",
+"d": 5.3,
+"b": 37365,
+"speed": 0.95
+},
+"f01550d6b40b96b2": {
+"t": "Aspirin is a lab-made relative of a chemical found in willow tree bark.",
+"say": "Aspirin is a lab-made relative of a chemical found in willow tree bark.",
+"d": 4.99,
+"b": 35181,
+"speed": 0.95
+},
+"ea454989c1c3a3f9": {
+"t": "Fluoride in drinking water helps reduce tooth decay.",
+"say": "Fluoride in drinking water helps reduce tooth decay.",
+"d": 3.58,
+"b": 25269,
+"speed": 0.95
+},
+"7d07e75912a72727": {
+"t": "Wilhelm Roentgen discovered X-rays in 1895.",
+"say": "Wilhelm Roentgen discovered X-rays in eighteen ninety-five.",
+"d": 4.46,
+"b": 31485,
+"speed": 0.95
+},
+"4cda5e1a6a6d8e58": {
+"t": "Antibiotics are an effective treatment for colds and flu.",
+"say": "Antibiotics are an effective treatment for colds and flu.",
+"d": 4.06,
+"b": 28629,
+"speed": 0.95
+},
+"2a7f363bdd290901": {
+"t": "A flu shot can give you the flu.",
+"say": "A flu shot can give you the flu.",
+"d": 2.4,
+"b": 17037,
+"speed": 0.95
+},
+"6ac874e4eb82948c": {
+"t": "Stress and spicy food are the main causes of stomach ulcers.",
+"say": "Stress and spicy food are the main causes of stomach ulcers.",
+"d": 4.25,
+"b": 29973,
+"speed": 0.95
+},
+"d1059f0ccfe01970": {
+"t": "All bacteria are harmful germs.",
+"say": "All bacteria are harmful germs.",
+"d": 2.59,
+"b": 18381,
+"speed": 0.95
+},
+"b95166b50ae62bf7": {
+"t": "Antibiotic resistance means your body gets used to antibiotics.",
+"say": "Antibiotic resistance means your body gets used to antibiotics.",
+"d": 4.8,
+"b": 33837,
+"speed": 0.95
+},
+"1a1dbeccc0bd9612": {
+"t": "Taking vitamin C supplements prevents colds.",
+"say": "Taking vitamin C supplements prevents colds.",
+"d": 3.24,
+"b": 22917,
+"speed": 0.95
+},
+"83c3a735222c772b": {
+"t": "Washing your hands in hot water kills germs better than cold water.",
+"say": "Washing your hands in hot water kills germs better than cold water.",
+"d": 4.63,
+"b": 32661,
+"speed": 0.95
+},
+"8d2b28852512fc11": {
+"t": "MRI scanners work by firing X-rays through the body.",
+"say": "MRI scanners work by firing X-rays through the body.",
+"d": 3.86,
+"b": 27285,
+"speed": 0.95
+},
+"64bf44ff650a58a5": {
+"t": "Ultrasound scans work by sending X-rays into the body.",
+"say": "Ultrasound scans work by sending X-rays into the body.",
+"d": 3.96,
+"b": 27957,
+"speed": 0.95
+},
+"81d9c298bc5e045e": {
+"t": "Malaria is caused by a virus carried by mosquitoes.",
+"say": "Malaria is caused by a virus carried by mosquitoes.",
+"d": 3.74,
+"b": 26445,
+"speed": 0.95
+},
+"a84ab8d52835605f": {
+"t": "Everyone needs exactly eight glasses of water a day.",
+"say": "Everyone needs exactly eight glasses of water a day.",
+"d": 3.67,
+"b": 25941,
+"speed": 0.95
+},
+"a80b9f2e0605fee4": {
+"t": "Eating carrots gives you night vision.",
+"say": "Eating carrots gives you night vision.",
+"d": 2.54,
+"b": 18045,
 "speed": 0.95
 }
 }

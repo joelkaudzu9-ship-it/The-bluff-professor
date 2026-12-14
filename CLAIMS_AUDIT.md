@@ -1,6 +1,6 @@
 # Bluff Professor — Claim Source Audit
 
-The claim bank contains 190 unique claims. Every record includes a source label and HTTPS URL, a concise category, and a difficulty value from 1 (easy) to 3 (hard). Source links are displayed after each answer.
+The claim bank contains 238 unique claims. Every record includes a source label and HTTPS URL, a concise category, and a difficulty value from 1 (easy) to 3 (hard). Source links are displayed after each answer.
 
 The first 80 claims cover 16 categories. Difficulty is distributed across the bank (28 easy, 27 medium, 25 hard). Some claims simplify research or historical evidence into a short game statement; the accompanying explanation and source should be read together. Recheck source availability and wording before a public commercial launch.
 
@@ -200,3 +200,53 @@ Claims 81-164 were added after each source page was opened and checked; the `why
 | 190 | HUMAN BODY | 2 | Some people are mainly left-brained, while others are mainly right-brained. | [Cleveland Clinic — Left Brain vs. Right Brain](https://health.clevelandclinic.org/left-brain-vs-right-brain) |
 
 Claims 165-190 (anatomy and physiology) were added after each source page was fetched; several `why` lines were narrowed to what the page says. BrainFacts.org is used for the brain-pain claim.
+| 191 | GEOGRAPHY | 1 | Lake Malawi lies entirely inside Malawi. | [European Space Agency — Lake Malawi, Great Rift Valley](https://www.esa.int/spaceinimages/Images/2010/10/Lake_Malawi_Great_Rift_Valley) |
+| 192 | GEOGRAPHY | 2 | Lake Malawi is the largest lake in Africa. | [IUCN World Heritage Outlook — Lake Malawi National Park](https://worldheritageoutlook.iucn.org/explore-sites/lake-malawi-national-park) |
+| 193 | FISH | 3 | Over 99% of Lake Malawi's cichlids live nowhere else on Earth. | [IUCN World Heritage Outlook — Lake Malawi National Park](https://worldheritageoutlook.iucn.org/explore-sites/lake-malawi-national-park) |
+| 194 | CULTURE | 2 | Gule Wamkulu is performed by a secret society of initiated Chewa men. | [UNESCO — Gule Wamkulu](https://ich.unesco.org/en/RL/gule-wamkulu-00142) |
+| 195 | CULTURE | 3 | The Gule Wamkulu dance is performed only in Malawi. | [UNESCO — Gule Wamkulu](https://ich.unesco.org/en/RL/gule-wamkulu-00142) |
+| 196 | HISTORY | 1 | Malawi became independent from Britain on 6 July 1964. | [Encyclopedia.com — Malawi](https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/malawi-0) |
+| 197 | HISTORY | 2 | The name Malawi comes from the Maravi, a Bantu people. | [Encyclopedia.com — Malawi](https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/malawi-0) |
+| 198 | GEOGRAPHY | 1 | Blantyre is the capital city of Malawi. | [Encyclopedia.com — Malawi](https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/malawi-0) |
+| 199 | HISTORY | 2 | Zomba was Malawi's capital in the early days of British rule. | [Encyclopedia.com — Malawi](https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/malawi-0) |
+| 200 | GEOGRAPHY | 2 | Mulanje Massif is the highest point in south-central Africa. | [NASA Earth Observatory — Mount Mulanje](https://science.nasa.gov/?p=1131149) |
+| 201 | GEOGRAPHY | 3 | The endangered Mulanje cedar is Malawi's national tree. | [NASA Earth Observatory — Mount Mulanje](https://science.nasa.gov/?p=1131149) |
+| 202 | GEOGRAPHY | 2 | The Shire River carries water out of Lake Malawi toward the Zambezi. | [FAO — Lake Malawi and the Shire River](https://www.fao.org/3/w4347e/w4347e0o.htm) |
+| 203 | FOOD | 1 | Nsima, Malawi's staple, is a thick porridge made from maize flour. | [UNESCO — Nsima, culinary tradition of Malawi](https://ich.unesco.org/en/RL/nsima-culinary-tradition-of-malawi-01292?RL=01292) |
+| 204 | GEOGRAPHY | 1 | Africa is the largest continent on Earth. | [National Geographic Education — Continent](https://education.nationalgeographic.org/resource/Continent/) |
+| 205 | GEOGRAPHY | 3 | Lake Tanganyika is the deepest lake in the world. | [European Space Agency — Africa's ancient Lake Tanganyika](https://esa.int/Applications/Observing_the_Earth/Earth_from_Space_Africa_s_ancient_Lake_Tanganyika) |
+| 206 | GEOGRAPHY | 2 | At peak flow, Victoria Falls is the world's largest curtain of falling water. | [IUCN World Heritage Outlook — Mosi-oa-Tunya / Victoria Falls](https://worldheritageoutlook.iucn.org/node/1037) |
+| 207 | MAMMALS | 2 | Hippos are strong swimmers that paddle across rivers. | [National Geographic — Hippopotamus](https://www.nationalgeographic.com/animals/mammals/facts/hippopotamus) |
+| 208 | MAMMALS | 1 | Lions are the kings of the jungle. | [Phoenix Zoo — African Lion](https://phoenixzoo.org/explore/animals/african-lion/) |
+| 209 | MAMMALS | 2 | The okapi is a kind of zebra. | [National Geographic — Okapi](https://www.nationalgeographic.com/animals/mammals/facts/okapi) |
+| 210 | MAMMALS | 3 | Aardvarks are closely related to South American anteaters. | [Lincoln Park Zoo — Aardvark](https://go.lpzoo.org/animals/aardvark/) |
+| 211 | GEOGRAPHY | 2 | The Cape of Good Hope is the southernmost point of Africa. | [SANParks — Southernmost Tip of Africa](https://www.sanparks.org/parks/agulhas/explore/heritage/southernmost-tip-of-africa) |
+| 212 | SCIENCE | 1 | Malaria is caused by a virus spread by mosquitoes. | [CDC — Malaria biology](https://www.cdc.gov/malaria/about/biology/) |
+| 213 | SCIENCE | 3 | Dust from the Sahara, mostly from Chad, helps fertilize the Amazon rainforest. | [NASA — Saharan dust feeds the Amazon's plants](https://www.nasa.gov/science-research/earth-science/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants/) |
+| 214 | SCIENCE | 3 | Early Homo sapiens fossils about 300,000 years old were found in Morocco. | [Natural History Museum — Oldest known Homo sapiens fossils discovered in Morocco](https://www.nhm.ac.uk/discover/news/2017/june/oldest-known-homo-sapiens-fossils-discovered-in-morocco.html) |
+| 215 | HISTORY | 1 | Fleming spotted penicillin's power in 1928 when a mould stopped bacteria growing in a lab dish. | [Science Museum Blog — Wonderful things: penicillin powder](https://blog.sciencemuseum.org.uk/wonderful-things-penicillin-powder) |
+| 216 | HISTORY | 2 | Ignaz Semmelweis cut deaths on his hospital ward by making doctors disinfect their hands. | [Science History Institute — Ignaz Semmelweis](https://www.sciencehistory.org/education/scientific-biographies/ignaz-semmelweis/) |
+| 217 | HISTORY | 2 | John Snow traced London's 1854 cholera outbreak to a contaminated water pump. | [Museum of London — John Snow: Cholera and the Broad Street pump](https://www.londonmuseum.org.uk/collections/london-stories/john-snow-cholera-broad-street-pump/) |
+| 218 | HISTORY | 2 | The word vaccine comes from the Latin for cow, because Jenner used cowpox against smallpox. | [Science Museum Group — Edward Jenner](https://collection.sciencemuseumgroup.org.uk/people/cp37470/edward-jenner) |
+| 219 | SCIENCE | 2 | Smallpox is the only human disease that has ever been wiped out worldwide. | [WHO — History of smallpox vaccination](https://who.int/news-room/spotlight/history-of-vaccination/history-of-smallpox-vaccination) |
+| 220 | HISTORY | 2 | William Harvey described how blood circulates around the body in 1628. | [World History Encyclopedia — William Harvey's Discovery of Blood Circulation](https://www.worldhistory.org/article/2268/william-harveys-discovery-of-blood-circulation/) |
+| 221 | SCIENCE | 2 | A virus cannot multiply on its own; it has to infect a cell and use that cell's machinery. | [NIH NHGRI — Genetics Glossary: Virus](https://www.genome.gov/genetics-glossary/Virus) |
+| 222 | SCIENCE | 3 | More than 99 percent of any two people's DNA is identical. | [NIH NHGRI — Human Genomic Variation](https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genomic-variation) |
+| 223 | SCIENCE | 2 | Scurvy is caused by not getting enough vitamin C in the diet over a long time. | [NHS — Scurvy](https://www.nhs.uk/conditions/scurvy) |
+| 224 | SCIENCE | 3 | Aspirin is a lab-made relative of a chemical found in willow tree bark. | [Science Museum Blog — Bayer works wonders: the invention of aspirin](https://blog.sciencemuseum.org.uk/bayer-works-wonders-invention-aspirin/) |
+| 225 | SCIENCE | 1 | Fluoride in drinking water helps reduce tooth decay. | [CDC — About Community Water Fluoridation](https://www.cdc.gov/fluoridation/about/index.html) |
+| 226 | TECHNOLOGY | 2 | Wilhelm Röntgen discovered X-rays in 1895. | [World History Encyclopedia — Discovery of X-Rays](https://worldhistory.org/article/2497/discovery-of-x-rays) |
+| 227 | SCIENCE | 1 | Antibiotics are an effective treatment for colds and flu. | [CDC — Antibiotics: the wrong tool for a virus](https://www.cdc.gov/antibiotic-use/communication-resources/wrong-tool-for-virus.html) |
+| 228 | SCIENCE | 1 | A flu shot can give you the flu. | [CDC — Misconceptions about seasonal flu and flu vaccines](https://www.cdc.gov/flu/prevention/misconceptions.html) |
+| 229 | HUMAN BODY | 2 | Stress and spicy food are the main causes of stomach ulcers. | [Mayo Clinic — Peptic ulcer](https://www.mayoclinic.org/diseases-conditions/peptic-ulcer/symptoms-causes/syc-20354223) |
+| 230 | SCIENCE | 1 | All bacteria are harmful germs. | [National Academies — Are all microbes dangerous?](https://www.nationalacademies.org/based-on-science/are-all-microbes-dangerous) |
+| 231 | SCIENCE | 3 | Antibiotic resistance means your body gets used to antibiotics. | [WHO — Antimicrobial resistance fact sheet](https://who.int/news-room/fact-sheets/detail/antimicrobial-resistance) |
+| 232 | SCIENCE | 2 | Taking vitamin C supplements prevents colds. | [NIH Office of Dietary Supplements — Vitamin C](https://ods.od.nih.gov/factsheets/vitaminC-Consumer/) |
+| 233 | SCIENCE | 2 | Washing your hands in hot water kills germs better than cold water. | [CDC — Hand hygiene frequently asked questions](https://www.cdc.gov/clean-hands/faq) |
+| 234 | TECHNOLOGY | 2 | MRI scanners work by firing X-rays through the body. | [Guy's and St Thomas' NHS Foundation Trust — MRI](https://www.guysandstthomas.nhs.uk/our-services/mri) |
+| 235 | TECHNOLOGY | 2 | Ultrasound scans work by sending X-rays into the body. | [NHS — Ultrasound scan](https://www.nhs.uk/conditions/ultrasound-scan/) |
+| 236 | SCIENCE | 2 | Malaria is caused by a virus carried by mosquitoes. | [CDC — About malaria](https://www.cdc.gov/malaria/about/index.html?rel=0) |
+| 237 | HUMAN BODY | 2 | Everyone needs exactly eight glasses of water a day. | [Mayo Clinic — Water: how much should you drink every day?](https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/water/art-20044256) |
+| 238 | HUMAN BODY | 2 | Eating carrots gives you night vision. | [Smithsonian Magazine — A WWII propaganda campaign popularized the carrot myth](https://www.smithsonianmag.com/arts-culture/a-wwii-propaganda-campaign-popularized-the-myth-that-carrots-help-you-see-in-the-dark-28812484/) |
+
+Claims 191-238 (Malawi and Africa, medicine and biology) were added after each source page was fetched. The Malawi history claims about independence, Zomba and Lilongwe rest on an older Encyclopedia.com entry; World History Encyclopedia and Smithsonian Magazine are used for a few medicine claims. Please spot-check.
