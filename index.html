@@ -1559,6 +1559,59 @@ const Career = (() => {
 })();
 let lastGain = null, greeted = false;
 
+/* ---------- certificate: a downloadable PNG of your highest rank, drawn on a canvas on the player's own device ---------- */
+const CERT_QUIPS = {
+  Diploma: 'Granted reluctantly. Do not frame it yet.', Degree: 'Awarded with raised eyebrows and a heavy sigh.', Honours: 'Honours. He will deny he said this.',
+  Masters: 'A Masters. The Professor is, against his will, impressed.', Doctorate: 'A Doctorate. Please stop knowing things at him.', 'Professor Emeritus': 'There is nothing left to teach you. He is furious.'
+};
+const certName = () => { try { return localStorage.getItem('bp_cert_name') || (League.get() || {}).nick || myName || ''; } catch { return ''; } };
+const cleanCertName = n => String(n || '').replace(/[^\p{L}\p{N} .'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 28);
+function drawCertificate(name, d, st) {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const sp = (t, ls) => { if ('letterSpacing' in x) x.letterSpacing = ls + 'px'; return t; };
+  const T = (t, px, y, o = {}) => { x.save(); x.font = `${o.style || ''} ${o.weight || ''} ${px}px ${o.font || 'Georgia, "Times New Roman", serif'}`.trim(); x.fillStyle = o.color || '#3b2514'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; sp('', o.ls || 0); x.fillText(t, W / 2 + (o.ls ? (o.ls / 2) : 0), y); x.restore(); };
+  const wrap = (t, px, y, maxW, lh, o = {}) => { x.save(); x.font = `${o.style || ''} ${px}px Georgia, "Times New Roman", serif`; const words = t.split(' '), lines = []; let cur = ''; for (const w of words) { const tt = cur ? cur + ' ' + w : w; if (x.measureText(tt).width > maxW && cur) { lines.push(cur); cur = w; } else cur = tt; } lines.push(cur); x.restore(); lines.forEach((l, i) => T(l, px, y + i * lh, o)); return y + lines.length * lh; };
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#f8efd6'); g.addColorStop(.5, '#f2e5c2'); g.addColorStop(1, '#e9d6a8'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const v = x.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 900); v.addColorStop(0, 'rgba(120,80,30,0)'); v.addColorStop(1, 'rgba(120,80,30,.22)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+  const gold = '#b88a2e'; x.strokeStyle = gold; x.lineWidth = 8; x.strokeRect(36, 36, W - 72, H - 72); x.lineWidth = 2.5; x.strokeRect(62, 62, W - 124, H - 124);
+  [[62, 62, 1, 1], [W - 62, 62, -1, 1], [62, H - 62, 1, -1], [W - 62, H - 62, -1, -1]].forEach(([cx, cy, dx, dy]) => { x.save(); x.translate(cx, cy); x.scale(dx, dy); x.fillStyle = gold; x.beginPath(); x.moveTo(0, 0); x.lineTo(70, 0); x.lineTo(0, 70); x.closePath(); x.globalAlpha = .28; x.fill(); x.globalAlpha = 1; x.beginPath(); x.arc(0, 0, 44, 0, Math.PI / 2); x.lineWidth = 3; x.stroke(); x.beginPath(); x.arc(0, 0, 24, 0, Math.PI / 2); x.stroke(); x.restore(); });
+  // mortarboard
+  x.save(); x.translate(W / 2, 168); x.fillStyle = '#2d1c10'; x.beginPath(); x.moveTo(0, -34); x.lineTo(92, 0); x.lineTo(0, 34); x.lineTo(-92, 0); x.closePath(); x.fill(); x.beginPath(); x.moveTo(-50, 14); x.lineTo(-50, 52); x.quadraticCurveTo(0, 74, 50, 52); x.lineTo(50, 14); x.quadraticCurveTo(0, 38, -50, 14); x.fill(); x.strokeStyle = gold; x.lineWidth = 4; x.beginPath(); x.moveTo(78, 6); x.lineTo(78, 62); x.stroke(); x.fillStyle = gold; x.beginPath(); x.arc(78, 66, 7, 0, 7); x.fill(); x.restore();
+  T('ACADEMY OF DOUBTFUL FACTS', 30, 290, { ls: 7, color: '#6a4a24', weight: 'bold' });
+  T('CERTIFICATE', 64, 372, { ls: 14, color: '#3b2514', weight: 'bold' });
+  T('of ' + (st.name === 'Professor Emeritus' ? 'Supreme Scepticism' : 'Academic Achievement'), 36, 424, { style: 'italic', color: '#6a4a24' });
+  x.strokeStyle = gold; x.lineWidth = 2; x.beginPath(); x.moveTo(300, 462); x.lineTo(780, 462); x.stroke(); x.fillStyle = gold; x.beginPath(); x.moveTo(540, 450); x.lineTo(552, 462); x.lineTo(540, 474); x.lineTo(528, 462); x.fill();
+  T('This certifies that', 34, 540, { style: 'italic', color: '#5a3d1e' });
+  const nm = name || 'A Mysterious Scholar'; let px = 96; x.save(); x.font = `italic ${px}px "Snell Roundhand","Segoe Script","Brush Script MT",cursive`; while (x.measureText(nm).width > 820 && px > 44) { px -= 4; x.font = `italic ${px}px "Snell Roundhand","Segoe Script","Brush Script MT",cursive`; } x.restore();
+  T(nm, px, 650, { style: 'italic', font: '"Snell Roundhand","Segoe Script","Brush Script MT",cursive', color: '#2d1c10' });
+  x.strokeStyle = '#7a5a2e'; x.lineWidth = 2; x.beginPath(); x.moveTo(230, 684); x.lineTo(850, 684); x.stroke();
+  const acc = d.answered ? Math.round(d.correct / d.answered * 100) : 0;
+  const y1 = wrap(`has correctly judged ${d.correct} of ${d.answered} claims (${acc}% accuracy) across ${d.lectures} ${d.lectures === 1 ? 'lecture' : 'lectures'}, and is hereby awarded the rank of`, 32, 750, 760, 46, { style: 'italic', color: '#5a3d1e' });
+  T(st.name.toUpperCase(), st.name.length > 10 ? 92 : 120, y1 + 118, { weight: 'bold', color: '#8c6414', ls: 6 });
+  wrap(CERT_QUIPS[st.name] || '', 32, y1 + 190, 720, 44, { style: 'italic', color: '#5a3d1e' });
+  // wax seal
+  x.save(); x.translate(250, 1128); x.fillStyle = '#a3262e'; x.beginPath(); for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2, r = k % 2 ? 66 : 76; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); x.strokeStyle = '#7a161c'; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, 52, 0, 7); x.stroke(); x.fillStyle = '#e9c7a0'; x.font = 'bold 44px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('?!', 0, 2); x.restore();
+  // signature and date
+  x.strokeStyle = '#7a5a2e'; x.lineWidth = 2; x.beginPath(); x.moveTo(620, 1146); x.lineTo(900, 1146); x.stroke();
+  x.save(); x.textAlign = 'center'; x.font = 'italic 54px "Snell Roundhand","Segoe Script","Brush Script MT",cursive'; x.fillStyle = '#2d1c10'; x.fillText('The Professor', 760, 1130); x.restore();
+  x.save(); x.textAlign = 'center'; x.font = '22px Georgia, serif'; x.fillStyle = '#6a4a24'; x.fillText('Chancellor, Examiner and Reluctant Mentor', 760, 1176); x.restore();
+  T(new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }), 26, 1226, { color: '#5a3d1e', style: 'italic' });
+  T('Not a real qualification. Please do not show it to employers.', 22, 1262, { style: 'italic', color: '#8a6a3c' });
+  return c;
+}
+function downloadCertificate(name) {
+  const d = Career.read(), st = Career.standing(d); if (st.idx < 1) return;
+  const c = drawCertificate(cleanCertName(name), d, st), fname = `Bluff Professor ${st.name} certificate.png`;
+  c.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
+}
+async function shareCertificate(name) {
+  const d = Career.read(), st = Career.standing(d); if (st.idx < 1) return false;
+  const c = drawCertificate(cleanCertName(name), d, st), blob = await new Promise(r => c.toBlob(r, 'image/png')); if (!blob) return false;
+  const f = new File([blob], `Bluff Professor ${st.name} certificate.png`, { type: 'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: `I just earned a ${st.name} from The Bluff Professor 🎓` }); return true; } } catch {}
+  return false;
+}
+
 function transcript() {
   goto('transcript'); Prof.setBase('idle'); hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden'; timerEl.style.visibility = 'hidden';
   const d = Career.read(), st = Career.standing(d), acc = d.answered ? Math.round(d.correct / d.answered * 100) : 0, sk = Streak.read();
@@ -1571,9 +1624,18 @@ function transcript() {
     <div class="stats"><div><b>${d.lectures}</b><small>lectures</small></div><div><b>${d.answered}</b><small>claims</small></div><div><b>${d.answered ? acc + '%' : '–'}</b><small>accuracy</small></div><div><b>${sk.best}</b><small>best streak</small></div></div>
     <h3 class="sub3">Courses</h3>${rows}
     <h3 class="sub3">Awards</h3>${aw}
+    ${st.idx >= 1 ? `<h3 class="sub3">Certificate</h3><p class="note" style="margin:.2em 0 .6em">Your ${st.name}, as a picture you can keep or post.</p>
+      <input id="certName" maxlength="28" placeholder="Name on the certificate" value="${eh(certName())}" autocomplete="off" style="width:100%;max-width:340px;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(216,179,107,.4);background:rgba(0,0,0,.35);color:#f3e6c4;font:inherit;font-size:1rem;margin-bottom:10px">
+      <button class="main" id="certDl">Download my certificate (PNG)</button><button class="ghost" id="certShare" style="display:none">Share my certificate</button>`
+      : `<h3 class="sub3">Certificate</h3><p class="note">Reach <b>Diploma</b> (40 marks) to unlock a certificate you can download.</p>`}
     <button class="main" id="trShare">Share my transcript</button>
     <button class="ghost" id="trBack">Back to lectures</button></div>`);
   $('#trBack').onclick = () => { Snd.tap(); home(); };
+  const cd = $('#certDl'); if (cd) {
+    const nm = () => { const v = cleanCertName($('#certName').value); try { localStorage.setItem('bp_cert_name', v); } catch {} return v; };
+    cd.onclick = () => { Snd.tap(); downloadCertificate(nm()); };
+    try { const t = new File([''], 't.png', { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [t] })) { $('#certShare').style.display = ''; $('#certShare').onclick = () => { Snd.tap(); shareCertificate(nm()); }; } } catch {}
+  }
   $('#trShare').onclick = async () => {
     Snd.tap(); const best = Object.keys(COURSES).filter(n => d.subj[n] && d.subj[n].a >= 5).sort((x, y) => d.subj[y].c / d.subj[y].a - d.subj[x].c / d.subj[x].a)[0];
     const text = `My Bluff Professor transcript 🎓\n${st.name} · ${st.marks} marks · ${acc}% accuracy · ${d.lectures} lectures${best ? `\nBest course: ${best}` : ''}\n${location.href.split('#')[0].split('?')[0]}`;

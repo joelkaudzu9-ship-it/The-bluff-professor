@@ -100,3 +100,8 @@ test('game wiring: league screen and quiet score submit', () => {
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   for (const n of ['const LEAGUE_NAME', 'async function leagueScreen', 'League.submit(dayNum(), score)', 'leagueBtn()', "id=\"lgJoin\"", 'Hall of fame']) assert.ok(html.includes(n), n);
 });
+
+test('certificate: downloadable PNG of the highest rank, locked until Diploma', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  for (const n of ['function drawCertificate', 'function downloadCertificate', 'id="certDl"', 'Reach <b>Diploma</b>', "toBlob(b =>", "'image/png'", 'Not a real qualification']) assert.ok(html.includes(n), n);
+});

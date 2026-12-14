@@ -1,5 +1,10 @@
 # Change log
 
+## Downloadable certificate
+
+- From the transcript screen, once you reach Diploma (40 marks), you can type a name and download a certificate for your highest rank as a 1080x1350 PNG (a Share button also appears on phones that can share files). It shows your name, claims judged, accuracy, lectures, the rank and a rank-specific line from the professor, a wax seal and signature. Drawn on a canvas on the player's own device; nothing is uploaded.
+- It is deliberately a joke certificate ("Not a real qualification") from a made-up "Academy of Doubtful Facts", so it cannot be mistaken for a real university document. Verified the PNG in headless Chromium (download works, correct size); not yet on a real phone, where fonts and the share sheet may differ.
+
 ## League programmes
 
 - Programme list now follows KUHeS undergraduate degrees: Medicine, Dentistry, Pharmacy, Medical Laboratory Sciences, Biomedical Sciences, Physiotherapy, Occupational Therapy, Nutrition and Dietetics, Nursing and Midwifery (all nursing and midwifery variants merged), Health Management, Other. The list came from a second-hand summary, so please check it against the KUHeS site; entries that look postgraduate were left out. Edit `DEPTS` in `worker.js` to change it.
